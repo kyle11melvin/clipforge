@@ -154,7 +154,7 @@
 </div></div>
 <div class="sm" id="s6" style="top:286px;font-size:58px" data-w="48.40,48.80,49.60,49.92">same veteran, same property,</div>
 <div class="persp" style="perspective-origin:500px 560px"><div class="rot" id="r6" style="left:70px;top:376px;font-size:186px">
-  <span class="xl"><span class="xw" data-t="50.68" data-c="#F08A5D" data-d="#7E3D22" data-n="36">$30,000</span></span>
+  <span class="xl"><span class="xw" id="sv" data-t="50.68" data-c="#F08A5D" data-d="#7E3D22" data-n="36" style="font-variant-numeric:tabular-nums">$30,000</span></span>
   <span class="xl" style="margin-top:8px"><span class="xw" data-t="51.76" data-c="#F4EFE4" data-d="#8C8676" style="font-size:.5em">less</span><span class="xw" data-t="52.08" data-c="#F4EFE4" data-d="#8C8676" style="font-size:.5em">out</span><span class="xw" data-t="52.24" data-c="#F4EFE4" data-d="#8C8676" style="font-size:.5em">of</span><span class="xw" data-t="52.40" data-c="#F4EFE4" data-d="#8C8676" style="font-size:.5em">pocket</span></span>
 </div></div>
 <div class="sm" id="s7" style="top:1262px;font-size:58px" data-w="52.96,53.28,53.52,53.68,54.1">that's why these numbers matter</div>
@@ -179,7 +179,7 @@
 const CUT = [[10.87, 17.53], [20.1, 27.47], [31.67, 54.63]];   // full-screen cutaways; keep assemble.sh CUTAWAYS in step
 const T = { ocIn: 10.9, ocRoll: 12.19, ocUp: 13.25, sdIn: 14.29, sdRoll: 15.79, sdUp: 16.85,
             sw: 21.04, lim: 21.6, off: 22.64, home: 31.7, rent: 35.5, multi: 36.95, mtag: 37.75, units: [38.15, 38.5, 38.8, 39.1],
-            e3: 41.6, n95: 42.02, n65: 46.72, e4: 48.33, last: 57.75 };
+            e3: 41.6, n95: 42.02, dnA: 44.0, n65: 46.9, n30: 50.68, e4: 48.33, last: 57.75 };
 const $ = (id) => document.getElementById(id);
 const cl = (x) => Math.max(0, Math.min(1, x));
 const p = (t, a, d) => cl((t - a) / d);
@@ -262,11 +262,14 @@ window.seek = (t) => {
   const e3 = x3 && t >= T.e3;
   flat("s4", t, 43.9); $("s4").style.visibility = e3 ? "visible" : "hidden";
   flat("s5", t, T.e4 - .1); $("s5").style.visibility = e3 ? "visible" : "hidden";
-  const r65 = out3(p(t, T.n65, .4)), dn = $("dn");
-  const v = usd(95000 - 30000 * r65); if (dn._s !== v) { dn._s = v; dn._layers.forEach((l) => l.textContent = v); }
-  dn._layers[dn._layers.length - 1].style.color = r65 > .5 ? "#6FE3C1" : "#F4EFE4";
-  ext("r5", t, T.e4 - .08, .55);
-  [["row1", T.n95 + .1], ["row2", T.n65 + .1]].forEach(([id, at], i) => { const k = back(p(t, at, .35));
+  // Kyle: "number going down 95 to 65 and add some sound effects". It ticks down in $250 steps from "With the 2027
+  // county loan limits" and lands on $65,000 as he says it (a falling `riser` and a ding in sfx.json), turning mint.
+  const x65 = p(t, T.dnA, T.n65 - T.dnA), r65 = 1 - Math.pow(1 - x65, 1.5), dn = $("dn");
+  const v = usd(Math.round((95000 - 30000 * r65) / 250) * 250); if (dn._s !== v) { dn._s = v; dn._layers.forEach((l) => l.textContent = v); }
+  dn._layers[dn._layers.length - 1].style.color = x65 >= 1 ? "#6FE3C1" : x65 > 0 ? "#CFEFE2" : "#F4EFE4";
+  const sv = $("sv"), v30 = usd(Math.round(30000 * out3(p(t, T.n30, .4)) / 500) * 500); if (sv._s !== v30) { sv._s = v30; sv._layers.forEach((l) => l.textContent = v30); }
+  ext("r5", t, T.e4 - .08, .55); if (t >= T.n65 && t < T.e4 - .08) dn.style.transform += ` scale(${pulse(t, T.n65)})`;
+  [["row1", T.n95 + .1], ["row2", T.n65 + .05]].forEach(([id, at], i) => { const k = back(p(t, at, .35));
     $(id).style.transform = e3 ? `translateX(${(1 - out3(p(t, at, .35))) * 700}px) rotateY(${-6 + fl4 * 2}deg) rotateX(3deg) scale(${p(t, at, .35) > 0 ? .8 + .2 * k : 0})` : "scale(0)";
     $(id).style.opacity = i === 0 ? 1 - .45 * p(t, T.n65, .4) : 1; });
   flat("s6", t, CUT[2][1] - .05); $("s6").style.visibility = e3 ? "visible" : "hidden";

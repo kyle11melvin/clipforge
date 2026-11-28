@@ -30,6 +30,9 @@ He wants the rules "a little bit loose" while the brand image stays.
 - **Leaving his face is allowed when it fits** (2026-11-21): a full-screen graphic beat where the words call for it
   (a list, a count, a comparison), on sand or paper, never flat navy. He liked cards flying out from behind the
   head. No 01/02/03 numbering on cards or rows.
+- **A number that changes is shown changing** (2026-11-28, VA reel: "number going down 95 to 65 and add some sound
+  effects"). Tick it from the old figure to the new one over the lead-in phrase so it lands as he says the new
+  number, with a ticking `riser` under it (falling for a drop) and a ding on the landing.
 - **Growth is shown climbing** (2026-11-28): a percent or a balance that grows counts up over the whole phrase and
   gets bigger as it goes, a line or arrow climbs with it, and notes walk up under it ("do do do do do": the `steps` event in chalk.py). A spoken
   dollar figure still lands on its word.
