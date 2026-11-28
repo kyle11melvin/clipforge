@@ -1,15 +1,16 @@
 #!/bin/bash
-# VA county loan limit 2027 (2026-11-28): five unbroken takes of him, four glass cutaways over the edits, sounds.
-#   1. npx hyperframes models install parakeet; npx hyperframes transcribe videos/va-limit/full.mp4 -e parakeet
-#   2. python3 -I graphics/va-limit/tight-cut.py <that transcript.json>      -> videos/va-limit/cut.mp4
-#   3. this script                                                           -> videos/va-limit/final-graphics.mp4
+# VA county loan limit 2027, the reshoot (2026-11-28): four unbroken takes of him from three clips, three glass
+# cutaways over the edits (the last one is his real buyer example), sounds.
+#   1. npx hyperframes models install parakeet; transcribe videos/va-limit2/{a,c,d}.mp4 with -e parakeet
+#   2. python3 -I graphics/va-limit/tight-cut.py <dir of those transcripts>   -> videos/va-limit2/cut.mp4
+#   3. this script                                                            -> videos/va-limit2/final-graphics.mp4
 # No burned-in captions: the type over his takes and the cutaways carry every line.
 set -e
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; G="$ROOT/graphics/va-limit"
-cd "$ROOT/videos/va-limit"
-DUR=43.53; SFX=${SFX:-0.5}
+cd "$ROOT/videos/va-limit2"
+DUR=59.9; SFX=${SFX:-0.5}
 # his footage is blurred and darkened under each cutaway (CUT in overlay.html): the glass and the cards sit over it
-CUTAWAYS="between(t,3.13,4.97)+between(t,8.10,19.97)+between(t,24.13,30.23)+between(t,36.87,40.83)"
+CUTAWAYS="between(t,10.87,17.53)+between(t,20.1,27.47)+between(t,31.67,54.63)"
 [ -f overlay.mov ] && [ -z "$FORCE" ] || node "$ROOT/src/graphics/render.mjs" "$G/overlay.html" overlay.mov --alpha --duration $DUR --workers 3
 python3 "$ROOT/src/music/chalk.py" sfx.wav "$G/sfx.json" --dur $DUR
 ffmpeg -v error -y -i cut.mp4 -i overlay.mov -i sfx.wav -filter_complex "\

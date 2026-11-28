@@ -1,16 +1,15 @@
 <!doctype html>
 <html><head><meta charset="utf-8">
 <style>
-  /* VA county loan limit 2027 (2026-11-28). One alpha layer over a walking selfie (overcast sky, his head top is
-     y>=650 in cut.mp4, so type lives in y 262-620). Built the way the stroller-math reel ended up, with new devices:
-       his five takes     Playfair line of his words, then an extruded 3D line, above his head
-       CUT[0] went up     a glowing arrow and "2027"
-       CUT[1] the numbers two photo cards (Laguna coast, San Diego skyline), each number rolling 2026 -> 2027
-       CUT[2] entitlement a glass settings panel: a switch, a limit slider that runs off the panel, "No limit", "0% down"
-       CUT[3] the home    a photo card, "+$34,000", "$0 down"
+  /* VA county loan limit 2027, the reshoot (2026-11-28 afternoon). One alpha layer over his walking selfie, cut from
+     three clips (tight-cut.py). Hat and hoodie, overcast, his cap top is about y 770-810, so type lives in y 262-700.
+       his four takes     a Playfair line of his words, then an extruded 3D line, above his head
+       CUT[0] the numbers two photo cards (Laguna coast, San Diego skyline), each figure rolling 2026 -> 2027
+       CUT[1] entitlement a glass settings panel: a switch, a limit slider that runs off the glass, "No limit", "0% down"
+       CUT[2] his example the home he keeps, the multi-unit he buys, then $95,000 down rolling to $65,000, "$30,000 less"
      assemble.sh blurs and darkens his footage under each cutaway (CUT below). #zones paints the Reels chrome.
-     No opacity on anything extruded: opacity flattens preserve-3d. Screen figures are the exact FHFA numbers; he
-     rounds them out loud ("1,283,000", "1.143"). */
+     No opacity on anything extruded: opacity flattens preserve-3d. County figures are the exact FHFA numbers (he says
+     "1.283 million" and "1.14 million"); the $95,000 / $65,000 are his, from a real pre-approval that week. */
   @font-face { font-family: "Sora"; src: url("../fonts/Sora.ttf"); font-weight: 100 800; }
   @font-face { font-family: "Manrope"; src: url("../fonts/Manrope.ttf"); font-weight: 200 800; }
   @font-face { font-family: "Playfair"; src: url("../fonts/PlayfairDisplay-Italic.ttf"); font-style: italic; }
@@ -56,41 +55,36 @@
   #thumb { position: absolute; top: -23px; width: 64px; height: 64px; border-radius: 50%; background: #fff; box-shadow: 0 0 34px rgba(91,240,196,.9), 0 6px 14px rgba(0,0,0,.4); }
   #cap { position: absolute; top: 366px; font-size: 44px; font-weight: 800; color: rgba(239,233,222,.8); white-space: nowrap; font-variant-numeric: tabular-nums; }
   #cap s { text-decoration-thickness: 3px; text-decoration-color: var(--terra); }
-  /* CUT[3]: the home */
-  #photo, #photoBack { position: absolute; left: 160px; top: 290px; width: 620px; height: 576px; background: url(house.jpg) center/cover; border-radius: 22px; }
-  #photo { border: 14px solid #fff; box-shadow: 0 70px 100px rgba(0,0,0,.6), 0 20px 34px rgba(0,0,0,.4); }
-  #photoBack { filter: blur(24px) brightness(.6) saturate(1.1); border-radius: 28px; }
-  #zero { position: absolute; left: 556px; top: 790px; height: 104px; line-height: 104px; padding: 0 44px; border-radius: 52px; background: var(--terra); color: #2A120A; font-family: "Sora", sans-serif; font-weight: 800; font-size: 64px; letter-spacing: -0.03em; transform-origin: 0 50%; box-shadow: 0 0 44px rgba(240,138,93,.55); }
-  #under { position: absolute; left: 66px; top: 596px; }
+  /* CUT[2]: his example */
+  .ph { position: absolute; left: 190px; top: 380px; width: 600px; height: 450px; background-size: cover; background-position: center; border-radius: 22px; border: 14px solid #fff;
+        box-shadow: 0 70px 100px rgba(0,0,0,.6), 0 20px 34px rgba(0,0,0,.4); }
+  .tag { position: absolute; left: 150px; top: 880px; height: 104px; line-height: 104px; padding: 0 42px; border-radius: 52px; background: var(--terra); color: #2A120A; font-family: "Sora", sans-serif; font-weight: 800; font-size: 54px; letter-spacing: -0.03em; white-space: nowrap; transform-origin: 0 50%; box-shadow: 0 0 44px rgba(0,0,0,.35); }
+  #tg2 { left: 250px; top: 900px; box-shadow: 0 0 44px rgba(91,240,196,.5); }
+  .rowc { position: absolute; left: 64px; width: 876px; height: 136px; border-radius: 40px; padding: 0 44px; display: flex; align-items: center; justify-content: space-between;
+          background: linear-gradient(155deg, rgba(255,255,255,.22), rgba(255,255,255,.08) 40%, rgba(255,255,255,.12)); box-shadow: inset 0 0 0 2px rgba(255,255,255,.22), inset 0 3px 0 rgba(255,255,255,.4), 0 40px 80px rgba(0,0,0,.5); }
+  .rowc span { font-weight: 800; font-size: 34px; letter-spacing: .08em; text-transform: uppercase; color: rgba(239,233,222,.8); }
+  .rowc b { font-family: "Sora", sans-serif; font-weight: 800; font-size: 60px; letter-spacing: -0.03em; color: #FBF7EE; font-variant-numeric: tabular-nums; }
+  #foot2 { position: absolute; left: 76px; top: 1402px; font-size: 24px; font-weight: 600; color: rgba(239,233,222,.66); opacity: 0; }
+  #under { position: absolute; left: 66px; top: 566px; }
   .zone { position: absolute; background: rgba(255,0,0,.28); display: none; z-index: 99; }
 </style></head>
 <body>
 <div id="scrim"></div>
 <div id="tint"></div>
 
-<!-- FACE A: just released this week, the VA County loan limit -->
-<div class="sm" id="sA" style="top:262px;font-size:56px" data-w="0.02,0.34,0.98,1.14">just released this week,</div>
-<div class="persp"><div class="rot" id="rA" style="left:72px;top:338px;font-size:128px">
-  <span class="xl"><span class="xw" data-t="1.46" data-c="#EFE9DE" data-d="#143746">the</span><span class="xw" data-t="1.70" data-c="#EFE9DE" data-d="#143746">VA</span><span class="xw" data-t="2.58" data-c="#EFE9DE" data-d="#143746">loan</span></span>
-  <span class="xl" style="margin-top:6px"><span class="xw" data-t="2.82" data-c="#F08A5D" data-d="#7E3D22">limit</span></span>
+<!-- FACE A (clip a): the greeting, then "The VA loan limit just went up in 2027", then "If you're a veteran in Orange County or San Diego" -->
+<div class="sm" id="sA" style="top:262px;font-size:58px" data-w="3.92,4.16,4.64,4.88">the VA loan limit</div>
+<div class="persp"><div class="rot" id="rA" style="left:72px;top:340px;font-size:132px">
+  <span class="xl"><span class="xw" data-t="5.28" data-c="#EFE9DE" data-d="#143746">just</span><span class="xw" data-t="5.44" data-c="#EFE9DE" data-d="#143746">went</span><span class="xw" data-t="5.60" data-c="#EFE9DE" data-d="#143746">up</span></span>
+  <span class="xl" style="margin-top:6px"><span class="xw" data-t="5.84" data-c="#F08A5D" data-d="#7E3D22">in</span><span class="xw" data-t="6.00" data-c="#F08A5D" data-d="#7E3D22" style="font-size:1.25em">2027</span></span>
+</div></div>
+<div class="sm" id="sB" style="top:262px;font-size:58px" data-w="6.96,7.12,7.36,7.44,7.92">if you're a veteran in</div>
+<div class="persp"><div class="rot" id="rB" style="left:72px;top:340px;font-size:112px">
+  <span class="xl"><span class="xw" data-t="8.08" data-c="#EFE9DE" data-d="#143746">Orange</span><span class="xw" data-t="8.40" data-c="#EFE9DE" data-d="#143746">County</span></span>
+  <span class="xl" style="margin-top:6px"><span class="xw" data-t="8.72" data-c="#F08A5D" data-d="#7E3D22">or</span><span class="xw" data-t="8.96" data-c="#F08A5D" data-d="#7E3D22">San</span><span class="xw" data-t="9.20" data-c="#F08A5D" data-d="#7E3D22">Diego</span></span>
 </div></div>
 
-<!-- CUT[0]: went up for 2027 -->
-<svg id="arrow" width="1080" height="1920"><path id="ap" d="M120 1250 C 300 1210, 420 1120, 520 1010 S 720 860, 860 700" fill="none" stroke="#5BF0C4" stroke-width="26" stroke-linecap="round"/><polygon id="ah" points="0,-46 78,0 0,46" fill="#5BF0C4"/></svg>
-<div class="sm" id="s0" style="top:300px;font-size:60px" data-w="3.0,3.0,3.0,3.0,3.0">the VA county loan limit</div>
-<div class="persp"><div class="rot" id="r0" style="left:72px;top:384px;font-size:188px">
-  <span class="xl"><span class="xw" data-t="3.13" data-c="#6FE3C1" data-d="#17705A">went</span><span class="xw" data-t="3.37" data-c="#6FE3C1" data-d="#17705A">up</span></span>
-  <span class="xl" style="margin-top:14px"><span class="xw" data-t="3.58" data-c="#F4EFE4" data-d="#8C8676" style="font-size:.5em">for</span><span class="xw" data-t="3.80" data-c="#F4EFE4" data-d="#8C8676" data-n="40" style="font-size:1.25em">2027</span></span>
-</div></div>
-
-<!-- FACE B: here's the new numbers for Orange County and San Diego -->
-<div class="sm" id="sB" style="top:262px;font-size:56px" data-w="5.00,5.24,5.32,5.48,5.80">here's the new numbers for</div>
-<div class="persp"><div class="rot" id="rB" style="left:72px;top:338px;font-size:108px">
-  <span class="xl"><span class="xw" data-t="5.96" data-c="#EFE9DE" data-d="#143746">Orange</span><span class="xw" data-t="6.60" data-c="#EFE9DE" data-d="#143746">County</span></span>
-  <span class="xl" style="margin-top:6px"><span class="xw" data-t="6.92" data-c="#F08A5D" data-d="#7E3D22">&amp;</span><span class="xw" data-t="7.08" data-c="#F08A5D" data-d="#7E3D22">San</span><span class="xw" data-t="7.32" data-c="#F08A5D" data-d="#7E3D22">Diego</span></span>
-</div></div>
-
-<!-- CUT[1]: the two numbers -->
+<!-- CUT[0]: the two numbers -->
 <div class="eyebrow" id="eb" style="top:266px">2027 VA COUNTY LOAN LIMIT</div>
 <div class="persp" style="perspective-origin:500px 800px"><div class="rot" id="rc1" style="left:0;top:0;width:1080px;height:1920px">
   <div class="card" id="c1" style="top:322px;background-image:url(oc.jpg)"><div class="sheen" id="sh1"></div><div class="co">ORANGE COUNTY</div><div class="num" id="n1">$1,249,125</div><div class="was" id="w1">2026: <s>$1,249,125</s></div><div class="up" id="u1">▲ $33,975</div></div>
@@ -98,15 +92,15 @@
 </div></div>
 <div id="foot">One-unit limits, effective January 1, 2027. Source: FHFA, announced November 24, 2026.</div>
 
-<!-- FACE C: But here's the thing most veterans don't know -->
-<div class="sm" id="sC" style="top:262px;font-size:58px" data-w="19.97,20.23,20.55,20.63">but here's the thing</div>
-<div class="persp"><div class="rot" id="rC" style="left:72px;top:338px;font-size:114px">
-  <span class="xl"><span class="xw" data-t="20.87" data-c="#EFE9DE" data-d="#143746">most</span><span class="xw" data-t="21.11" data-c="#EFE9DE" data-d="#143746">veterans</span></span>
-  <span class="xl" style="margin-top:6px"><span class="xw" data-t="21.51" data-c="#F08A5D" data-d="#7E3D22">don't</span><span class="xw" data-t="21.67" data-c="#F08A5D" data-d="#7E3D22">know</span></span>
+<!-- FACE C1: But here's what most veterans don't know -->
+<div class="sm" id="sC" style="top:262px;font-size:58px" data-w="17.60,18.08,18.48">but here's what</div>
+<div class="persp"><div class="rot" id="rC" style="left:72px;top:340px;font-size:118px">
+  <span class="xl"><span class="xw" data-t="18.72" data-c="#EFE9DE" data-d="#143746">most</span><span class="xw" data-t="18.96" data-c="#EFE9DE" data-d="#143746">veterans</span></span>
+  <span class="xl" style="margin-top:6px"><span class="xw" data-t="19.44" data-c="#F08A5D" data-d="#7E3D22">don't</span><span class="xw" data-t="19.68" data-c="#F08A5D" data-d="#7E3D22">know</span></span>
 </div></div>
 
-<!-- CUT[2]: full entitlement, no limit, 0% down -->
-<div class="sm" id="s2" style="top:300px;font-size:60px" data-w="24.15,24.47,24.63,24.79">if you have your</div>
+<!-- CUT[1]: full entitlement, the county limit doesn't apply, zero down -->
+<div class="sm" id="s2" style="top:300px;font-size:60px" data-w="20.16,20.32,20.40,20.56">if you have your</div>
 <div class="persp" style="perspective-origin:500px 700px"><div class="rot" id="rp" style="left:0;top:0;width:1080px;height:1920px">
   <div id="panel">
     <div class="row" style="top:62px">Full entitlement<div id="sw"><div id="knob"></div></div></div>
@@ -115,45 +109,68 @@
     <div id="cap"></div>
   </div>
 </div></div>
-<div class="persp" style="perspective-origin:500px 1100px"><div class="rot" id="r2" style="left:72px;top:960px;font-size:176px">
-  <span class="xl"><span class="xw" data-t="27.2" data-c="#6FE3C1" data-d="#17705A" data-n="34">No</span><span class="xw" data-t="27.32" data-c="#6FE3C1" data-d="#17705A" data-n="34">limit.</span></span>
-  <span class="xl" style="margin-top:18px"><span class="xw" data-t="28.24" data-c="#F4EFE4" data-d="#8C8676">0%</span><span class="xw" data-t="28.71" data-c="#F08A5D" data-d="#7E3D22">down</span></span>
+<div class="persp" style="perspective-origin:500px 1100px"><div class="rot" id="r2" style="left:72px;top:944px;font-size:152px">
+  <span class="xl"><span class="xw" data-t="22.64" data-c="#6FE3C1" data-d="#17705A" data-n="34">No</span><span class="xw" data-t="22.76" data-c="#6FE3C1" data-d="#17705A" data-n="34">limit.</span></span>
+  <span class="xl" style="margin-top:14px"><span class="xw" data-t="24.00" data-c="#F4EFE4" data-d="#8C8676">0%</span><span class="xw" data-t="24.40" data-c="#F08A5D" data-d="#7E3D22">down</span></span>
+</div></div>
+<div class="sm" id="s2b" style="top:1378px;font-size:40px" data-w="24.72,24.88,25.28,25.52,25.92,26.08,26.48,26.9">on whatever your income and credit qualify for</div>
+
+<!-- FACE C2: So when does the limit matter? I sat down with a veteran this week -->
+<div class="sm" id="sD" style="top:262px;font-size:58px" data-w="27.53,27.85,28.17">so when does</div>
+<div class="persp"><div class="rot" id="rD" style="left:72px;top:340px;font-size:128px">
+  <span class="xl"><span class="xw" data-t="28.41" data-c="#EFE9DE" data-d="#143746">the</span><span class="xw" data-t="28.49" data-c="#EFE9DE" data-d="#143746">limit</span></span>
+  <span class="xl" style="margin-top:6px"><span class="xw" data-t="28.97" data-c="#F08A5D" data-d="#7E3D22">matter?</span></span>
+</div></div>
+<div class="sm" id="sD2" style="top:262px;font-size:58px" data-w="29.93,30.25,30.49,30.73">I sat down with</div>
+<div class="persp"><div class="rot" id="rD2" style="left:72px;top:340px;font-size:124px">
+  <span class="xl"><span class="xw" data-t="30.81" data-c="#EFE9DE" data-d="#143746">a</span><span class="xw" data-t="30.89" data-c="#EFE9DE" data-d="#143746">veteran</span></span>
+  <span class="xl" style="margin-top:6px"><span class="xw" data-t="31.29" data-c="#F08A5D" data-d="#7E3D22">this</span><span class="xw" data-t="31.45" data-c="#F08A5D" data-d="#7E3D22">week</span></span>
 </div></div>
 
-<!-- FACE D: the limit only matters if you have a VA loan out there and you kept your first one -->
-<div class="sm" id="sD" style="top:262px;font-size:56px" data-w="30.24,30.39,30.79,31.03,31.51">the limit only matters if</div>
-<div class="persp"><div class="rot" id="rD" style="left:72px;top:338px;font-size:106px">
-  <span class="xl"><span class="xw" data-t="31.75" data-c="#EFE9DE" data-d="#143746">you</span><span class="xw" data-t="31.99" data-c="#EFE9DE" data-d="#143746">have</span><span class="xw" data-t="32.31" data-c="#EFE9DE" data-d="#143746">a</span><span class="xw" data-t="32.47" data-c="#EFE9DE" data-d="#143746">VA</span></span>
-  <span class="xl" style="margin-top:6px"><span class="xw" data-t="32.95" data-c="#F08A5D" data-d="#7E3D22">loan</span><span class="xw" data-t="33.27" data-c="#F08A5D" data-d="#7E3D22">out</span><span class="xw" data-t="33.51" data-c="#F08A5D" data-d="#7E3D22">there</span></span>
+<!-- CUT[2]: his real example. The home he keeps, the multi-unit he buys, then $95,000 down becomes $65,000 -->
+<div class="sm" id="s3" style="top:286px;font-size:58px" data-w="31.71,31.87,32.19,32.59,32.83,32.91,33.07,33.47">he owns his home with a VA loan</div>
+<div class="persp" style="perspective-origin:500px 760px"><div class="rot" id="r4" style="left:0;top:0;width:1080px;height:1920px">
+  <div class="ph" id="ph1" style="background-image:url(house.jpg)"></div>
+  <div class="ph" id="ph2" style="background-image:url(multi.jpg)"></div>
+  <div class="tag" id="tg1">keeping it as a rental</div>
+  <div class="tag" id="tg2" style="background:#6FE3C1;color:#0B2A22">buying a multi-unit</div>
 </div></div>
-
-<!-- CUT[3]: an extra $34,000 more house with nothing down -->
-<div class="sm" id="s3" style="top:210px;font-size:1px" data-w="0">.</div>
-<div class="persp" style="perspective-origin:480px 600px"><div class="rot" id="r4" style="left:0;top:0;width:1080px;height:1500px"><div id="photoBack"></div><div id="photo"></div></div></div>
-<div class="persp" style="perspective-origin:500px 1100px"><div class="rot" id="r3" style="left:72px;top:912px;font-size:164px">
-  <span class="xl"><span class="xw" data-t="37.6" data-c="#6FE3C1" data-d="#17705A" data-n="34">+$34,000</span></span>
-  <span class="xl" style="margin-top:14px"><span class="xw" data-t="38.54" data-c="#F4EFE4" data-d="#8C8676" style="font-size:.62em">more</span><span class="xw" data-t="38.77" data-c="#F4EFE4" data-d="#8C8676" style="font-size:.62em">house</span></span>
+<div class="sm" id="s4" style="top:286px;font-size:60px" data-w="39.26,39.26,39.50,40.94">on the 2026 limit</div>
+<div class="sm" id="s5" style="top:286px;font-size:60px" data-w="44.04,44.04,44.20,45.56">on the 2027 limit</div>
+<div class="persp" style="perspective-origin:500px 560px"><div class="rot" id="r5" style="left:70px;top:376px;font-size:196px">
+  <span class="xl"><span class="xw" id="dn" data-t="42.02" data-c="#F4EFE4" data-d="#8C8676" data-n="36" style="font-variant-numeric:tabular-nums">$95,000</span></span>
 </div></div>
-<div id="zero">$0 down</div>
-<div id="foot2" style="position:absolute;left:76px;top:1380px;font-size:22px;font-weight:600;line-height:1.4;color:rgba(239,233,222,.66);opacity:0">Example, Orange County: a $400,000 VA loan still out.<br>Zero-down price goes from $849,125 to $883,100.</div>
+<div class="persp" style="perspective-origin:500px 1000px"><div class="rot" id="rr" style="left:0;top:0;width:1080px;height:1920px">
+  <div class="rowc" id="row1" style="top:924px"><span>2026 limit</span><b>$95,000 down</b></div>
+  <div class="rowc" id="row2" style="top:1080px"><span>2027 limit</span><b style="color:#6FE3C1">$65,000 down</b></div>
+</div></div>
+<div class="sm" id="s6" style="top:286px;font-size:58px" data-w="48.40,48.80,49.60,49.92">same veteran, same property,</div>
+<div class="persp" style="perspective-origin:500px 560px"><div class="rot" id="r6" style="left:70px;top:376px;font-size:186px">
+  <span class="xl"><span class="xw" data-t="50.68" data-c="#F08A5D" data-d="#7E3D22" data-n="36">$30,000</span></span>
+  <span class="xl" style="margin-top:8px"><span class="xw" data-t="51.76" data-c="#F4EFE4" data-d="#8C8676" style="font-size:.5em">less</span><span class="xw" data-t="52.08" data-c="#F4EFE4" data-d="#8C8676" style="font-size:.5em">out</span><span class="xw" data-t="52.24" data-c="#F4EFE4" data-d="#8C8676" style="font-size:.5em">of</span><span class="xw" data-t="52.40" data-c="#F4EFE4" data-d="#8C8676" style="font-size:.5em">pocket</span></span>
+</div></div>
+<div class="sm" id="s7" style="top:1262px;font-size:58px" data-w="52.96,53.28,53.52,53.68,54.1">that's why these numbers matter</div>
+<div id="foot2">His real numbers, from a pre-approval this week.</div>
 
-<!-- FACE E: Veterans, did you know you can use your loan twice? -->
-<div class="sm" id="sE" style="top:262px;font-size:54px" data-w="40.85,41.49,41.65,41.73,41.89,41.97">veterans, did you know you can</div>
-<div class="persp"><div class="rot" id="rE" style="left:72px;top:338px;font-size:112px">
-  <span class="xl"><span class="xw" data-t="42.05" data-c="#EFE9DE" data-d="#143746">use</span><span class="xw" data-t="42.21" data-c="#EFE9DE" data-d="#143746">your</span><span class="xw" data-t="42.37" data-c="#EFE9DE" data-d="#143746">loan</span></span>
-  <span class="xl" style="margin-top:6px"><span class="xw" data-t="42.69" data-c="#F08A5D" data-d="#7E3D22" style="font-size:1.2em">twice?</span></span>
+<!-- FACE D (clip d): Veterans, did you know you could use your VA loan twice? Message me for more details. -->
+<div class="sm" id="sE" style="top:262px;font-size:54px" data-w="54.72,55.68,55.84,56.00,56.08,56.24">veterans, did you know you could</div>
+<div class="persp"><div class="rot" id="rE" style="left:72px;top:338px;font-size:94px">
+  <span class="xl"><span class="xw" data-t="56.40" data-c="#EFE9DE" data-d="#143746">use</span><span class="xw" data-t="56.56" data-c="#EFE9DE" data-d="#143746">your</span><span class="xw" data-t="56.72" data-c="#EFE9DE" data-d="#143746">VA</span><span class="xw" data-t="57.12" data-c="#EFE9DE" data-d="#143746">loan</span></span>
+  <span class="xl" style="margin-top:6px"><span class="xw" data-t="57.44" data-c="#F08A5D" data-d="#7E3D22" style="font-size:1.2em">twice?</span></span>
 </div></div>
 <svg id="under" width="700" height="40"><path id="up" d="M8 22 C 150 6, 330 34, 450 16 S 620 10, 680 24" fill="none" stroke="#F08A5D" stroke-width="12" stroke-linecap="round"/></svg>
+<div class="sm" id="sF" style="top:620px;font-size:54px" data-w="58.08,58.64,58.80,58.96,59.20">message me for more details</div>
 
 <div class="zone" style="left:0;top:0;width:1080px;height:250px"></div>
 <div class="zone" style="left:0;top:1450px;width:1080px;height:470px"></div>
 <div class="zone" style="left:940px;top:0;width:140px;height:1920px"></div>
 
 <script>
-// Times are Parakeet word starts on videos/va-limit/cut.mp4 (graphics/va-limit/tight-cut.py prints them).
-const CUT = [[3.13, 4.97], [8.10, 19.97], [24.13, 30.23], [36.87, 40.83]];   // full-screen cutaways; keep assemble.sh CUTAWAYS in step
-const T = { ocIn: 8.11, ocRoll: 9.44, ocUp: 12.9, sdIn: 14.37, sdRoll: 15.62, sdUp: 18.12,
-            sw: 25.19, lim: 25.6, off: 26.63, home: 36.9, zero: 40.3, last: 42.95 };
+// Times are Parakeet word starts on videos/va-limit2/cut.mp4 (graphics/va-limit/tight-cut.py prints them).
+const CUT = [[10.87, 17.53], [20.1, 27.47], [31.67, 54.63]];   // full-screen cutaways; keep assemble.sh CUTAWAYS in step
+const T = { ocIn: 10.9, ocRoll: 12.19, ocUp: 13.25, sdIn: 14.29, sdRoll: 15.79, sdUp: 16.85,
+            sw: 21.04, lim: 21.6, off: 22.64, home: 31.7, rent: 35.5, multi: 36.95, mtag: 38.0,
+            e3: 38.8, n95: 42.02, n65: 46.72, e4: 48.33, last: 57.75 };
 const $ = (id) => document.getElementById(id);
 const cl = (x) => Math.max(0, Math.min(1, x));
 const p = (t, a, d) => cl((t - a) / d);
@@ -181,31 +198,24 @@ function ext(id, t, outAt, sway = 1, spin = 28) {
     w.style.transform = `scale(${back(k) * o}) rotateY(${(1 - out3(k)) * spin}deg) rotateX(${(1 - out3(k)) * -40}deg)`; });
   r.style.transform = `rotateY(${-13 + Math.sin(t * 1.5 + r.offsetTop) * 7 * sway}deg) rotateX(${6 + Math.cos(t * 1.2) * 3 * sway}deg)`;
 }
-const AP = $("ap"), AL = AP.getTotalLength();
 
 window.seek = (t) => {
   const inC = (k) => t >= CUT[k][0] && t < CUT[k][1], on = CUT.some((_, k) => inC(k));
-  $("tint").style.opacity = on ? 1 : 0; $("scrim").style.opacity = on ? 0 : 1;
+  $("tint").style.opacity = on ? 1 : 0; $("scrim").style.opacity = on ? 0 : p(t, 3.6, .4);
 
-  // his five takes
-  flat("sA", t, CUT[0][0] - .12); ext("rA", t, CUT[0][0] - .12);
-  flat("sB", t, CUT[1][0] - .12); ext("rB", t, CUT[1][0] - .12);
-  flat("sC", t, CUT[2][0] - .5); ext("rC", t, CUT[2][0] - .5);
-  flat("sD", t, CUT[3][0] - .5); ext("rD", t, CUT[3][0] - .5);
-  flat("sE", t, 999); ext("rE", t, 999, .7);
+  // his four takes
+  flat("sA", t, 6.72); ext("rA", t, 6.72);
+  flat("sB", t, CUT[0][0] - .12); ext("rB", t, CUT[0][0] - .12);
+  flat("sC", t, CUT[1][0] - .1); ext("rC", t, CUT[1][0] - .1);
+  flat("sD", t, 29.7); ext("rD", t, 29.7);
+  flat("sD2", t, CUT[2][0] - .1); ext("rD2", t, CUT[2][0] - .1);
+  flat("sE", t, 999); ext("rE", t, 999, .7); flat("sF", t, 999);
   const up = $("up"), UL = up.getTotalLength(), u = out3(p(t, T.last, .2));
   up.style.strokeDasharray = UL; up.style.strokeDashoffset = UL * (1 - u); $("under").style.opacity = u > 0 ? 1 : 0;
 
-  // CUT[0]: went up for 2027
-  flat("s0", t, CUT[0][1] - .05); $("s0").style.visibility = inC(0) ? "visible" : "hidden"; ext("r0", t, CUT[0][1] - .05, .7);
-  const ag = io(p(t, CUT[0][0], 1.0)); $("arrow").style.opacity = inC(0) ? 1 : 0;
-  AP.style.strokeDasharray = AL; AP.style.strokeDashoffset = AL * (1 - ag);
-  const a1 = AP.getPointAtLength(AL * ag), a0 = AP.getPointAtLength(Math.max(0, AL * ag - 30));
-  $("ah").setAttribute("transform", `translate(${a1.x},${a1.y}) rotate(${Math.atan2(a1.y - a0.y, a1.x - a0.x) * 180 / Math.PI})`);
-
-  // CUT[1]: the two county cards; each number rolls from the 2026 limit to the 2027 one as he starts saying it
-  const c = inC(1);
-  $("eb").style.opacity = c ? p(t, CUT[1][0], .25) : 0; $("foot").style.opacity = c ? p(t, CUT[1][0] + .3, .3) : 0;
+  // CUT[0]: the two county cards; each number rolls from the 2026 limit to the 2027 one as he starts saying it
+  const c = inC(0);
+  $("eb").style.opacity = c ? p(t, CUT[0][0], .25) : 0; $("foot").style.opacity = c ? p(t, CUT[0][0] + .3, .3) : 0;
   [["c1", "n1", "w1", "u1", "sh1", T.ocIn, T.ocRoll, T.ocUp, 1249125, 1283100, -1], ["c2", "n2", "w2", "u2", "sh2", T.sdIn, T.sdRoll, T.sdUp, 1104000, 1143100, 1]].forEach(([cid, nid, wid, uid, sid, tin, troll, tup, a, b, dir]) => {
     const k = back(p(t, tin, .5)), fl = Math.sin(t * 1.3 + dir);
     $(cid).style.transform = c ? `translateX(${(1 - out3(p(t, tin, .5))) * 900 * -dir}px) rotateY(${dir * -7 + (1 - k) * 60 * dir + fl * 3}deg) rotateX(${3 + fl}deg) scale(${p(t, tin, .5) > 0 ? .7 + .3 * k : 0})` : "scale(0)";
@@ -216,24 +226,42 @@ window.seek = (t) => {
     $(sid).style.left = (-400 + 1700 * p(t, tin + .2, 1.1)) + "px";
   });
 
-  // CUT[2]: the switch flips on "entitlement", the limit marker is struck and the slider runs off the glass on "doesn't matter"
-  const e = inC(2), fl2 = Math.sin(t * 1.2);
-  flat("s2", t, CUT[2][1] - .05); $("s2").style.visibility = e ? "visible" : "hidden";
-  $("panel").style.transform = e ? `translateY(${(1 - out3(p(t, CUT[2][0], .4))) * 500}px) rotateY(${-6 + fl2 * 3}deg) rotateX(${4 + fl2}deg) scale(${.8 + .2 * back(p(t, CUT[2][0], .4))})` : "scale(0)";
+  // CUT[1]: the switch flips on "entitlement", the limit is struck and the slider runs off the glass on "doesn't apply"
+  const e = inC(1), fl2 = Math.sin(t * 1.2);
+  flat("s2", t, CUT[1][1] - .05); $("s2").style.visibility = e ? "visible" : "hidden";
+  flat("s2b", t, CUT[1][1] - .05); $("s2b").style.visibility = e ? "visible" : "hidden";
+  $("panel").style.transform = e ? `translateY(${(1 - out3(p(t, CUT[1][0], .4))) * 500}px) rotateY(${-6 + fl2 * 3}deg) rotateX(${4 + fl2}deg) scale(${.8 + .2 * back(p(t, CUT[1][0], .4))})` : "scale(0)";
   const s = out3(p(t, T.sw, .25)); $("knob").style.left = (8 + 60 * s) + "px"; $("sw").style.background = s > .5 ? "#6FE3C1" : "rgba(255,255,255,.22)"; $("sw").style.boxShadow = s > .5 ? "0 0 30px rgba(91,240,196,.7)" : "none";
   const lim = out3(p(t, T.lim, .5)), off = io(p(t, T.off, .7)), x = 520 * lim + 900 * off;
   $("fill").style.width = x + "px"; $("thumb").style.left = (x - 32) + "px"; $("track").style.width = (780 + 500 * off) + "px";
   $("cap").style.left = (48 + 520 - 150) + "px"; $("cap").style.opacity = p(t, T.lim, .3); $("cap").innerHTML = off > .1 ? "<s>$1,283,100</s>" : "$1,283,100";
-  ext("r2", t, CUT[2][1] - .05, .6);
+  ext("r2", t, CUT[1][1] - .05, .6);
 
-  // CUT[3]: the home
-  const h = inC(3), hin = p(t, T.home, .45), k4 = back(hin), fl4 = Math.sin(t * 1.6);
-  $("r4").style.transform = `translate(${(1 - out3(hin)) * 820}px, 0px)`;
-  $("photo").style.transform = h ? `rotateY(${-15 + (1 - k4) * -70 + fl4 * 5}deg) rotateX(${7 + fl4 * 2}deg) rotateZ(${-3 + (1 - k4) * 12}deg) scale(${.6 + .4 * k4})` : "scale(0)";
-  $("photoBack").style.transform = h ? `translate(${-90 + fl4 * -10}px, -40px) translateZ(-280px) rotateY(${-10 + fl4 * 2}deg) rotateZ(5deg) scale(1.05)` : "scale(0)";
-  ext("r3", t, CUT[3][1] - .05, .6);
-  $("zero").style.transform = h ? `rotate(-5deg) scale(${back(p(t, T.zero, .3)) * pulse(t, T.zero + .3)})` : "scale(0)";
-  $("foot2").style.opacity = h ? p(t, T.home + .5, .3) : 0;
+  // CUT[2]: his example
+  const x3 = inC(2), fl4 = Math.sin(t * 1.5);
+  // the home he keeps, then the multi-unit he buys comes forward and the home drops back out of focus
+  const hs = x3 && t < T.e3, hin = back(p(t, T.home, .45)), m = out3(p(t, T.multi, .5)), mk = back(p(t, T.multi, .5));
+  flat("s3", t, T.multi - .15); $("s3").style.visibility = x3 ? "visible" : "hidden";
+  $("ph1").style.transform = hs ? `translate(${-150 * m}px, ${-60 * m}px) translateZ(${-320 * m}px) rotateY(${-14 + (1 - hin) * -70 + fl4 * 4}deg) rotateX(${6 + fl4 * 1.5}deg) rotateZ(${-3 + 6 * m}deg) scale(${.6 + .4 * hin})` : "scale(0)";
+  $("ph1").style.filter = `blur(${9 * m}px) brightness(${1 - .35 * m})`;
+  $("ph2").style.transform = hs && p(t, T.multi, .5) > 0 ? `translateX(${(1 - m) * 900}px) rotateY(${12 + (1 - mk) * 60 - fl4 * 4}deg) rotateX(${5 - fl4 * 1.5}deg) rotateZ(${3}deg) scale(${.6 + .4 * mk})` : "scale(0)";
+  $("tg1").style.transform = hs ? `translateZ(160px) rotate(-5deg) scale(${back(p(t, T.rent, .3)) * (1 - m)})` : "scale(0)";
+  $("tg2").style.transform = hs ? `translateZ(180px) rotate(4deg) scale(${back(p(t, T.mtag, .3))})` : "scale(0)";
+  // the money: $95,000 on the 2026 limit, rolling down to $65,000 on the 2027 limit as he says it
+  const e3 = x3 && t >= T.e3;
+  flat("s4", t, 43.9); $("s4").style.visibility = e3 ? "visible" : "hidden";
+  flat("s5", t, T.e4 - .1); $("s5").style.visibility = e3 ? "visible" : "hidden";
+  const r65 = out3(p(t, T.n65, .4)), dn = $("dn");
+  const v = usd(95000 - 30000 * r65); if (dn._s !== v) { dn._s = v; dn._layers.forEach((l) => l.textContent = v); }
+  dn._layers[dn._layers.length - 1].style.color = r65 > .5 ? "#6FE3C1" : "#F4EFE4";
+  ext("r5", t, T.e4 - .08, .55);
+  [["row1", T.n95 + .1], ["row2", T.n65 + .1]].forEach(([id, at], i) => { const k = back(p(t, at, .35));
+    $(id).style.transform = e3 ? `translateX(${(1 - out3(p(t, at, .35))) * 700}px) rotateY(${-6 + fl4 * 2}deg) rotateX(3deg) scale(${p(t, at, .35) > 0 ? .8 + .2 * k : 0})` : "scale(0)";
+    $(id).style.opacity = i === 0 ? 1 - .45 * p(t, T.n65, .4) : 1; });
+  flat("s6", t, CUT[2][1] - .05); $("s6").style.visibility = e3 ? "visible" : "hidden";
+  ext("r6", t, CUT[2][1] - .05, .55);
+  flat("s7", t, CUT[2][1] - .05); $("s7").style.visibility = e3 ? "visible" : "hidden";
+  $("foot2").style.opacity = e3 ? p(t, T.n95, .3) : 0;
 };
 if (location.hash.includes("zones")) document.querySelectorAll(".zone").forEach((z) => z.style.display = "block");
 window.seek(0);
