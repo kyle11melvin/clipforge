@@ -23,7 +23,8 @@
 <div class="head">The VA<br>loan limit<br><span class="t">just went up.</span></div>
 <script>
 // Hook options (2026-11-29), all his spoken words: default = his opening line, #h2 = the turn, #h3 = his closing question. #b still switches the type.
-const H = { h2: 'What most<br>veterans<br><span class="t">don\'t know.</span>', h3: 'You can use<br>your VA loan<br><span class="t">twice.</span>' };
+const H = { h2: 'What most<br>veterans<br><span class="t">don\'t know.</span>', h3: 'You can use<br>your VA loan<br><span class="t">twice.</span>',
+  h4: 'You can have<br>two VA loans<br><span class="t">at once.</span>', h5: 'You can have<br>two VA loans<br><span class="t">at the<br>same time.</span>' };
 const k = location.hash.replace('#', ''); if (H[k]) document.querySelector('.head').innerHTML = H[k];
 if (k === 'b') document.documentElement.classList.add('b'); window.seek = () => {};</script>
 </body></html>
