@@ -3,6 +3,8 @@
 <title>A Little Light Home</title>
 <style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
 <canvas id="c" width="1920" height="1080" style="width:100vw;height:100vh"></canvas>
+<script src="puppet.js"></script><script src="poses.js"></script>
+<script src="chars/A_side.js"></script>
 <script>
 // "A Little Light Home": twelve 10 s shots on four painted plates (1536x1024).
 // Everything in a shot is placed in plate pixels; the camera is a 16:9 rectangle [x, y, w] on the plate.
@@ -10,9 +12,9 @@
 const W = 1920, H = 1080, cv = document.getElementById('c'), ctx = cv.getContext('2d');
 const PLACEHOLDERS = !location.hash.includes('noactors');
 const img = {};
-const ready = Promise.all(['b1', 'b2', 'b3', 'b4'].map(n => new Promise(res => {
+const ready = Promise.all([...['b1', 'b2', 'b3', 'b4'].map(n => new Promise(res => {
   const i = new Image(); i.onload = res; i.src = `bg/${n}.jpg`; img[n] = i;
-})));
+})), ...Object.keys(window.RIGS || {}).map(n => puppet(n).ready)]);
 
 // ---------- helpers ----------
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
@@ -147,10 +149,18 @@ function breeze(t, t0, t1, box, seed = 9) {
 }
 
 // ---------- characters (stand-ins) ----------
-const CAST = { A: { c: '#8f7a6a', w: 210, h: 120 }, B: { c: '#d9a23a', w: 140, h: 96 }, C: { c: '#7fae5e', w: 62, h: 96 },
+// H = drawn height on the plate once the real art is in
+const CAST = { A: { c: '#8f7a6a', w: 210, h: 120, H: 225, pose: 'walkQuad' }, B: { c: '#d9a23a', w: 140, h: 96 }, C: { c: '#7fae5e', w: 62, h: 96 },
                D: { c: '#9a7a58', w: 70, h: 44 }, E: { c: '#5f8f5a', w: 180, h: 92 } };
 // x,y = where the feet stand. walk = cycles per second of bob; s = scale; sink = fraction hidden by water
 function actor(id, x, y, t, { s = 1, walk = 0, sink = 0, squash = 0, fly = false, tint = 0 } = {}) {
+  const k0 = CAST[id], rigName = id + '_side';
+  if (window.RIGS && window.RIGS[rigName] && !fly) {
+    const P = POSES[k0.pose](t, walk ? 1 : 0, 1.15 * (walk || 1) / 0.9, id.charCodeAt(0));
+    const hh = k0.H * s;
+    ctx.fillStyle = 'rgba(20,25,10,.28)'; ctx.beginPath(); ctx.ellipse(x, y + 1, hh * 0.42, hh * 0.035, 0, 0, 7); ctx.fill();
+    puppet(rigName).draw(ctx, x, y + (P.dy || 0) * hh / 760 + hh * 0.012, hh, P); return;
+  }
   if (!PLACEHOLDERS) return;
   const k = CAST[id], w = k.w * s, h = k.h * s * (1 - 0.18 * squash);
   const bob = walk ? Math.abs(Math.sin(t * Math.PI * walk * 2)) * 5 * s : Math.sin(t * 1.6 + x) * 1.2;
