@@ -3,7 +3,7 @@
 <style>
   /* Reel cover, Coastal Money two-tone (the look of the "You want a better deal on a house?" cover, 2026-11-05):
      a frame from footage-graded.mp4 under a navy tint, the spoken hook above his head, terracotta turn on the last
-     line. Frame: videos/va-limit2/cover-frame.png (59.8 s of the reshoot cut, his smile at the end). Headline stays
+     line. Frame: videos/va-limit2/cover-frame.png (56.0 s of the 56.1 s cut, his smile at the end). Headline stays
      inside the centre 4:5 (y 240–1680) for the grid crop. #b = Nunito white-with-stroke variant (his reel-cover type). */
   @font-face { font-family: "Sora"; src: url("../fonts/Sora.ttf"); font-weight: 100 800; }
   @font-face { font-family: "Nunito"; font-weight: 800; src: url("../../assets/fonts/Nunito-800-latin.woff2") format("woff2"); }
@@ -21,5 +21,9 @@
 <img class="frame" src="../../videos/va-limit2/cover-frame.png">
 <div class="tint"></div>
 <div class="head">The VA<br>loan limit<br><span class="t">just went up.</span></div>
-<script>if (location.hash === '#b') document.documentElement.classList.add('b'); window.seek = () => {};</script>
+<script>
+// Hook options (2026-11-29), all his spoken words: default = his opening line, #h2 = the turn, #h3 = his closing question. #b still switches the type.
+const H = { h2: 'What most<br>veterans<br><span class="t">don\'t know.</span>', h3: 'You can use<br>your VA loan<br><span class="t">twice.</span>' };
+const k = location.hash.replace('#', ''); if (H[k]) document.querySelector('.head').innerHTML = H[k];
+if (k === 'b') document.documentElement.classList.add('b'); window.seek = () => {};</script>
 </body></html>

@@ -64,6 +64,12 @@ his standing brief. Read it before touching anything.
   audio, caption) and left of x=940 (like/comment/share column). Probe stills with those zones drawn in red
   before rendering. A three-line hook does not fit between the chrome and his head in a full-bleed selfie,
   so put the photo lower on a navy ground with a scrim blending the join (see `graphics/price-cuts/`).
+- **Runway (2026-11-29)** — his Runway connector is attached (`mcp__Runway__*`, load with ToolSearch; `whoami` shows the
+  credit balance). It generates stills and short clips on his plan's monthly credits. **At the planning step of every
+  video, check where a generated shot beats a stock photo or a stand-in** (a house, a building, a street, an object
+  nobody filmed; animating drawn stills for the personal account) and use it there. His face, voice, type and numbers
+  stay real footage and clipforge graphics. Results are signed URLs to curl; a clip goes inside a rendered card the
+  way `graphics/va-limit/overlay.html` does it (frames swapped in an async `seek()`). Say what it cost in credits.
 - `.agents/skills/` — the 20 HyperFrames skills (symlinked into `.claude/skills/`), installed with
   `npx skills add heygen-com/hyperframes`. The ones that matter here: `talking-head-recut` (timed graphic
   cards over a clip that plays untouched, synced to the transcript, which is exactly the b-roll job),
