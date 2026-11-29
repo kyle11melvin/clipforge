@@ -134,13 +134,13 @@
 <div class="sm" id="s3" style="top:286px;font-size:58px" data-w="31.71,31.87,32.19,32.59,32.83,32.91,33.07,33.47">he owns his home with a VA loan</div>
 <div class="persp" style="perspective-origin:500px 760px"><div class="rot" id="r4" style="left:0;top:0;width:1080px;height:1920px">
   <div class="ph" id="ph1" style="background-image:url(house.jpg)"></div>
-  <div class="ph" id="ph2" style="background-image:url(multi.jpg)"></div>
+  <div class="ph" id="ph2" style="background-image:url(runway/f/001.jpg)"><img id="ph2v" src="runway/f/001.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:8px"></div>
   <div class="tag" id="tg1">keeping it as a rental</div>
   <div class="tag" id="tg2">Mortgage $6,200 / mo</div>
-  <div class="unit" id="un0" style="left:150px;top:430px;background:#F4EFE4">he lives here</div>
-  <div class="unit" id="un1" style="left:520px;top:430px">$4,500 rent</div>
-  <div class="unit" id="un2" style="left:150px;top:640px">$4,500 rent</div>
-  <div class="unit" id="un3" style="left:520px;top:640px">$4,500 rent</div>
+  <div class="unit" id="un0" style="left:150px;top:600px;background:#F4EFE4">he lives here</div>
+  <div class="unit" id="un1" style="left:520px;top:600px">$4,500 rent</div>
+  <div class="unit" id="un2" style="left:150px;top:748px">$4,500 rent</div>
+  <div class="unit" id="un3" style="left:520px;top:748px">$4,500 rent</div>
 </div></div>
 <div class="sm" id="s3b" style="top:286px;font-size:58px" data-w="36.91,37.15,37.31,37.63,38.03">and he's buying a multi-unit</div>
 <div class="sm" id="s4" style="top:286px;font-size:60px" data-w="41.62,41.62,41.7,41.8">on the 2026 limit</div>
@@ -209,7 +209,12 @@ function ext(id, t, outAt, sway = 1, spin = 28) {
 }
 
 const OFF = 3.8;     // the greeting was cut after these cues were timed; every time above is on the old clock
-window.seek = (t0) => { const t = t0 + OFF;
+// The multi-unit is a 5 s Runway clip (runway/fourplex.mp4, 24 fps, frames in runway/f/ made by assemble.sh): the frame for
+// time t is put in the card and decoded before the renderer takes its screenshot, so seek() returns a promise.
+window.seek = async (t0) => { draw(t0); const t = t0 + OFF, n = Math.max(1, Math.min(121, Math.round((t - T.multi) * 24) + 1));
+  const im = $("ph2v"), src = "runway/f/" + String(n).padStart(3, "0") + ".jpg";
+  if (im.dataset.n != n) { im.dataset.n = n; im.src = src; try { await im.decode(); } catch (e) {} } };
+const draw = (t0) => { const t = t0 + OFF;
   const inC = (k) => t >= CUT[k][0] && t < CUT[k][1], on = CUT.some((_, k) => inC(k));
   $("tint").style.opacity = on ? 1 : 0; $("scrim").style.opacity = on ? 0 : p(t, 3.6, .4);
 

@@ -11,6 +11,7 @@ cd "$ROOT/videos/va-limit2"
 DUR=56.1; SFX=${SFX:-0.5}
 # his footage is blurred and darkened under each cutaway (CUT in overlay.html, minus its OFF of 3.8 s): the glass and the cards sit over it
 CUTAWAYS="between(t,7.07,13.73)+between(t,16.3,23.67)+between(t,27.87,50.83)"
+[ -f "$G/runway/f/001.jpg" ] || { mkdir -p "$G/runway/f"; ffmpeg -v error -y -i "$G/runway/fourplex.mp4" -vf scale=900:-2:flags=lanczos -q:v 3 "$G/runway/f/%03d.jpg"; }
 [ -f overlay.mov ] && [ -z "$FORCE" ] || node "$ROOT/src/graphics/render.mjs" "$G/overlay.html" overlay.mov --alpha --duration $DUR --workers 3
 python3 "$ROOT/src/music/chalk.py" sfx.wav "$G/sfx.json" --dur $DUR
 ffmpeg -v error -y -i cut.mp4 -i overlay.mov -i sfx.wav -filter_complex "\
