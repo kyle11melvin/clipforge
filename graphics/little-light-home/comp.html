@@ -4,7 +4,7 @@
 <style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
 <canvas id="c" width="1920" height="1080" style="width:100vw;height:100vh"></canvas>
 <script src="puppet.js"></script><script src="poses.js"></script>
-<script src="chars/A_side.js"></script>
+<script src="chars/A_side.js"></script><script src="chars/A_front.js"></script><script src="chars/B_side.js"></script><script src="chars/B_front.js"></script><script src="chars/C_side.js"></script><script src="chars/C_front.js"></script><script src="chars/D_fly.js"></script><script src="chars/D_stand.js"></script><script src="chars/E_side.js"></script><script src="chars/E_front.js"></script>
 <script>
 // "A Little Light Home": twelve 10 s shots on four painted plates (1536x1024).
 // Everything in a shot is placed in plate pixels; the camera is a 16:9 rectangle [x, y, w] on the plate.
@@ -148,150 +148,183 @@ function breeze(t, t0, t1, box, seed = 9) {
   ctx.restore();
 }
 
-// ---------- characters (stand-ins) ----------
-// H = drawn height on the plate once the real art is in
-const CAST = { A: { c: '#8f7a6a', w: 210, h: 120, H: 225, pose: 'walkQuad' }, B: { c: '#d9a23a', w: 140, h: 96 }, C: { c: '#7fae5e', w: 62, h: 96 },
-               D: { c: '#9a7a58', w: 70, h: 44 }, E: { c: '#5f8f5a', w: 180, h: 92 } };
-// x,y = where the feet stand. walk = cycles per second of bob; s = scale; sink = fraction hidden by water
-function actor(id, x, y, t, { s = 1, walk = 0, sink = 0, squash = 0, fly = false, tint = 0 } = {}) {
-  const k0 = CAST[id], rigName = id + '_side';
-  if (window.RIGS && window.RIGS[rigName] && !fly) {
-    const P = POSES[k0.pose](t, walk ? 1 : 0, 1.15 * (walk || 1) / 0.9, id.charCodeAt(0));
-    const hh = k0.H * s;
-    ctx.fillStyle = 'rgba(20,25,10,.28)'; ctx.beginPath(); ctx.ellipse(x, y + 1, hh * 0.42, hh * 0.035, 0, 0, 7); ctx.fill();
-    puppet(rigName).draw(ctx, x, y + (P.dy || 0) * hh / 760 + hh * 0.012, hh, P); return;
-  }
-  if (!PLACEHOLDERS) return;
-  const k = CAST[id], w = k.w * s, h = k.h * s * (1 - 0.18 * squash);
-  const bob = walk ? Math.abs(Math.sin(t * Math.PI * walk * 2)) * 5 * s : Math.sin(t * 1.6 + x) * 1.2;
-  ctx.save();
-  if (!fly) { ctx.fillStyle = 'rgba(20,25,10,.25)'; ctx.beginPath(); ctx.ellipse(x, y + 2, w * 0.48, 7 * s, 0, 0, 7); ctx.fill(); }
-  if (sink) { ctx.beginPath(); ctx.rect(x - w, y - h * 2, w * 2, h * 2 + h * (0) - h * sink + (h)); ctx.clip(); }
-  ctx.translate(x, y - bob - (sink ? -h * sink : 0));
-  if (sink) { ctx.restore(); ctx.save(); ctx.beginPath(); ctx.rect(x - w, y - h * 3, w * 2, h * 3); ctx.clip(); ctx.translate(x, y + h * sink - bob); }
-  ctx.globalAlpha = 0.86; ctx.fillStyle = k.c; ctx.strokeStyle = 'rgba(40,30,20,.85)'; ctx.lineWidth = 3;
-  ctx.beginPath();
-  if (fly) { const f = Math.sin(t * 9) * 0.5; ctx.moveTo(-w * .8, -h * (0.5 + f)); ctx.quadraticCurveTo(0, -h * .2, w * .8, -h * (0.5 + f));
-    ctx.quadraticCurveTo(0, h * .5, -w * .8, -h * (0.5 + f)); }
-  else ctx.roundRect(-w / 2, -h, w, h, Math.min(w, h) * 0.45);
-  ctx.fill(); ctx.stroke();
-  if (tint) { ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = `rgba(255,214,110,${0.35 * tint})`; ctx.fill(); ctx.globalCompositeOperation = 'source-over'; }
-  ctx.globalAlpha = 1; ctx.fillStyle = '#fff'; ctx.font = `700 ${Math.max(18, 30 * s)}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillText(id, 0, fly ? -h * 0.15 : -h / 2);
-  ctx.restore();
+// ---------- characters ----------
+// plate pixels per art pixel, so the five keep their lineup sizes whichever drawing is used
+const PX = { A_side: .30, A_front: .30, B_side: .157, B_front: .157, C_side: .173, C_front: .16, D_stand: .118, D_fly: .145, E_side: .172, E_front: .16 };
+const KIND = { A_side: 'walkQuad', B_side: 'walkQuad', E_side: 'walkQuad', C_side: 'walkBiped', D_fly: 'fly' };
+let CT = [1, 1, 1], Q = [];                       // character tint for the shot; draw queue (sorted by feet y)
+const at = (y, fn) => Q.push({ y, fn });
+function flush() { Q.sort((a, b) => a.y - b.y).forEach(q => q.fn()); Q = []; }
+// feet land on (x, y). walk 0..1, cyc steps/s, ang/off added to the pose, sink = plate px under water, hop = px up
+function act(name, x, y, t, o = {}) {
+  const { s = 1, flip = false, walk = 0, cyc, ang, sink = 0, hop = 0, rot = 0, seed = name.charCodeAt(0) * 1.3, blink, z = 0 } = o;
+  at(y + z, () => {
+    const P = POSES[KIND[name] || 'idle'](t, walk, cyc, seed), rig = window.RIGS[name], k = PX[name] * s, hh = rig.art[1] * k;
+    if (ang) for (const b in ang) P.ang[b] = (P.ang[b] || 0) + ang[b];
+    if (blink !== undefined) P.blink = blink;
+    P.tint = CT;
+    ctx.save();
+    if (name !== 'D_fly' && !sink) { ctx.fillStyle = 'rgba(15,20,10,.30)'; ctx.beginPath(); ctx.ellipse(x, y, rig.art[0] * k * 0.36, Math.max(4, hh * 0.035), 0, 0, 7); ctx.fill(); }
+    if (sink) { ctx.beginPath(); ctx.rect(x - 600, y - 900, 1200, 900); ctx.clip(); }
+    puppet(name).draw(ctx, x, y + sink + (P.dy || 0) * k - hop + hh * 0.012, hh, P, { flip, rot });
+    ctx.restore();
+  });
 }
+// where a drawing's marked point (e.g. Ducky's hands) lands on the plate
+function mark(name, m, x, y, { s = 1, flip = false } = {}) {
+  const r = window.RIGS[name], k = PX[name] * s, dx = (r.marks[m][0] - r.feet[0]) * k, dy = (r.marks[m][1] - r.feet[1]) * k;
+  return [x + (flip ? -dx : dx), y + dy];
+}
+const hopAt = (t, t0, h = 14, d = 0.45) => (t > t0 && t < t0 + d) ? Math.sin((t - t0) / d * Math.PI) * h : 0;
+const NIGHT = [0.60, 0.66, 0.95], WARM = [1, 0.95, 0.87];
+const mix3 = (a, b, u) => a.map((v, i) => lerp(v, b[i], u));
 
 // ---------- the twelve shots ----------
-// cam: [x, y, w] start -> end on the plate.  grade: [r,g,b,alpha] multiply wash.
+// cam: [x, y, w] start -> end on the plate.  grade: [r,g,b,alpha] multiply wash.  ct: character tint.
 const SHOTS = [
-  { bg: 'b1', cam: [[0, 130, 1536], [90, 150, 1420]], draw(t, u) {           // 1 sunset stroll
+  { bg: 'b1', cam: [[0, 130, 1536], [90, 150, 1420]], ct: WARM, draw(t, u) {           // 1 sunset stroll
       shimmer(t, B1_WATER);
-      const stop = 6.8, w = t < stop ? 0.9 : 0, adv = Math.min(t, stop) * 62;
-      leaf(1105, 872, { curl: 1, rot: -0.15 }); glow(1105, 868, 26, 0.55 * pulse(t, 0.8) * (0.4 + 0.6 * prog(t, 2, 5)));
-      actor('E', 150 + adv, 800, t, { walk: w }); actor('B', 330 + adv, 835, t + .3, { walk: w });
-      actor('C', 455 + adv, 850, t + .1, { walk: w * 1.3 }); actor('A', 610 + adv, 815, t + .2, { walk: w });
-      actor('D', 520 + adv, 640 + Math.sin(t * 1.4) * 14, t, { fly: true });
+      const w = 1 - eprog(t, 5.6, 6.6), adv = (t < 6.6 ? t - Math.max(0, t - 5.6) ** 2 / 2 : 6.1) * 50;
+      const look = eprog(t, 6.9, 8.2);
+      at(880, () => { leaf(1120, 880, { curl: 1, rot: -0.15 }); glow(1120, 876, 26, 0.6 * pulse(t, 0.8) * (0.35 + 0.65 * prog(t, 2, 5))); });
+      act('E_side', 150 + adv, 805, t, { walk: w }); act('B_side', 335 + adv, 842, t, { walk: w });
+      act('C_side', 480 + adv, 858, t, { walk: w }); if (t < 7.1) act('A_side', 650 + adv, 822, t, { walk: w, ang: { neck: 0.10 * eprog(t, 6.6, 7.1) } });
+      else act('A_front', 650 + adv - 20, 824, t, { hop: hopAt(t, 7.1, 10, .35), ang: { neck: -0.10 * (1 - look), head: 0.06 * Math.sin(t * 2.2) * look } });
+      act('D_fly', 560 + adv, 600 + Math.sin(t * 1.3) * 14, t, { s: .9 });
+      flush();
   } },
-  { bg: 'b1', cam: [[800, 590, 620], [850, 625, 520]], draw(t, u) {          // 2 a tiny discovery
-      const open = eprog(t, 12.6, 14.2), hop = eprog(t, 16.6, 17.8);
-      actor('A', 940, 850, t, { s: 1.1 }); actor('B', 1290, 880, t); actor('E', 1010, 800, t, { s: .8 });
-      leaf(1105, 872, { curl: 1 - open, rot: -0.15 });
-      actor('C', 1180, 905, t, { squash: 1 });
-      const fresh = eprog(t, 15.2, 16.4);                                    // Ducky offers a fresh leaf
-      const lx = lerp(1215, 1150, fresh), ly = lerp(860, 852, fresh);
-      if (fresh > 0) leaf(lx, ly, { len: 62, wid: 24, rot: 0.1, col: '#8dbb4c' });
-      const fx = lerp(1105, lx, hop), fy = lerp(866, ly - 6, hop) - Math.sin(hop * Math.PI) * 26;
-      firefly(fx, fy, t, 0.9, 0.35 + 0.65 * open);
+  { bg: 'b1', cam: [[800, 590, 620], [850, 625, 520]], ct: WARM, draw(t, u) {          // 2 a tiny discovery
+      const reach = eprog(t, 11.6, 12.8) * (1 - eprog(t, 14.4, 15.2)), open = eprog(t, 12.6, 14.2), hop = eprog(t, 16.6, 17.8);
+      const fresh = eprog(t, 15.2, 16.4), cx = 1005, cy = 918;
+      act('E_front', 950, 830, t, { s: .95 }); act('B_front', 878, 905, t);
+      act('A_front', 1300, 905, t, { flip: true, ang: { neck: 0.05 * Math.sin(t), head: 0.08 * open } });
+      act('D_stand', 1322, 918, t, { flip: true, hop: hopAt(t, 14.3, 10) + hopAt(t, 17.9, 12) });
+      at(872, () => leaf(1118, 874, { curl: 1 - open, rot: -0.15 }));
+      act('C_front', cx, cy, t, { ang: { arms: 0.22 * reach - 0.10 * fresh, head: 0.05 * reach }, hop: hopAt(t, 18.0, 8) });
+      flush();
+      const [hx, hy] = mark('C_front', 'hands', cx, cy);
+      if (fresh > 0) { ctx.globalAlpha = fresh; leaf(hx + 8, hy - 6 - 8 * fresh, { len: 54, wid: 21, rot: 0.08, col: '#8dbb4c' }); ctx.globalAlpha = 1; }
+      const fx = lerp(1118, hx + 8, hop), fy = lerp(868, hy - 20, hop) - Math.sin(hop * Math.PI) * 30;
+      firefly(fx, fy, t, 0.9, 0.3 + 0.7 * open);
   } },
-  { bg: 'b1', cam: [[470, 60, 900], [560, 30, 800]], grade: [255, 190, 150, .18], draw(t, u) {   // 3 looking for home
-      const up = eprog(t, 20.3, 23.4), back = eprog(t, 26.6, 29.6);
-      const x = lerp(lerp(620, 1010, up), 560, back), y = lerp(lerp(560, 230, up), 540, back) + Math.sin(t * 2.2) * 8;
-      swarm(t, { seed: 21, n: 9, box: [690, 432, 250, 34], t0: 23.2, spread: 1.2, r: 9, every: 0.35 });
-      actor('D', x, y, t, { fly: true, s: 1.5 });
+  { bg: 'b1', cam: [[470, 60, 900], [560, 30, 800]], grade: [255, 190, 150, .18], ct: [1, .9, .85], draw(t, u) {   // 3 looking for home
+      const up = eprog(t, 20.2, 23.2), back = eprog(t, 26.8, 29.8);
+      const x = lerp(lerp(600, 1010, up), 520, back), y = lerp(lerp(600, 250, up), 560, back);
+      swarm(t, { seed: 21, n: 9, box: [690, 432, 250, 34], t0: 23.4, spread: 1.2, r: 9, every: 0.35 });
+      const exc = t > 24.2 && t < 26.8 ? Math.sin((t - 24.2) * 9) * 10 : 0;
+      act('D_fly', x, y + exc, t, { s: 1.45, flip: back > 0.02, rot: back > 0.02 ? 0.25 * Math.sin(back * Math.PI) : -0.3 * Math.sin(up * Math.PI) });
+      flush();
   } },
-  { bg: 'b2', cam: [[250, 330, 1050], [330, 380, 930]], draw(t, u) {         // 4 Cera's solution
+  { bg: 'b2', cam: [[250, 330, 1050], [330, 380, 930]], ct: WARM, draw(t, u) {         // 4 the three-horn's solution
       shimmer(t, B2_WATER, { n: 60, a: 0.38 });
-      const p = eprog(t, 31.2, 36.6), settle = t > 36.6 ? Math.sin((t - 36.6) * 16) * Math.exp(-(t - 36.6) * 5) * 0.03 : 0;
-      const cx = lerp(380, 752, p), rot = lerp(-0.22, 0, p) + settle;
-      log(cx, 596, 470, 46, rot);
-      if (p > 0.6 && p < 1) ripple(900, 612, t, 35.2, 70);
-      ripple(752, 620, t, 36.6, 150, .6);
-      actor('B', lerp(95, 440, p) - (t > 37.2 ? eprog(t, 37.2, 38) * 30 : 0), 640, t, { walk: p > 0 && p < 1 ? 1 : 0, s: 1.25 });
-      actor('A', 330, 520, t, { s: .8 }); actor('C', 240, 720, t); actor('E', 180, 560, t, { s: .75 });
-      actor('D', 420, 420 + Math.sin(t * 1.5) * 10, t, { fly: true });
+      const p = eprog(t, 31.0, 36.6), settle = t > 36.6 ? Math.sin((t - 36.6) * 16) * Math.exp(-(t - 36.6) * 5) * 0.03 : 0;
+      const cx = lerp(430, 752, p), rot = lerp(-0.16, 0, p) + settle, bx = cx - 235 - 78, proud = t > 37.3;
+      act('A_side', 345, 548, t, { s: .82 }); act('C_side', 462, 574, t, { hop: hopAt(t, 37.0, 12) + hopAt(t, 37.6, 12) });
+      at(600, () => log(cx, 596, 470, 46, rot));
+      ripple(752, 622, t, 36.6, 150, .6);
+      if (!proud) act('B_side', bx, 648, t, { walk: p > 0.01 && p < 0.99 ? 1 : 0, cyc: 1.5, ang: { head: 0.10 * Math.sin(p * Math.PI) } });
+      else act('B_front', bx + 20, 652, t, { hop: hopAt(t, 37.3, 16), ang: { head: -0.07 * eprog(t, 37.6, 38.4) } });
+      act('D_fly', 640, 430 + Math.sin(t * 1.5) * 10, t, { s: .85, z: 400 });
+      flush();
   } },
-  { bg: 'b2', cam: [[440, 350, 760], [520, 372, 700]], draw(t, u) {          // 5 careful crossing
+  { bg: 'b2', cam: [[440, 350, 760], [520, 372, 700]], ct: WARM, draw(t, u) {          // 5 careful crossing
       shimmer(t, B2_WATER, { n: 60, a: 0.38 });
-      log(752, 596, 470, 46, 0);
-      const p = prog(t, 41, 48.4), x = lerp(545, 985, ease(p)), wob = Math.sin(t * 5) * 2.5 * (p > 0 && p < 1 ? 1 : 0);
-      actor('A', 1085, 660, t, { s: 1.05 });
-      actor('C', x, 574 + wob, t, { walk: p > 0 && p < 1 ? 1.1 : 0 });
-      leaf(x + 34, 520 + wob, { len: 56, wid: 22, col: '#8dbb4c' }); firefly(x + 34, 512 + wob, t, .85);
-      actor('B', 470, 650, t); actor('D', 880, 430 + Math.sin(t * 1.5) * 10, t, { fly: true });
+      const p = prog(t, 40.8, 48.6), x = lerp(545, 915, ease(p)), mv = p > 0 && p < 1, wob = mv ? Math.sin(t * 5) * 1.5 : 0;
+      at(560, () => log(752, 596, 470, 46, 0));
+      act('B_front', 478, 668, t); 
+      act('A_front', 1120, 668, t, { flip: true, ang: { neck: -0.10 * eprog(t, 46.5, 48.6) + 0.03 * Math.sin(t * 1.2), head: -0.08 * eprog(t, 46.5, 48.6) } });
+      act('C_side', x, 580 + wob, t, { walk: mv ? .8 : 0, cyc: 1.1, z: 20 });
+      act('D_fly', 830, 440 + Math.sin(t * 1.5) * 10, t, { s: .8, z: 500 });
+      flush();
+      const [hx, hy] = mark('C_side', 'hands', x, 580 + wob);
+      leaf(hx, hy + 2, { len: 54, wid: 21, col: '#8dbb4c' }); firefly(hx, hy - 6, t, .85);
   } },
-  { bg: 'b2', cam: [[290, 440, 1000], [340, 468, 920]], draw(t, u) {         // 6 a little splash
+  { bg: 'b2', cam: [[290, 440, 1000], [340, 468, 920]], ct: WARM, draw(t, u) {         // 6 a little splash
       shimmer(t, B2_WATER, { n: 60, a: 0.38 });
-      const p = prog(t, 50.3, 58.5), x = lerp(520, 905, p), y = lerp(835, 790, p);
-      for (let k = 0; k < 9; k++) { const tk = 50.6 + k * 0.9; ripple(lerp(520, 905, prog(tk, 50.3, 58.5)) - 40, lerp(835, 790, prog(tk, 50.3, 58.5)) + 6, t, tk, 80, .55); }
-      actor('E', x, y, t, { walk: .6, sink: .35, s: 1.15 });
-      splash(x + 95, y - 8, t, 53.5, 1);
-      const jump = t > 53.7 ? Math.sin(prog(t, 53.7, 54.3) * Math.PI) * 26 : 0;
-      actor('B', 1085, 760 - jump, t, { s: 1.15, squash: t > 54.3 && t < 55 ? .6 : 0 });
-      actor('A', 1180, 650, t, { s: .9 }); actor('C', 1010, 690, t, { s: .9 });
-      leaf(1040, 640, { len: 50, wid: 20, col: '#8dbb4c' }); firefly(1040, 633, t, .8);
-      actor('D', 930, 560 + Math.sin(t * 1.5) * 10, t, { fly: true });
+      const p = prog(t, 50.2, 59.5), x = lerp(540, 900, p), y = lerp(868, 842, p);
+      for (let k = 0; k < 10; k++) { const tk = 50.5 + k * 0.9, pk = prog(tk, 50.2, 59.5); ripple(lerp(540, 900, pk) - 30, lerp(868, 842, pk) - 2, t, tk, 90, .55); }
+      const dign = eprog(t, 54.6, 55.4);
+      act('A_side', 1245, 655, t, { s: .9, flip: true, ang: { neck: -0.06 * dign } });
+      act('C_side', 1150, 700, t, { flip: true, hop: hopAt(t, 54.9, 9) + hopAt(t, 55.5, 9) });
+      act('B_front', 1050, 752, t, { hop: hopAt(t, 53.75, 30, .5), ang: { head: -0.11 * dign }, blink: t > 55.2 && t < 58.4 ? 1 : undefined });
+      act('E_side', x, y, t, { walk: .55, cyc: .9, sink: 30, s: 1.1, z: 60 });
+      act('D_fly', 760, 560 + Math.sin(t * 1.5) * 10, t, { s: .8, z: 600 });
+      flush();
+      at(0, () => {}); Q = [];
+      ctx.save(); ctx.translate(x + 118, y - 12); ctx.scale(1.7, 1.7); splash(0, 0, t, 53.5, 1); ctx.restore();
+      const [hx, hy] = mark('C_side', 'hands', 1150, 700, { flip: true });
+      leaf(hx, hy + 2, { len: 50, wid: 20, col: '#8dbb4c' }); firefly(hx, hy - 6, t, .8);
   } },
-  { bg: 'b2', cam: [[880, 395, 600], [915, 412, 540]], draw(t, u) {          // 7 a helpful friend
-      const gust = Math.sin(prog(t, 61, 65.4) * Math.PI), shelter = eprog(t, 63.6, 65.6);
+  { bg: 'b2', cam: [[880, 395, 600], [915, 412, 540]], ct: WARM, draw(t, u) {          // 7 a helpful friend
+      const gust = Math.sin(prog(t, 61, 65.6) * Math.PI), shelter = eprog(t, 63.4, 65.4);
       const lift = gust * (1 - shelter) * (0.7 + 0.3 * Math.sin(t * 13));
-      actor('A', 1330, 650, t); actor('E', 1010, 720, t, { s: .9 });
-      actor('C', 1200, 655, t); actor('B', lerp(990, 1105, shelter), 668, t, { walk: shelter > 0 && shelter < 1 ? 1 : 0, s: 1.1 });
-      leaf(1200 + 36, 598, { len: 56, wid: 22, col: '#8dbb4c', lift, rot: -0.12 * lift });
-      firefly(1236 + lift * 7 * Math.sin(t * 11), 590 - lift * 5, t, .9, 1 - 0.35 * lift);
+      act('A_front', 1548, 700, t, { flip: true }); act('E_front', 985, 735, t, { s: .95 });
+      act('C_side', 1235, 668, t, { ang: { arms: -0.05 * lift, head: 0.06 * gust * (1 - shelter), tail: 0.10 * gust } });
+      act('B_side', lerp(985, 1128, shelter), 662, t, { walk: shelter > 0.01 && shelter < 0.99 ? 1 : 0, cyc: 1.6, ang: { head: -0.06 * shelter } });
+      flush();
+      const [hx, hy] = mark('C_side', 'hands', 1235, 668);
+      leaf(hx, hy + 2, { len: 54, wid: 21, col: '#8dbb4c', lift, rot: -0.12 * lift });
+      firefly(hx + lift * 7 * Math.sin(t * 11), hy - 6 - lift * 5, t, .9, 1 - 0.35 * lift);
       breeze(t, 60.6, 66.5, [860, 470, 420, 190]);
   } },
-  { bg: 'b1', cam: [[160, 140, 1300], [330, 165, 1180]], gradeFn: u => [120, 95, 205, 0.5 * ease(u)], draw(t, u) {  // 8 toward the lights
+  { bg: 'b1', cam: [[160, 140, 1300], [330, 165, 1180]], gradeFn: u => [120, 95, 205, 0.5 * ease(u)], ctFn: u => mix3(WARM, [0.74, 0.72, 0.98], ease(u)), draw(t, u) {  // 8 toward the lights
       shimmer(t, B1_WATER, { col: '235,215,255', a: 0.5 - 0.2 * u });
-      const adv = (t - 70) * 52, w = .9;
-      actor('E', 220 + adv, 800, t, { walk: w }); actor('B', 400 + adv, 838, t + .3, { walk: w });
-      actor('A', 690 + adv, 815, t + .2, { walk: w }); actor('C', 545 + adv, 850, t + .1, { walk: w * 1.3 });
-      leaf(545 + adv + 34, 796, { len: 50, wid: 20, col: '#8dbb4c' }); firefly(545 + adv + 34, 789, t, .9);
-      actor('D', 420 + adv * 1.25, 470 + Math.sin(t * 0.9) * 40, t, { fly: true, s: 1.2 });
+      const adv = (t - 70) * 50;
+      act('E_side', 215 + adv, 805, t, { walk: 1 }); act('B_side', 400 + adv, 842, t, { walk: 1 });
+      act('A_side', 715 + adv, 822, t, { walk: 1 }); act('C_side', 548 + adv, 858, t, { walk: 1 });
+      act('D_fly', 430 + adv * 1.3, 480 + Math.sin(t * 0.9) * 36, t, { s: 1, rot: Math.cos(t * 0.9) * 0.12 });
+      flush();
+      const [hx, hy] = mark('C_side', 'hands', 548 + adv, 858);
+      leaf(hx, hy + 2, { len: 50, wid: 20, col: '#8dbb4c' }); firefly(hx, hy - 6, t, .9);
   } },
-  { bg: 'b3', cam: [[150, 215, 1250], [250, 262, 1100]], draw(t, u) {        // 9 waiting quietly
-      const arrive = eprog(t, 80, 83.2), dx = lerp(-260, 0, arrive), w = arrive < 1 ? .9 : 0;
-      actor('E', 400 + dx, 800, t, { walk: w }); actor('B', 560 + dx, 832, t + .3, { walk: w });
-      actor('A', 700 + dx, 790, t + .2, { walk: w }); actor('C', 850 + dx, 842, t + .1, { walk: w });
-      actor('D', 640 + dx, 690, t, { s: 1.1 });
-      const hold = eprog(t, 83.4, 84.6);
-      leaf(850 + dx + lerp(30, 58, hold), lerp(790, 772, hold), { len: 52, wid: 21, col: '#8dbb4c' });
+  { bg: 'b3', cam: [[150, 215, 1250], [250, 262, 1100]], ct: NIGHT, draw(t, u) {       // 9 waiting quietly
+      const arrive = prog(t, 80, 83.4), e = 1 - (1 - arrive) ** 2, dx = lerp(-300, 0, e), w = arrive < 0.97 ? 1 - arrive * .4 : 0;
+      const hold = eprog(t, 83.6, 84.8);
+      act('E_side', 430 + dx, 805, t, { walk: w }); act('B_side', 590 + dx, 840, t, { walk: w });
+      act('A_side', 760 + dx, 795, t, { walk: w, ang: { neck: 0.10 * hold } }); act('C_side', 905 + dx, 850, t, { walk: w, ang: { arms: -0.10 * hold } });
+      act('D_fly', 700 + dx, 600 + Math.sin(t * 1.4) * 8, t, { s: .9, z: 300 });
+      flush();
+      const [hx, hy] = mark('C_side', 'hands', 905 + dx, 850);
+      leaf(hx + 2 * hold, hy + 2 - 8 * hold, { len: 52, wid: 21, col: '#8dbb4c' });
       const b = Math.max(...[82, 85.5, 88.2].map(tb => Math.exp(-Math.pow((t - tb - .15) / .32, 2))));
-      glow(850 + dx + lerp(30, 58, hold), lerp(783, 765, hold), 30 + 26 * b, 0.3 + 0.7 * b);
+      glow(hx + 2 * hold, hy - 6 - 8 * hold, 30 + 26 * b, 0.3 + 0.7 * b);
   } },
-  { bg: 'b3', cam: [[560, 290, 820], [610, 312, 750]], draw(t, u) {          // 10 an answer
-      swarm(t, { seed: 4, n: 16, box: [760, 430, 560, 190], t0: 93.5, every: 0.42, r: 17,
-        first: [[1105, 512, 90.6], [868, 548, 92.4]] });
-      actor('A', 700, 800, t, { s: 1.15 }); actor('B', 590, 850, t, { s: 1.15 });
-      actor('C', 840, 850, t, { s: 1.15 }); leaf(905, 765, { len: 58, wid: 23, col: '#8dbb4c' }); firefly(905, 757, t, 1);
+  { bg: 'b3', cam: [[560, 325, 820], [605, 345, 760]], ct: NIGHT, draw(t, u) {         // 10 an answer
+      swarm(t, { seed: 4, n: 16, box: [820, 430, 500, 190], t0: 93.5, every: 0.42, r: 17,
+        first: [[1150, 505, 90.6], [985, 548, 92.4]] });
+      const joy = eprog(t, 92.6, 94), h = n => hopAt(t, 93.2 + n * .25, 12) + hopAt(t, 94.6 + n * .2, 14) + hopAt(t, 96.4 + n * .3, 12);
+      act('B_side', 600, 792, t, { s: 1.1, hop: h(2), ang: { head: -0.06 * joy } });
+      act('A_side', 705, 762, t, { s: 1.1, hop: h(1), ang: { neck: 0.06 - 0.12 * joy, head: -0.08 * joy } });
+      act('C_side', 880, 774, t, { s: 1.1, hop: h(0), ang: { arms: -0.10 - 0.06 * joy } });
+      flush();
+      const [hx, hy] = mark('C_side', 'hands', 880, 774 - h(0), { s: 1.1 });
+      leaf(hx, hy - 6, { len: 58, wid: 23, col: '#8dbb4c' }); firefly(hx, hy - 14, t, 1);
   } },
-  { bg: 'b3', cam: [[250, 240, 1100], [170, 200, 1250]], draw(t, u) {        // 11 together again
-      swarm(t, { seed: 4, n: 16, box: [760, 430, 560, 190], t0: 80, r: 17, first: [[1105, 512, 80], [868, 548, 80]] });
+  { bg: 'b3', cam: [[250, 240, 1100], [170, 200, 1250]], ctFn: u => mix3(NIGHT, [0.92, 0.84, 0.74], ease(prog(u, .2, .6))), draw(t, u) {   // 11 together again
+      swarm(t, { seed: 4, n: 16, box: [820, 430, 500, 190], t0: 80, r: 17, first: [[1150, 505, 80], [985, 548, 80]] });
       swarm(t, { seed: 8, n: 26, box: [420, 400, 950, 300], t0: 100.2, every: 0.22, r: 15 });
       const warm = eprog(t, 102, 106);
-      actor('E', 400, 800, t, { tint: warm }); actor('B', 560, 832, t, { tint: warm }); actor('A', 700, 790, t, { tint: warm });
-      actor('C', 850, 842, t, { tint: warm }); actor('D', 640, 690, t, { s: 1.1, tint: warm });
-      glow(690, 720, 420, 0.10 * warm, '255,200,110');
-      leaf(908, 772, { len: 52, wid: 21, col: '#8dbb4c' });
+      act('E_front', 425, 812, t); act('B_front', 600, 848, t, { ang: { head: -0.05 * warm } });
+      act('A_side', 770, 795, t, { ang: { neck: -0.08 * warm, head: -0.06 * warm } });
+      act('C_side', 915, 850, t, { ang: { arms: -0.10, head: -0.06 * warm }, hop: hopAt(t, 105.6, 10) + hopAt(t, 106.3, 10) });
+      act('D_stand', 1010, 878, t, { hop: hopAt(t, 104.2, 12) + hopAt(t, 104.9, 12) });
+      flush();
+      { ctx.save(); ctx.globalCompositeOperation = 'lighter'; const g = ctx.createRadialGradient(700, 720, 0, 700, 720, 480); g.addColorStop(0, `rgba(255,200,110,${0.13 * warm})`); g.addColorStop(1, 'rgba(255,200,110,0)'); ctx.fillStyle = g; ctx.fillRect(200, 240, 1000, 960); ctx.restore(); }
+      const [hx, hy] = mark('C_side', 'hands', 915, 850);
+      leaf(hx + 2, hy - 6, { len: 52, wid: 21, col: '#8dbb4c' });
       const f = eprog(t, 101, 105.5), ang = f * 7.5;                          // our firefly spirals up to join them
-      firefly(lerp(908, 1040, f) + Math.sin(ang) * 46 * Math.sin(f * Math.PI), lerp(765, 520, f) + Math.cos(ang) * 14 * Math.sin(f * Math.PI), t, 1);
+      firefly(lerp(hx + 2, 1080, f) + Math.sin(ang) * 46 * Math.sin(f * Math.PI), lerp(hy - 14, 510, f) + Math.cos(ang) * 14 * Math.sin(f * Math.PI), t, 1);
   } },
-  { bg: 'b4', cam: [[500, 585, 620], [0, 80, 1536]], camEase: [110.8, 119.2], draw(t, u) {  // 12 homeward
+  { bg: 'b4', cam: [[500, 585, 620], [0, 80, 1536]], camEase: [111.5, 119.4], ct: [0.92 * .8, 0.84 * .86, 0.80], draw(t, u) {  // 12 homeward
       swarm(t, { seed: 31, n: 34, box: [560, 600, 520, 170], t0: 100, r: 9, spread: 4 });
       swarm(t, { seed: 32, n: 46, box: [260, 380, 1000, 260], t0: 100, r: 6, spread: 3 });
-      const go = eprog(t, 113, 120), s = .42;
-      [['E', 0], ['B', 62], ['A', 126], ['C', 190]].forEach(([id, o], i) =>
-        actor(id, lerp(700 + o, 520 + o * .8, go), lerp(880, 935, go) + (i % 2) * 8, t + i * .2, { s, walk: go > 0 ? 1 : 0 }));
-      actor('D', lerp(800, 600, go), lerp(800, 850, go) + Math.sin(t * 1.4) * 5, t, { fly: true, s: s * 1.1 });
+      const go = prog(t, 113.2, 120), s = .42, wave = t > 110.4 && t < 113 ? Math.sin((t - 110.4) * 11) * 0.22 - 0.25 : 0;
+      const turned = t > 113.2;
+      [['E_side', 0, 0], ['B_side', 72, 10], ['A_side', 150, -2]].forEach(([n, o, dy], i) =>
+        act(n, lerp(640 + o, 430 + o, go), 880 + dy + go * 40, t, { s, flip: t > 112.2 + i * .35, walk: t > 112.2 + i * .35 + .5 ? 1 : 0, cyc: 1.4 }));
+      act('C_side', lerp(872, 660, go), 890 + go * 40, t, { s, flip: turned, walk: turned ? 1 : 0, ang: { arms: wave } });
+      act('D_fly', lerp(930, 640, go), lerp(800, 850, go) + Math.sin(t * 1.4) * 5, t, { s: s * .9, flip: t > 112.6, z: 100 });
+      flush();
   } },
 ];
 const DISSOLVE = { 7: 0.8, 8: 0.9, 11: 1.0 };          // shot index -> seconds of cross-dissolve in from the previous shot
@@ -301,6 +334,7 @@ function drawShot(i, t) {
   const ce = sh.camEase ? eprog(t, sh.camEase[0], sh.camEase[1]) : ease(u * 0.5) * 2 > 1 ? u : u;   // linear drift by default
   const [x, y, w] = sh.cam[0].map((v, k) => lerp(v, sh.cam[1][k], ce));
   const k = W / w;
+  CT = sh.ctFn ? sh.ctFn(u) : (sh.ct || [1, 1, 1]);
   ctx.save(); ctx.scale(k, k); ctx.translate(-x, -y);
   ctx.imageSmoothingQuality = 'high'; ctx.drawImage(img[sh.bg], 0, 0);
   const g = sh.gradeFn ? sh.gradeFn(u) : sh.grade;
