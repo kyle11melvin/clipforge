@@ -10,7 +10,7 @@ He is on screen in four unbroken takes (FACE); every edit, and every change of c
 overlay.html. Writes videos/va-limit2/cut.mp4 and transcript.json and prints the new word times."""
 import json, subprocess, sys
 FPS = 30
-KEEP = [("a", 1.20, 12.05, 1),      # FACE A   Hey, I hope everyone had a good Thanksgiving weekend. The VA loan limit just went up in 2027.
+KEEP = [("a", 5.00, 12.05, 1),      # FACE A   (the Thanksgiving greeting, 1.2-5.0, is cut: his call, it ran long) The VA loan limit just went up in 2027.
                                     #          If you're a veteran in Orange County or San Diego, here's your new number.
         ("c", 15.60, 18.98, 1),     # cutaway  Orange County 1.283 million
         ("c", 22.80, 26.10, 1),     # cutaway  San Diego County, $1.14 million

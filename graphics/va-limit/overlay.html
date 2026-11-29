@@ -208,7 +208,8 @@ function ext(id, t, outAt, sway = 1, spin = 28) {
   r.style.transform = `rotateY(${-13 + Math.sin(t * 1.5 + r.offsetTop) * 7 * sway}deg) rotateX(${6 + Math.cos(t * 1.2) * 3 * sway}deg)`;
 }
 
-window.seek = (t) => {
+const OFF = 3.8;     // the greeting was cut after these cues were timed; every time above is on the old clock
+window.seek = (t0) => { const t = t0 + OFF;
   const inC = (k) => t >= CUT[k][0] && t < CUT[k][1], on = CUT.some((_, k) => inC(k));
   $("tint").style.opacity = on ? 1 : 0; $("scrim").style.opacity = on ? 0 : p(t, 3.6, .4);
 

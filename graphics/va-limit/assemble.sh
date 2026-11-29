@@ -8,9 +8,9 @@
 set -e
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; G="$ROOT/graphics/va-limit"
 cd "$ROOT/videos/va-limit2"
-DUR=59.9; SFX=${SFX:-0.5}
-# his footage is blurred and darkened under each cutaway (CUT in overlay.html): the glass and the cards sit over it
-CUTAWAYS="between(t,10.87,17.53)+between(t,20.1,27.47)+between(t,31.67,54.63)"
+DUR=56.1; SFX=${SFX:-0.5}
+# his footage is blurred and darkened under each cutaway (CUT in overlay.html, minus its OFF of 3.8 s): the glass and the cards sit over it
+CUTAWAYS="between(t,7.07,13.73)+between(t,16.3,23.67)+between(t,27.87,50.83)"
 [ -f overlay.mov ] && [ -z "$FORCE" ] || node "$ROOT/src/graphics/render.mjs" "$G/overlay.html" overlay.mov --alpha --duration $DUR --workers 3
 python3 "$ROOT/src/music/chalk.py" sfx.wav "$G/sfx.json" --dur $DUR
 ffmpeg -v error -y -i cut.mp4 -i overlay.mov -i sfx.wav -filter_complex "\
