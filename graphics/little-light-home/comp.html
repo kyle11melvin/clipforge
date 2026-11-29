@@ -1,0 +1,328 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>A Little Light Home</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<canvas id="c" width="1920" height="1080" style="width:100vw;height:100vh"></canvas>
+<script>
+// "A Little Light Home": twelve 10 s shots on four painted plates (1536x1024).
+// Everything in a shot is placed in plate pixels; the camera is a 16:9 rectangle [x, y, w] on the plate.
+// Characters are stand-ins (A..E) until the art arrives: actor() is the one place that changes.
+const W = 1920, H = 1080, cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const PLACEHOLDERS = !location.hash.includes('noactors');
+const img = {};
+const ready = Promise.all(['b1', 'b2', 'b3', 'b4'].map(n => new Promise(res => {
+  const i = new Image(); i.onload = res; i.src = `bg/${n}.jpg`; img[n] = i;
+})));
+
+// ---------- helpers ----------
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, u) => a + (b - a) * u;
+const ease = u => { u = clamp(u); return u * u * (3 - 2 * u); };
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const eprog = (t, a, b) => ease(prog(t, a, b));
+const outBack = u => { u = clamp(u); const c = 1.6; return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); };
+function rnd(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
+
+function glow(x, y, r, a = 1, col = '255,226,120') {
+  if (a <= 0.003) return;
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+  g.addColorStop(0, `rgba(${col},${0.95 * a})`); g.addColorStop(0.18, `rgba(${col},${0.55 * a})`);
+  g.addColorStop(0.5, `rgba(${col},${0.14 * a})`); g.addColorStop(1, `rgba(${col},0)`);
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+  ctx.fillStyle = `rgba(255,252,225,${a})`; ctx.beginPath(); ctx.arc(x, y, Math.max(1.2, r * 0.07), 0, 7); ctx.fill();
+  ctx.restore();
+}
+// our firefly: slow pulse, with an optional hard "blink" envelope
+const pulse = (t, sp = 1) => 0.72 + 0.28 * Math.sin(t * 3.1 * sp);
+function firefly(x, y, t, s = 1, a = 1) { glow(x, y, 34 * s, a * pulse(t)); }
+
+// a drifting swarm inside a box; each light switches on at its own time
+function swarm(t, { seed, n, box, t0, spread = 8, r = 20, every = 0.5, first = [] }) {
+  const R = rnd(seed);
+  for (let i = 0; i < n; i++) {
+    let bx = box[0] + R() * box[2], by = box[1] + R() * box[3];
+    const ph = R() * 6.28, sp = 0.5 + R() * 0.7, on = first[i] ? first[i][2] : t0 + i * every * (0.6 + R() * 0.8);
+    if (first[i]) { bx = first[i][0]; by = first[i][1]; }
+    const a = prog(t, on, on + 0.5); if (a <= 0) continue;
+    const x = bx + Math.sin(t * 0.5 * sp + ph) * spread * 3 + Math.sin(t * 1.3 * sp + ph * 2) * spread;
+    const y = by + Math.cos(t * 0.4 * sp + ph * 1.7) * spread * 2;
+    const blink = 0.45 + 0.55 * Math.pow(0.5 + 0.5 * Math.sin(t * (1.5 + sp) + ph * 3), 2);
+    glow(x, y, r * (0.7 + R() * 0.6), a * blink);
+  }
+}
+
+// sunset glitter on the water: little flat highlights flickering along a polyline band
+function shimmer(t, pts, { n = 70, width = 60, seed = 3, col = '255,225,150', a = 0.55 } = {}) {
+  const R = rnd(seed); ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < n; i++) {
+    const k = R() * (pts.length - 1), j = Math.floor(k), f = k - j;
+    const x = lerp(pts[j][0], pts[j + 1][0], f) + (R() - 0.5) * width * (pts[j][2] || 1);
+    const y = lerp(pts[j][1], pts[j + 1][1], f) + (R() - 0.5) * 14;
+    const fl = Math.pow(0.5 + 0.5 * Math.sin(t * (2 + R() * 3) + R() * 6.28), 3);
+    const w = 6 + R() * 16;
+    ctx.fillStyle = `rgba(${col},${a * fl})`;
+    ctx.beginPath(); ctx.ellipse(x + Math.sin(t * 0.8 + i) * 3, y, w, 1.6 + R() * 1.4, 0, 0, 7); ctx.fill();
+  }
+  ctx.restore();
+}
+const B1_WATER = [[60, 650, 1], [400, 640, 1], [640, 628, 3], [900, 645, 1], [1200, 640, 1], [1480, 650, 1]];
+const B2_WATER = [[700, 545, 1.2], [720, 640, 3], [700, 760, 5], [660, 900, 7]];
+
+function ripple(x, y, t, t0, max = 60, a = 0.5) {
+  const u = prog(t, t0, t0 + 1.6); if (u <= 0 || u >= 1) return;
+  ctx.save(); ctx.strokeStyle = `rgba(255,245,220,${a * (1 - u)})`; ctx.lineWidth = 2.2;
+  ctx.beginPath(); ctx.ellipse(x, y, max * u, max * u * 0.28, 0, 0, 7); ctx.stroke(); ctx.restore();
+}
+
+// ---------- props ----------
+function leafShape(len, wid, curl = 0) {       // tip to the right; curl 1 = rolled up
+  const w = wid * (1 - 0.72 * curl);
+  ctx.beginPath(); ctx.moveTo(-len / 2, 0);
+  ctx.bezierCurveTo(-len / 4, -w, len / 4, -w, len / 2, 0);
+  ctx.bezierCurveTo(len / 4, w * 0.8, -len / 4, w * 0.8, -len / 2, 0); ctx.closePath();
+}
+function leaf(x, y, { len = 70, wid = 22, rot = 0, curl = 0, col = '#6f9a3a', dark = '#3f6a26', lift = 0 } = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+  ctx.fillStyle = 'rgba(20,30,10,.22)'; ctx.beginPath(); ctx.ellipse(0, wid * 0.55, len * 0.45, 4, 0, 0, 7); ctx.fill();
+  leafShape(len, wid, curl); ctx.fillStyle = col; ctx.fill();
+  ctx.lineWidth = 2.2; ctx.strokeStyle = dark; ctx.lineJoin = 'round'; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-len / 2, 0); ctx.quadraticCurveTo(0, -wid * 0.12, len / 2, 0); ctx.lineWidth = 1.4; ctx.stroke();
+  if (curl > 0.3) {                                  // the rolled-over lip
+    ctx.beginPath(); ctx.moveTo(-len * 0.38, -wid * 0.1 * curl);
+    ctx.bezierCurveTo(-len * 0.1, -wid * 0.55, len * 0.2, -wid * 0.5, len * 0.42, -wid * 0.05);
+    ctx.bezierCurveTo(len * 0.15, -wid * 0.15, -len * 0.1, -wid * 0.1, -len * 0.38, -wid * 0.1 * curl);
+    ctx.fillStyle = '#86b04a'; ctx.globalAlpha = clamp(curl * 1.2); ctx.fill(); ctx.stroke();
+  }
+  if (lift > 0) {                                    // breeze lifting the far edge
+    ctx.globalAlpha = 1; ctx.beginPath(); ctx.moveTo(len * 0.1, -wid * 0.55);
+    ctx.quadraticCurveTo(len * 0.42, -wid * (0.6 + 1.3 * lift), len / 2, 0);
+    ctx.quadraticCurveTo(len * 0.3, -wid * 0.5, len * 0.1, -wid * 0.55);
+    ctx.fillStyle = '#93bb55'; ctx.fill(); ctx.stroke();
+  }
+  ctx.restore();
+}
+function log(cx, cy, len, th, rot = 0) {
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot);
+  ctx.fillStyle = 'rgba(30,25,10,.28)'; ctx.beginPath(); ctx.ellipse(0, th * 0.62, len * 0.5, th * 0.22, 0, 0, 7); ctx.fill();
+  const g = ctx.createLinearGradient(0, -th / 2, 0, th / 2);
+  g.addColorStop(0, '#a9794a'); g.addColorStop(0.45, '#8a5d36'); g.addColorStop(1, '#5d3d24');
+  ctx.fillStyle = g; ctx.strokeStyle = '#3d2716'; ctx.lineWidth = 3; ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.roundRect(-len / 2, -th / 2, len, th, th * 0.45); ctx.fill(); ctx.stroke();
+  ctx.lineWidth = 1.6; ctx.strokeStyle = 'rgba(61,39,22,.7)';
+  const R = rnd(11);
+  for (let i = 0; i < 9; i++) { const x = -len / 2 + 30 + R() * (len - 80), y = -th / 2 + 8 + R() * (th - 16), l = 20 + R() * 50;
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + l / 2, y + (R() - .5) * 6, x + l, y); ctx.stroke(); }
+  ctx.fillStyle = '#c9a070'; ctx.strokeStyle = '#3d2716'; ctx.lineWidth = 2.4;                      // cut end
+  ctx.beginPath(); ctx.ellipse(len / 2 - 6, 0, th * 0.2, th * 0.44, 0, 0, 7); ctx.fill(); ctx.stroke();
+  ctx.lineWidth = 1.2; ctx.beginPath(); ctx.ellipse(len / 2 - 6, 0, th * 0.1, th * 0.24, 0, 0, 7); ctx.stroke();
+  ctx.fillStyle = '#6f9a3a'; ctx.strokeStyle = '#3f6a26'; ctx.lineWidth = 1.6;                      // one leftover twig
+  ctx.save(); ctx.translate(-len * 0.18, -th / 2); ctx.rotate(-0.9); leafShape(34, 10); ctx.fill(); ctx.stroke(); ctx.restore();
+  ctx.restore();
+}
+function splash(x, y, t, t0, dir = 1) {
+  const u = t - t0; if (u < 0 || u > 1.5) return;
+  const R = rnd(5); ctx.save();
+  for (let i = 0; i < 26; i++) {
+    const vx = dir * (60 + R() * 260) * (R() < 0.25 ? -0.4 : 1), vy = -(160 + R() * 240), d = R() * 0.12, tt = u - d;
+    if (tt < 0) continue;
+    const px = x + vx * tt, py = y + vy * tt + 520 * tt * tt; if (py > y + 6) continue;
+    const r = 2.5 + R() * 5;
+    ctx.fillStyle = 'rgba(235,246,250,.92)'; ctx.strokeStyle = 'rgba(120,160,175,.9)'; ctx.lineWidth = 1.3;
+    ctx.beginPath(); ctx.ellipse(px, py, r * 0.8, r * 1.15, Math.atan2(vy + 1040 * tt, vx) + 1.57, 0, 7); ctx.fill(); ctx.stroke();
+  }
+  ctx.restore(); ripple(x, y, t, t0, 110, 0.8); ripple(x, y, t, t0 + 0.25, 90, 0.6);
+}
+function breeze(t, t0, t1, box, seed = 9) {
+  const R = rnd(seed); ctx.save(); ctx.lineCap = 'round';
+  for (let i = 0; i < 9; i++) {
+    const st = t0 + R() * (t1 - t0 - 1.2), y = box[1] + R() * box[3], len = 90 + R() * 120, u = prog(t, st, st + 1.2);
+    if (u <= 0 || u >= 1) { R(); continue; }
+    const x = box[0] + u * box[2] + R() * 60;
+    ctx.strokeStyle = `rgba(255,250,235,${0.5 * Math.sin(u * Math.PI)})`; ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.moveTo(x, y);
+    ctx.bezierCurveTo(x + len * .3, y - 9, x + len * .6, y + 9, x + len, y - 3); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+// ---------- characters (stand-ins) ----------
+const CAST = { A: { c: '#8f7a6a', w: 210, h: 120 }, B: { c: '#d9a23a', w: 140, h: 96 }, C: { c: '#7fae5e', w: 62, h: 96 },
+               D: { c: '#9a7a58', w: 70, h: 44 }, E: { c: '#5f8f5a', w: 180, h: 92 } };
+// x,y = where the feet stand. walk = cycles per second of bob; s = scale; sink = fraction hidden by water
+function actor(id, x, y, t, { s = 1, walk = 0, sink = 0, squash = 0, fly = false, tint = 0 } = {}) {
+  if (!PLACEHOLDERS) return;
+  const k = CAST[id], w = k.w * s, h = k.h * s * (1 - 0.18 * squash);
+  const bob = walk ? Math.abs(Math.sin(t * Math.PI * walk * 2)) * 5 * s : Math.sin(t * 1.6 + x) * 1.2;
+  ctx.save();
+  if (!fly) { ctx.fillStyle = 'rgba(20,25,10,.25)'; ctx.beginPath(); ctx.ellipse(x, y + 2, w * 0.48, 7 * s, 0, 0, 7); ctx.fill(); }
+  if (sink) { ctx.beginPath(); ctx.rect(x - w, y - h * 2, w * 2, h * 2 + h * (0) - h * sink + (h)); ctx.clip(); }
+  ctx.translate(x, y - bob - (sink ? -h * sink : 0));
+  if (sink) { ctx.restore(); ctx.save(); ctx.beginPath(); ctx.rect(x - w, y - h * 3, w * 2, h * 3); ctx.clip(); ctx.translate(x, y + h * sink - bob); }
+  ctx.globalAlpha = 0.86; ctx.fillStyle = k.c; ctx.strokeStyle = 'rgba(40,30,20,.85)'; ctx.lineWidth = 3;
+  ctx.beginPath();
+  if (fly) { const f = Math.sin(t * 9) * 0.5; ctx.moveTo(-w * .8, -h * (0.5 + f)); ctx.quadraticCurveTo(0, -h * .2, w * .8, -h * (0.5 + f));
+    ctx.quadraticCurveTo(0, h * .5, -w * .8, -h * (0.5 + f)); }
+  else ctx.roundRect(-w / 2, -h, w, h, Math.min(w, h) * 0.45);
+  ctx.fill(); ctx.stroke();
+  if (tint) { ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = `rgba(255,214,110,${0.35 * tint})`; ctx.fill(); ctx.globalCompositeOperation = 'source-over'; }
+  ctx.globalAlpha = 1; ctx.fillStyle = '#fff'; ctx.font = `700 ${Math.max(18, 30 * s)}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(id, 0, fly ? -h * 0.15 : -h / 2);
+  ctx.restore();
+}
+
+// ---------- the twelve shots ----------
+// cam: [x, y, w] start -> end on the plate.  grade: [r,g,b,alpha] multiply wash.
+const SHOTS = [
+  { bg: 'b1', cam: [[0, 130, 1536], [90, 150, 1420]], draw(t, u) {           // 1 sunset stroll
+      shimmer(t, B1_WATER);
+      const stop = 6.8, w = t < stop ? 0.9 : 0, adv = Math.min(t, stop) * 62;
+      leaf(1105, 872, { curl: 1, rot: -0.15 }); glow(1105, 868, 26, 0.55 * pulse(t, 0.8) * (0.4 + 0.6 * prog(t, 2, 5)));
+      actor('E', 150 + adv, 800, t, { walk: w }); actor('B', 330 + adv, 835, t + .3, { walk: w });
+      actor('C', 455 + adv, 850, t + .1, { walk: w * 1.3 }); actor('A', 610 + adv, 815, t + .2, { walk: w });
+      actor('D', 520 + adv, 640 + Math.sin(t * 1.4) * 14, t, { fly: true });
+  } },
+  { bg: 'b1', cam: [[800, 590, 620], [850, 625, 520]], draw(t, u) {          // 2 a tiny discovery
+      const open = eprog(t, 12.6, 14.2), hop = eprog(t, 16.6, 17.8);
+      actor('A', 940, 850, t, { s: 1.1 }); actor('B', 1290, 880, t); actor('E', 1010, 800, t, { s: .8 });
+      leaf(1105, 872, { curl: 1 - open, rot: -0.15 });
+      actor('C', 1180, 905, t, { squash: 1 });
+      const fresh = eprog(t, 15.2, 16.4);                                    // Ducky offers a fresh leaf
+      const lx = lerp(1215, 1150, fresh), ly = lerp(860, 852, fresh);
+      if (fresh > 0) leaf(lx, ly, { len: 62, wid: 24, rot: 0.1, col: '#8dbb4c' });
+      const fx = lerp(1105, lx, hop), fy = lerp(866, ly - 6, hop) - Math.sin(hop * Math.PI) * 26;
+      firefly(fx, fy, t, 0.9, 0.35 + 0.65 * open);
+  } },
+  { bg: 'b1', cam: [[470, 60, 900], [560, 30, 800]], grade: [255, 190, 150, .18], draw(t, u) {   // 3 looking for home
+      const up = eprog(t, 20.3, 23.4), back = eprog(t, 26.6, 29.6);
+      const x = lerp(lerp(620, 1010, up), 560, back), y = lerp(lerp(560, 230, up), 540, back) + Math.sin(t * 2.2) * 8;
+      swarm(t, { seed: 21, n: 9, box: [690, 432, 250, 34], t0: 23.2, spread: 1.2, r: 9, every: 0.35 });
+      actor('D', x, y, t, { fly: true, s: 1.5 });
+  } },
+  { bg: 'b2', cam: [[250, 330, 1050], [330, 380, 930]], draw(t, u) {         // 4 Cera's solution
+      shimmer(t, B2_WATER, { n: 60, a: 0.38 });
+      const p = eprog(t, 31.2, 36.6), settle = t > 36.6 ? Math.sin((t - 36.6) * 16) * Math.exp(-(t - 36.6) * 5) * 0.03 : 0;
+      const cx = lerp(380, 752, p), rot = lerp(-0.22, 0, p) + settle;
+      log(cx, 596, 470, 46, rot);
+      if (p > 0.6 && p < 1) ripple(900, 612, t, 35.2, 70);
+      ripple(752, 620, t, 36.6, 150, .6);
+      actor('B', lerp(95, 440, p) - (t > 37.2 ? eprog(t, 37.2, 38) * 30 : 0), 640, t, { walk: p > 0 && p < 1 ? 1 : 0, s: 1.25 });
+      actor('A', 330, 520, t, { s: .8 }); actor('C', 240, 720, t); actor('E', 180, 560, t, { s: .75 });
+      actor('D', 420, 420 + Math.sin(t * 1.5) * 10, t, { fly: true });
+  } },
+  { bg: 'b2', cam: [[440, 350, 760], [520, 372, 700]], draw(t, u) {          // 5 careful crossing
+      shimmer(t, B2_WATER, { n: 60, a: 0.38 });
+      log(752, 596, 470, 46, 0);
+      const p = prog(t, 41, 48.4), x = lerp(545, 985, ease(p)), wob = Math.sin(t * 5) * 2.5 * (p > 0 && p < 1 ? 1 : 0);
+      actor('A', 1085, 660, t, { s: 1.05 });
+      actor('C', x, 574 + wob, t, { walk: p > 0 && p < 1 ? 1.1 : 0 });
+      leaf(x + 34, 520 + wob, { len: 56, wid: 22, col: '#8dbb4c' }); firefly(x + 34, 512 + wob, t, .85);
+      actor('B', 470, 650, t); actor('D', 880, 430 + Math.sin(t * 1.5) * 10, t, { fly: true });
+  } },
+  { bg: 'b2', cam: [[290, 440, 1000], [340, 468, 920]], draw(t, u) {         // 6 a little splash
+      shimmer(t, B2_WATER, { n: 60, a: 0.38 });
+      const p = prog(t, 50.3, 58.5), x = lerp(520, 905, p), y = lerp(835, 790, p);
+      for (let k = 0; k < 9; k++) { const tk = 50.6 + k * 0.9; ripple(lerp(520, 905, prog(tk, 50.3, 58.5)) - 40, lerp(835, 790, prog(tk, 50.3, 58.5)) + 6, t, tk, 80, .55); }
+      actor('E', x, y, t, { walk: .6, sink: .35, s: 1.15 });
+      splash(x + 95, y - 8, t, 53.5, 1);
+      const jump = t > 53.7 ? Math.sin(prog(t, 53.7, 54.3) * Math.PI) * 26 : 0;
+      actor('B', 1085, 760 - jump, t, { s: 1.15, squash: t > 54.3 && t < 55 ? .6 : 0 });
+      actor('A', 1180, 650, t, { s: .9 }); actor('C', 1010, 690, t, { s: .9 });
+      leaf(1040, 640, { len: 50, wid: 20, col: '#8dbb4c' }); firefly(1040, 633, t, .8);
+      actor('D', 930, 560 + Math.sin(t * 1.5) * 10, t, { fly: true });
+  } },
+  { bg: 'b2', cam: [[880, 395, 600], [915, 412, 540]], draw(t, u) {          // 7 a helpful friend
+      const gust = Math.sin(prog(t, 61, 65.4) * Math.PI), shelter = eprog(t, 63.6, 65.6);
+      const lift = gust * (1 - shelter) * (0.7 + 0.3 * Math.sin(t * 13));
+      actor('A', 1330, 650, t); actor('E', 1010, 720, t, { s: .9 });
+      actor('C', 1200, 655, t); actor('B', lerp(990, 1105, shelter), 668, t, { walk: shelter > 0 && shelter < 1 ? 1 : 0, s: 1.1 });
+      leaf(1200 + 36, 598, { len: 56, wid: 22, col: '#8dbb4c', lift, rot: -0.12 * lift });
+      firefly(1236 + lift * 7 * Math.sin(t * 11), 590 - lift * 5, t, .9, 1 - 0.35 * lift);
+      breeze(t, 60.6, 66.5, [860, 470, 420, 190]);
+  } },
+  { bg: 'b1', cam: [[160, 140, 1300], [330, 165, 1180]], gradeFn: u => [120, 95, 205, 0.5 * ease(u)], draw(t, u) {  // 8 toward the lights
+      shimmer(t, B1_WATER, { col: '235,215,255', a: 0.5 - 0.2 * u });
+      const adv = (t - 70) * 52, w = .9;
+      actor('E', 220 + adv, 800, t, { walk: w }); actor('B', 400 + adv, 838, t + .3, { walk: w });
+      actor('A', 690 + adv, 815, t + .2, { walk: w }); actor('C', 545 + adv, 850, t + .1, { walk: w * 1.3 });
+      leaf(545 + adv + 34, 796, { len: 50, wid: 20, col: '#8dbb4c' }); firefly(545 + adv + 34, 789, t, .9);
+      actor('D', 420 + adv * 1.25, 470 + Math.sin(t * 0.9) * 40, t, { fly: true, s: 1.2 });
+  } },
+  { bg: 'b3', cam: [[150, 215, 1250], [250, 262, 1100]], draw(t, u) {        // 9 waiting quietly
+      const arrive = eprog(t, 80, 83.2), dx = lerp(-260, 0, arrive), w = arrive < 1 ? .9 : 0;
+      actor('E', 400 + dx, 800, t, { walk: w }); actor('B', 560 + dx, 832, t + .3, { walk: w });
+      actor('A', 700 + dx, 790, t + .2, { walk: w }); actor('C', 850 + dx, 842, t + .1, { walk: w });
+      actor('D', 640 + dx, 690, t, { s: 1.1 });
+      const hold = eprog(t, 83.4, 84.6);
+      leaf(850 + dx + lerp(30, 58, hold), lerp(790, 772, hold), { len: 52, wid: 21, col: '#8dbb4c' });
+      const b = Math.max(...[82, 85.5, 88.2].map(tb => Math.exp(-Math.pow((t - tb - .15) / .32, 2))));
+      glow(850 + dx + lerp(30, 58, hold), lerp(783, 765, hold), 30 + 26 * b, 0.3 + 0.7 * b);
+  } },
+  { bg: 'b3', cam: [[560, 290, 820], [610, 312, 750]], draw(t, u) {          // 10 an answer
+      swarm(t, { seed: 4, n: 16, box: [760, 430, 560, 190], t0: 93.5, every: 0.42, r: 17,
+        first: [[1105, 512, 90.6], [868, 548, 92.4]] });
+      actor('A', 700, 800, t, { s: 1.15 }); actor('B', 590, 850, t, { s: 1.15 });
+      actor('C', 840, 850, t, { s: 1.15 }); leaf(905, 765, { len: 58, wid: 23, col: '#8dbb4c' }); firefly(905, 757, t, 1);
+  } },
+  { bg: 'b3', cam: [[250, 240, 1100], [170, 200, 1250]], draw(t, u) {        // 11 together again
+      swarm(t, { seed: 4, n: 16, box: [760, 430, 560, 190], t0: 80, r: 17, first: [[1105, 512, 80], [868, 548, 80]] });
+      swarm(t, { seed: 8, n: 26, box: [420, 400, 950, 300], t0: 100.2, every: 0.22, r: 15 });
+      const warm = eprog(t, 102, 106);
+      actor('E', 400, 800, t, { tint: warm }); actor('B', 560, 832, t, { tint: warm }); actor('A', 700, 790, t, { tint: warm });
+      actor('C', 850, 842, t, { tint: warm }); actor('D', 640, 690, t, { s: 1.1, tint: warm });
+      glow(690, 720, 420, 0.10 * warm, '255,200,110');
+      leaf(908, 772, { len: 52, wid: 21, col: '#8dbb4c' });
+      const f = eprog(t, 101, 105.5), ang = f * 7.5;                          // our firefly spirals up to join them
+      firefly(lerp(908, 1040, f) + Math.sin(ang) * 46 * Math.sin(f * Math.PI), lerp(765, 520, f) + Math.cos(ang) * 14 * Math.sin(f * Math.PI), t, 1);
+  } },
+  { bg: 'b4', cam: [[500, 585, 620], [0, 80, 1536]], camEase: [110.8, 119.2], draw(t, u) {  // 12 homeward
+      swarm(t, { seed: 31, n: 34, box: [560, 600, 520, 170], t0: 100, r: 9, spread: 4 });
+      swarm(t, { seed: 32, n: 46, box: [260, 380, 1000, 260], t0: 100, r: 6, spread: 3 });
+      const go = eprog(t, 113, 120), s = .42;
+      [['E', 0], ['B', 62], ['A', 126], ['C', 190]].forEach(([id, o], i) =>
+        actor(id, lerp(700 + o, 520 + o * .8, go), lerp(880, 935, go) + (i % 2) * 8, t + i * .2, { s, walk: go > 0 ? 1 : 0 }));
+      actor('D', lerp(800, 600, go), lerp(800, 850, go) + Math.sin(t * 1.4) * 5, t, { fly: true, s: s * 1.1 });
+  } },
+];
+const DISSOLVE = { 7: 0.8, 8: 0.9, 11: 1.0 };          // shot index -> seconds of cross-dissolve in from the previous shot
+
+function drawShot(i, t) {
+  const sh = SHOTS[i], u = clamp((t - i * 10) / 10);
+  const ce = sh.camEase ? eprog(t, sh.camEase[0], sh.camEase[1]) : ease(u * 0.5) * 2 > 1 ? u : u;   // linear drift by default
+  const [x, y, w] = sh.cam[0].map((v, k) => lerp(v, sh.cam[1][k], ce));
+  const k = W / w;
+  ctx.save(); ctx.scale(k, k); ctx.translate(-x, -y);
+  ctx.imageSmoothingQuality = 'high'; ctx.drawImage(img[sh.bg], 0, 0);
+  const g = sh.gradeFn ? sh.gradeFn(u) : sh.grade;
+  if (g) { ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = `rgb(${lerp(255, g[0], g[3])},${lerp(255, g[1], g[3])},${lerp(255, g[2], g[3])})`;
+    ctx.fillRect(x, y, w, w * 9 / 16); ctx.globalCompositeOperation = 'source-over'; }
+  sh.draw(t, u);
+  ctx.restore();
+}
+
+const off = document.createElement('canvas'); off.width = W; off.height = H;
+function frame(t) {
+  t = clamp(t, 0, 119.999);
+  const i = Math.min(11, Math.floor(t / 10)), d = DISSOLVE[i], local = t - i * 10;
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.clearRect(0, 0, W, H);
+  if (d && local < d) {                               // previous shot keeps running underneath
+    drawShot(i - 1, t);
+    const o = off.getContext('2d'); o.setTransform(1, 0, 0, 1, 0, 0); o.clearRect(0, 0, W, H); o.drawImage(cv, 0, 0);
+    ctx.clearRect(0, 0, W, H); drawShot(i, t);
+    ctx.globalAlpha = 1 - ease(local / d); ctx.drawImage(off, 0, 0); ctx.globalAlpha = 1;
+  } else drawShot(i, t);
+
+  const v = ctx.createRadialGradient(W / 2, H / 2, H * 0.55, W / 2, H / 2, H * 1.05);      // soft vignette
+  v.addColorStop(0, 'rgba(10,8,25,0)'); v.addColorStop(1, 'rgba(10,8,25,.42)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+
+  const ta = eprog(t, 1.0, 2.2) * (1 - eprog(t, 4.6, 5.8));                                 // title
+  if (ta > 0) { ctx.save(); ctx.globalAlpha = ta; ctx.textAlign = 'center'; ctx.font = 'italic 600 92px Georgia, "Times New Roman", serif';
+    ctx.shadowColor = 'rgba(60,20,10,.75)'; ctx.shadowBlur = 22; ctx.shadowOffsetY = 4; ctx.fillStyle = '#fff3d2';
+    ctx.fillText('A Little Light Home', W / 2, 250 - (1 - ta) * 8); ctx.restore(); glow(W / 2 + 470, 196, 46, ta * pulse(t)); }
+
+  const fade = Math.max(1 - prog(t, 0, 1.2), prog(t, 117.6, 119.8));
+  if (fade > 0) { ctx.fillStyle = `rgba(0,0,0,${ease(fade)})`; ctx.fillRect(0, 0, W, H); }
+}
+window.seek = async t => { await ready; frame(t); };
+ready.then(() => frame(+(new URLSearchParams(location.search).get('t') || 0)));
+</script>
