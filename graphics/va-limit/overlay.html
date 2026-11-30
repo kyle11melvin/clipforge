@@ -211,13 +211,15 @@ function ext(id, t, outAt, sway = 1, spin = 28) {
 const OFF = 3.8;     // the greeting was cut after these cues were timed; every time above is on the old clock
 // The multi-unit is a 5 s Runway clip (runway/fourplex.mp4, 24 fps, frames in runway/f/ made by assemble.sh): the frame for
 // time t is put in the card and decoded before the renderer takes its screenshot, so seek() returns a promise.
-window.seek = async (t0) => { draw(t0); const t = t0 + OFF, n = Math.max(1, Math.min(121, Math.round((t - T.multi) * 24) + 1));
+window.seek = async (t00) => { draw(t00); const t = remap(t00) + OFF, n = Math.max(1, Math.min(121, Math.round((t - T.multi) * 24) + 1));
   const im = $("ph2v"), src = "runway/f/" + String(n).padStart(3, "0") + ".jpg";
   if (im.dataset.n != n) { im.dataset.n = n; im.src = src; try { await im.decode(); } catch (e) {} } };
 // #short: the money scene (old clock 41.6 to 54.63) is skipped. The fourplex holds until his face returns at 37.3 s, then
 // the clock jumps to the ending. Keep the numbers in step with tight-cut.py SHORT and assemble.sh.
 const SHORTCUT = location.hash.includes("short");
-const draw = (t00) => { const t0 = SHORTCUT && t00 >= 37.3 ? t00 + 14.5 : t00; const t = t0 + OFF;
+// GAP: 1.0333 s of the pause after "matter?" was cut at 25.337 s (tight-cut.py); later times map back onto the old clock.
+const remap = (t00) => { const g = t00 >= 25.337 ? t00 + 1.0333 : t00; return SHORTCUT && g >= 37.3 ? g + 14.5 : g; };
+const draw = (t00) => { const t0 = remap(t00); const t = t0 + OFF;
   const inC = (k) => t >= CUT[k][0] && t < CUT[k][1], on = CUT.some((_, k) => inC(k));
   $("tint").style.opacity = on ? 1 : 0; $("scrim").style.opacity = on ? 0 : p(t, 3.6, .4);
 
