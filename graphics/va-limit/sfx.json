@@ -40,7 +40,7 @@
  {"type": "ding", "t": 47.05, "gain": 0.9},
  {"type": "pop", "t": 49.16, "gain": 0.6},
  {"type": "whoosh", "t": 50.8, "d": 0.25},
- {"type": "pop", "t": 52.6, "gain": 0.7},
- {"type": "thud", "t": 53.64, "gain": 1.0},
- {"type": "pop", "t": 54.28, "gain": 0.6}
+ {"type": "pop", "t": 52.78, "gain": 0.7},
+ {"type": "thud", "t": 54.01, "gain": 1.0},
+ {"type": "pop", "t": 55.21, "gain": 0.6}
 ]

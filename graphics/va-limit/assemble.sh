@@ -1,14 +1,14 @@
 #!/bin/bash
 # VA county loan limit 2027, the reshoot (2026-11-28): four unbroken takes of him from three clips, three glass
 # cutaways over the edits (the last one is his real buyer example), sounds.
-#   1. npx hyperframes models install parakeet; transcribe videos/va-limit2/{a,c,d}.mp4 with -e parakeet
+#   1. npx hyperframes models install parakeet; transcribe videos/va-limit2/{a,c,e}.mp4 with -e parakeet
 #   2. python3 -I graphics/va-limit/tight-cut.py <dir of those transcripts>   -> videos/va-limit2/cut.mp4
 #   3. this script                                                            -> videos/va-limit2/final-graphics.mp4
 # No burned-in captions: the type over his takes and the cutaways carry every line.
 set -e
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; G="$ROOT/graphics/va-limit"
 cd "$ROOT/videos/va-limit2"
-DUR=56.1; SFX=${SFX:-0.5}
+DUR=57.7; SFX=${SFX:-0.5}
 # his footage is blurred and darkened under each cutaway (CUT in overlay.html, minus its OFF of 3.8 s): the glass and the cards sit over it
 CUTAWAYS="between(t,7.07,13.73)+between(t,16.3,23.67)+between(t,27.87,50.83)"
 [ -f "$G/runway/f/001.jpg" ] || { mkdir -p "$G/runway/f"; ffmpeg -v error -y -i "$G/runway/fourplex.mp4" -vf scale=900:-2:flags=lanczos -q:v 3 "$G/runway/f/%03d.jpg"; }
