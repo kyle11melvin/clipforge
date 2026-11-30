@@ -137,6 +137,9 @@ label.f{display:flex;flex-direction:column;gap:4px;font-size:10.5px;font-weight:
 table{border-collapse:collapse;width:100%;font-size:13px}
 th,td{text-align:left;padding:10px 18px;border-top:1px solid var(--line);white-space:nowrap}
 thead th{border-top:0;font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+table.fit th,table.fit td{padding:11px 14px}
+table.fit th:first-child,table.fit td:first-child{padding-left:18px}
+@media (max-width:760px){table.fit th:nth-child(2),table.fit td:nth-child(2){display:none}table.fit th,table.fit td{padding:10px 7px;white-space:normal;font-size:12.5px}table.fit .meter{display:none}table.fit th{letter-spacing:.04em;font-size:9.5px}table.fit .pill{white-space:normal;font-size:10.5px;padding:3px 8px}}
 tr.click{cursor:pointer}tr.click:hover td{background:var(--sunk)}
 .meter{display:inline-block;width:64px;height:6px;border-radius:3px;background:rgba(255,255,255,.14);vertical-align:middle;margin-right:8px;overflow:hidden}
 .meter i{display:block;height:100%;background:var(--blue)}
@@ -484,8 +487,8 @@ function signin(){return`<section class="glass hero signin in"><div><span class=
 function prToday(){const ks=Object.keys(F).filter(k=>F[k].st>=4),out=ks.reduce((a,k)=>a+cnt(F[k])[1]-cnt(F[k])[0],0);
   return`<section class="glass hero in"><div><span class="eb">Processor · Monday</span><h1>Your <em>Files.</em></h1><div><span class="script">On the clock</span></div><p class="sub">Every file in process across your loan officers, and who has the ball.</p></div>
    <div class="stats"><div class="stat"><b>${ks.length}</b><span>Files open</span></div><div class="stat"><b>${out}</b><span>Conditions out</span></div><div class="stat"><b>${ks.filter(k=>F[k].ball==="Priya").length}</b><span>Files with you</span></div></div></section>
-  <div class="grid2"><div class="stack">${panel("Files","Soonest closing first","",`<div class="scroll"><table><thead><tr><th>Borrower</th><th>Loan officer</th><th>Stage</th><th>Conditions</th><th>Closes</th><th>Ball</th></tr></thead><tbody>${ks.sort((a,b)=>F[a].days-F[b].days).map(k=>{const f=F[k],[g,t]=cnt(f);return`<tr class="click" data-file="${k}"><td><b>${f.n}</b></td><td>${f.lo}</td><td>${STAGES[f.st]}</td><td>${t?`<span class="meter"><i style="width:${100*g/t}%"></i></span>${g}/${t}`:"Not issued"}</td><td>${f.coe}</td><td><span class="pill ${f.ball==="Priya"?"b":""}">${f.ball}</span></td></tr>`}).join("")}</tbody></table></div>`,1)}</div>
-  <div class="stack">${taskPanel(2)}</div></div>`}
+  ${panel("Files","Soonest closing first · tap a row to open it","",`<div class="scroll"><table class="fit"><thead><tr><th>Borrower</th><th>Loan officer</th><th>Stage</th><th>Conditions</th><th>Closes</th><th>Ball</th></tr></thead><tbody>${ks.sort((a,b)=>F[a].days-F[b].days).map(k=>{const f=F[k],[g,t]=cnt(f);return`<tr class="click" data-file="${k}"><td><b>${f.n}</b></td><td>${f.lo}</td><td>${STAGES[f.st]}</td><td>${t?`<span class="meter"><i style="width:${100*g/t}%"></i></span>${g}/${t}`:"Not issued"}</td><td>${f.coe}</td><td><span class="pill ${f.ball==="Priya"?"b":""}">${f.ball}</span></td></tr>`}).join("")}</tbody></table></div>`,1)}
+  ${taskPanel(2)}`}
 
 /* ---------- shell ---------- */
 const FLOW=[["Your day","lo","today"],["Add a lead","lo","today"],["Pipeline","lo","pipe"],["Loan file","lo","file"],["Client card","lo","pipe"],["Realtors","lo","realtors"],["Processor","pr","today"],["Reports","lo","rep"],["Manager","mg","branch"]];
