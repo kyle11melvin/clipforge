@@ -174,6 +174,20 @@ focus moves into it and the page behind is inert; when it closes, focus returns 
   Close, Docs Sent, Sent To Closing, Funded.
 - Keep table rows that open something reachable by keyboard (tabindex, Enter).
 
+### Keep it small (Kyle, 2026-11-30: "there's too many features and too many tabs, and people stop using them")
+
+- Loan officer has three tabs: Today, Pipeline, People. People holds clients and realtors behind one filter; the
+  realtor call list is the Realtors filter. Processor has two tabs, manager has two.
+- Reports, Settings and Sign out live in the menu, not in the tab row.
+- Only Today, the processor's Files and the manager's Branch and Morning Report open with a hero panel. Every other
+  page opens with a plain title and its one button.
+- Settings show only what that person can change. Branch-wide reminders appear for the manager only.
+- The loan file has one "Updates to send" panel (text to the borrower, update for the agent) and no Team panel; the
+  team is one line under the owner.
+- The client card has one "Log a touch" button, then Call / Text / Email.
+- Say "Owner", never "ball" ("Owner: Marcus"). Say "2 of 5 received", not "2 of 5 in".
+- Before adding a feature or a tab, find something to remove.
+
 ### Don't:
 
 - Flat mockups, static option sheets, step-by-step walkthrough screens.
