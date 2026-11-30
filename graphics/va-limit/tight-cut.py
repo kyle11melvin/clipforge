@@ -3,8 +3,8 @@
 
   python3 -I graphics/va-limit/tight-cut.py <dir with a/ b/ c/ d/ each holding a Parakeet transcript.json>
 
-videos/va-limit2/{a,c,e}.mp4 are his clips at 1080x1920: a = first try (clean opening, then it stops), c = the full
-run, e = the 2026-11-29 pickup of the ending (4K HLG, tone-mapped; d, the first ending, is no longer used). b is an earlier full run with more stumbles and
+videos/va-limit2/{a,c,d}.mp4 are his clips at 1080x1920: a = first try (clean opening, then it stops), c = the full
+run, d = a pickup of the ending with "Message me for more details". b is an earlier full run with more stumbles and
 is not used. KEEP is (clip, from, to, zoom), times are Parakeet word edges in that clip.
 He is on screen in four unbroken takes (FACE); every edit, and every change of clip, sits under a cutaway in
 overlay.html. Writes videos/va-limit2/cut.mp4 and transcript.json and prints the new word times."""
@@ -23,10 +23,7 @@ KEEP = [("a", 5.00, 12.05, 1),      # FACE A   (the Thanksgiving greeting, 1.2-5
         ("c", 64.77, 69.62, 1),     # cutaway  With the 2026 county loan limits, he was gonna have to do $95,000 down.
         ("c", 69.90, 74.58, 1),     # cutaway  With the 2027 county loan limits, he's only gonna have to do $65,000 down.
         ("c", 74.78, 81.08, 1),     # cutaway  Same veteran, same property, $30,000 less out of pocket. That's why these numbers matter.
-        ("e", 24.30, 31.20, 1)]     # FACE E   Veterans, did you know you can have multiple VA loans at once? Message me for details.
-                                    #          (2026-11-29 pickup, IMG_9527, third take; it replaces clip d's "use your VA loan twice")
-# The pickup was shot a day later under a blue evening sky: warmed and desaturated to sit with the overcast takes.
-GRADE = {"e": "colorbalance=rs=.08:rm=.10:rh=.05:gm=.02:bs=-.08:bm=-.13:bh=-.08,eq=saturation=0.68:contrast=1.08:brightness=0.01"}
+        ("d", 1.04, 6.30, 1.06)]    # FACE D   Veterans, did you know you could use your VA loan twice? Message me for more details.
 DROP = {"um", "uh", "uf"}
 clips = sorted({k[0] for k in KEEP})
 KEEP = [(c, round(a * FPS) / FPS, round(b * FPS) / FPS, z) for c, a, b, z in KEEP]     # every edge on a source frame
@@ -35,7 +32,6 @@ for i, (c, a, b, z) in enumerate(KEEP):
     n = clips.index(c); d = b - a
     v = f"[{n}:v]trim={a:.4f}:{b:.4f},setpts=PTS-STARTPTS"
     if z != 1: v += f",scale={round(1080*z/2)*2}:{round(1920*z/2)*2}:flags=bicubic,crop=1080:1920:(iw-1080)/2:0"
-    if c in GRADE: v += "," + GRADE[c]
     fc.append(v + f",fps={FPS},setsar=1[v{i}]")
     fo = 0.06 if i == len(KEEP) - 1 else 0.022
     fc.append(f"[{n}:a]atrim={a:.4f}:{b:.4f},asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t=out:st={d-fo:.3f}:d={fo}[a{i}]")
