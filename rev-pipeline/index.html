@@ -186,6 +186,9 @@ tr.grp td{background:rgba(72,200,208,.14);font-family:var(--display);text-transf
 .srch input{border-radius:999px;padding:9px 16px;background:rgba(255,255,255,.08)}
 #qres{position:absolute;left:0;top:46px;width:max(100%,300px);max-width:86vw;z-index:15;background:linear-gradient(160deg,rgba(34,36,36,.98),rgba(12,13,13,.98));border:1px solid var(--line);border-radius:16px;box-shadow:0 30px 60px -20px #000;overflow:hidden}
 #qres:empty{display:none}
+#agres{position:absolute;left:0;right:0;top:100%;margin-top:4px;z-index:5;background:linear-gradient(160deg,rgba(40,43,43,.99),rgba(18,19,19,.99));border:1px solid var(--line);border-radius:12px;box-shadow:0 24px 50px -16px #000;overflow:hidden;max-height:240px;overflow-y:auto}
+#agres:empty{display:none}
+#agres .row{padding:9px 12px}
 #so{font-size:12px;font-weight:700;padding:8px 14px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
 body.out header nav,body.out .bellw,body.out #role,body.out .flow,body.out .srch,body.out #so{display:none}
 .glass.signin{max-width:440px;width:100%;margin:6vh auto 0;padding:28px;display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:flex-start;gap:18px}
@@ -420,7 +423,7 @@ function leadForm(){const d=st.draft||{};const v=k=>esc(d[k]||"");
     <label class="f">Type<select id="l-ty">${opt(["Lead","Pre-approved"],d.ty)}</select></label>
     <div class="two"><label class="f">Channel<select id="l-ch"><option value="">Select</option>${opt(["Agent referral","Current-client referral","Past-client referral","VIP","Personal network","Online (REV)"],d.ch)}</select></label>
      <label class="f">Lead source (detail)<select id="l-src"><option value="">Select</option>${opt(["Agent referral","Past client referral","Friend / family","Open house","Sign call","Internet lead","Social media","Seminar / event","Repeat client","Other"],d.src)}</select></label></div>
-    <label class="f">Referring agent<input type="text" id="l-ag" list="aglist" placeholder="Type agent name" value="${v("ag")}"></label><datalist id="aglist">${Object.keys(P).filter(k=>P[k].type==="Realtor").map(k=>`<option value="${P[k].n}">`).join("")}</datalist>
+    <div style="position:relative"><label class="f">Referring agent<input type="text" id="l-ag" placeholder="Type agent name" value="${v("ag")}" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="agres"></label><div id="agres" role="listbox"></div></div>
     <details ${d.open?"open":""}><summary>More details<small>loan, product, area, notes</small></summary><div>
      <div class="two"><label class="f">Purpose<select id="l-pu"><option value="">Select</option>${opt(["Purchase","Refinance","Cash-out refi"],d.pu)}</select></label><label class="f">Product<select id="l-pr"><option value="">Select</option>${opt(["VA","Conventional","FHA","Jumbo","Non-QM","USDA","DPA"],d.pr)}</select></label></div>
      <div class="two"><label class="f">Loan amount<input type="text" id="l-am" inputmode="numeric" placeholder="$" value="${v("am")}"></label><label class="f">Looking in<input type="text" id="l-ar" value="${v("ar")}"></label></div>
@@ -503,8 +506,13 @@ function go(i){step=i;const f=FLOW[i];st.role=f[1];st.view=f[2];st.intake=false;
 function find(q){q=q.trim().toLowerCase();if(!q){$("qres").innerHTML="";return}
   const ps=Object.keys(P).filter(k=>(P[k].n+" "+P[k].src+" "+P[k].type).toLowerCase().includes(q)).slice(0,6),fs=Object.keys(F).filter(k=>(F[k].n+" "+F[k].addr).toLowerCase().includes(q)).slice(0,4);
   $("qres").innerHTML=`<div class="rows">${ps.map(k=>`<button class="row" data-person="${k}"><span class="av">${P[k].ini}</span><span class="m"><b>${P[k].n}</b><span>${P[k].type} · ${P[k].src}</span></span></button>`).join("")}${fs.map(k=>`<button class="row" data-file="${k}"><span class="m"><b>${F[k].n} · loan file</b><span>${STAGES[F[k].st]} · ${F[k].addr}</span></span><span class="pill b">File</span></button>`).join("")}${ps.length+fs.length?"":'<div class="pb sub">No one by that name.</div>'}</div>`}
-document.addEventListener("input",e=>{if(e.target.id==="q")find(e.target.value)});
+function agList(q){const box=$("agres");if(!box)return;q=(q||"").trim().toLowerCase();const ks=Object.keys(P).filter(k=>P[k].type==="Realtor"&&(P[k].n+" "+P[k].src).toLowerCase().includes(q));
+  box.innerHTML=ks.length?`<div class="rows">${ks.map(k=>`<button type="button" class="row" role="option" data-pickag="${k}"><span class="av">${P[k].ini}</span><span class="m"><b>${P[k].n}</b><span>${P[k].src}</span></span><span class="pill ${P[k].tier==="A"?"y":""}">Tier ${P[k].tier}</span></button>`).join("")}</div>`:(q?`<div class="pb sub">No realtor by that name yet. It will be saved as typed.</div>`:"");$("l-ag").setAttribute("aria-expanded",!!box.innerHTML)}
+document.addEventListener("input",e=>{if(e.target.id==="q")find(e.target.value);if(e.target.id==="l-ag")agList(e.target.value)});
+document.addEventListener("focusin",e=>{if(e.target.id==="l-ag")agList(e.target.value)});
 document.addEventListener("click",e=>{const t=e.target;
+  const pa=t.closest("[data-pickag]");if(pa){$("l-ag").value=P[pa.dataset.pickag].n;$("agres").innerHTML="";if(!$("l-ch").value)$("l-ch").value="Agent referral";if(!$("l-src").value)$("l-src").value="Agent referral";return}
+  if($("agres")&&t.id!=="l-ag")$("agres").innerHTML="";
   if(t.closest("#qres"))setTimeout(()=>{$("q").value="";$("qres").innerHTML=""},0);else if(!t.closest(".srch"))$("qres").innerHTML="";
   const as=t.closest("[data-as]");if(as){st.signed=true;st.role=as.dataset.as;st.view=st.role==="mg"?"branch":"today";step=st.role==="pr"?6:st.role==="mg"?8:0;render();return}
   const lo=t.closest("[data-lo]");if(lo){st.lo=lo.dataset.lo;st.view="lob";render();window.scrollTo(0,0);return}
