@@ -47,3 +47,19 @@ the best part." The conditions beat is now two beats (22.2 to 29.2 s), and the f
   a red "As the underwriter wrote it" chip, then a blue scan line runs down it.
 - "You Both Get This." Four plain rows sorted by who owes them, "and three more, written the same way", then three
   chips: loan officer sees it, processor sees it, borrower gets the list. Sub line: "Nobody retyped a thing."
+
+## Cut 4, same day
+
+Kyle's storyboard, dictated: the agent's phone goes "ring ring ring", answer, intake, pre-approved with a ding, home
+shopping with real pictures of people shopping, putting in an offer and being excited, then "the clock starts" when
+they are in contract, "get your keys on time", and a fun celebration at the end. Film is 42 s, the length of the track.
+
+- Three rings before the answer; a ping when the approved amount lands.
+- Home shopping is three Runway stills as tilted prints (touring, the house, the cheer) with an "Offer In!" chip.
+  Southern California homes, no signs or numbers. 4 credits each at 1K, 6 for the 2K keys frame (18 total, 290 left).
+- A closing clock pill pops in bottom left at "In Contract" (three soft ticks), counts 21 days down across the
+  processing beats and turns yellow "On Time · Closed in 21 days" at Funded.
+- New full-bleed scene before the end card: the keys photo with a slow push in, yellow "Closing day" eyebrow,
+  "Get Your Keys On Time." and "Then we celebrate, REV Family style."
+- He asked me to look up REV's own celebrations. Two web searches found nothing about them, so the ending shows a
+  generic keys-and-confetti moment and claims nothing specific. Ask him what the real ones look like.
