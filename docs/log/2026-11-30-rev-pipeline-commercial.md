@@ -18,3 +18,21 @@ approved the same day ("not bad... I like the glass look", then "do more of the 
 What led here, for the next session: four flat mockups in a row were rejected ("garbage") before he said what he
 wanted was the polish of the clipforge videos on a CRM. Numbered look options did not land either. What landed was
 motion, glass, oversized numerals, then REV colours on top. All sample data; nothing from his real book.
+
+## Cut 2, same day
+
+Kyle on cut 1: "pretty good... a little slow", then "way too slow", "do more toward the design system of Rev
+Mortgage", "get some musical background on it", and the story he wanted: an agent calls, the phone rings, you answer,
+intake, pre-approval, home shopping, in contract (show a contract), the processor grabs it, into underwriting.
+
+- 33.5 s, one beat every two to three seconds. After the call and intake, one stage track runs across the top and a
+  Dana pill hops node to node (whoosh on the move, pop on arrival) while the headline and detail swap underneath.
+- New beats: a purchase agreement that gets signed with an "Offer accepted" chip; the file flying from his REV headshot
+  to the processor ("Picked up"); processor to underwriter with three numbered steps.
+- REV design system, read from the artifact's components this time: Eyebrow is a solid blue tag with black type,
+  AccentRule (140x8) under each headline, AccentChip is solid, StepItem is a blue number circle, panels squarer,
+  Title Case headlines at Outfit 700 / -2%, body Poppins 700, primary logo on open and close, secondary in the corner.
+  The yellow background glow is gone so blue is the only accent until an achievement (approved amount, funded).
+- Music: Runway, instrumental, 12 credits (42 s came back for a 34 s ask; the first 33.5 s is used with a fade).
+  Bed gain 0.5 under the effects. Final mean -15.5 dB, max -2.0 dB. Not heard by Claude.
+- `make-sfx.sh` rebuilds the synthesised phone ring and trimmed typing sound (`*.mp3` is ignored).
