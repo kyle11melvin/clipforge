@@ -1,6 +1,6 @@
 <!doctype html>
 <html><head><meta charset="utf-8">
-<!-- REV pipeline concept commercial, cut 8 (2026-11-30), 1920x1080, 34 s, cut to a 120 BPM track.
+<!-- REV pipeline concept commercial, cut 10 (2026-11-30), 1920x1080, 46 s: a Marine gets orders to San Diego, then the pipeline story.
      Kyle: "way too slow... agent calls, the phone is ringing, answer it, lead comes in, intake, pre-approval,
      home shopping, move it through the stages, with the pops". One beat every two to three seconds.
      Contract: window.seek(t) draws any frame; no CSS animation. window.CUES is the sound list for assemble.mjs. -->
@@ -98,6 +98,11 @@ html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#131413
 #bgph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
 #bgov{opacity:0;background:linear-gradient(180deg,rgba(19,20,19,.78) 0%,rgba(19,20,19,.12) 32%,rgba(19,20,19,.12) 100%),linear-gradient(90deg,rgba(19,20,19,.88) 0%,rgba(19,20,19,.62) 46%,rgba(19,20,19,.22) 100%)}
 .glass{background:rgba(22,24,24,.6);backdrop-filter:blur(20px)}
+.phone{width:470px;margin:0 auto;border-radius:54px;padding:26px 22px 30px;background:rgba(14,15,15,.82);border:3px solid rgba(255,255,255,.22);backdrop-filter:blur(20px);box-shadow:0 50px 90px -30px rgba(0,0,0,.95);display:flex;flex-direction:column;gap:12px}
+.phone .hd{text-align:center;font:700 19px Poppins;padding-bottom:12px;border-bottom:1.5px solid rgba(255,255,255,.14);margin-bottom:6px}
+.phone .hd small{display:block;font:600 13px Poppins;color:var(--mut)}
+.bub{align-self:flex-start;max-width:88%;background:#414042;color:#fff;font:600 20px/1.35 Poppins;padding:13px 18px;border-radius:22px 22px 22px 6px}
+.bub.me{align-self:flex-end;background:var(--blue);color:#000;border-radius:22px 22px 6px 22px}
 </style></head><body>
 <div id="bg"><i id="g1"></i><i id="g2"></i></div>
 <div id="bgph"></div><div id="bgov"></div>
@@ -114,14 +119,14 @@ html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#131413
     <div class="num" style="font-size:60px;line-height:1">Tom Reyes</div>
     <div class="lab" id="callstat">Incoming call</div>
     <div id="callbtns" style="display:flex;gap:18px"><div class="pill" style="font-size:24px;padding:14px 34px">Decline</div><div class="btn" id="ans" style="font-size:24px">Answer</div></div>
-    <div id="quote" class="glass" style="padding:20px 28px;font:600 30px Chakra;opacity:0;background:rgba(37,162,206,.16);border-color:rgba(127,214,242,.5)">“I've got a veteran for you.”</div>
+    <div id="quote" class="glass" style="padding:20px 28px;font:600 30px Chakra;opacity:0;background:rgba(37,162,206,.16);border-color:rgba(127,214,242,.5)">“I've got a Marine for you.”</div>
   </div></div>
 </div>
 
 <div class="scene" id="intake">
   <div class="left"><div class="eb" data-rise="5.3"><b>02</b>Intake</div><h1 class="hl" data-words="5.4">Take The <em>Lead.</em></h1><div class="sub" data-rise="6.0">While you are still on the phone. The follow-ups set themselves.</div></div>
   <div class="right"><div class="glass" data-pop="5.45" style="padding:36px 42px;display:flex;flex-direction:column;gap:20px">
-    <div style="display:flex;justify-content:space-between;align-items:center"><div class="lab">New lead</div><div class="pill" style="font-size:17px;padding:6px 16px">From Tom's call</div></div>
+    <div style="display:flex;justify-content:space-between;align-items:center"><div class="lab">New lead</div><div class="pill" style="font-size:17px;padding:6px 16px">Marine · PCS orders</div></div>
     <div class="num" id="f-name" style="font-size:64px;line-height:1;min-height:64px"></div>
     <div style="display:flex;gap:44px;font-size:24px"><div><div class="lab" style="font-size:14px">Phone</div><span id="f-phone"></span>&nbsp;</div><div><div class="lab" style="font-size:14px">Looking in</div><span id="f-area"></span>&nbsp;</div></div>
     <div style="display:flex;justify-content:flex-end"><div class="btn" id="savebtn">Save lead</div></div></div>
@@ -147,12 +152,12 @@ html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#131413
 
   <div class="sub2" id="b3"><div class="left"><div class="eb" data-rise="14.65"><b>05</b>In contract</div><h1 class="hl" data-words="14.70">Offer Accepted. <em>In Contract.</em></h1></div>
     <div class="right" style="flex-direction:row;align-items:center;gap:34px">
-      <div class="paper" data-pop="14.85"><h5>Residential Purchase Agreement</h5><div style="font:700 13px Poppins;color:#414042">14 Sample Ln, San Antonio</div>
+      <div class="paper" data-pop="14.85"><h5>Residential Purchase Agreement</h5><div style="font:700 13px Poppins;color:#414042">14 Sample Ln, San Diego</div>
         <div class="ln"></div><div class="ln" style="width:86%"></div><div class="ln"></div><div class="ln" style="width:70%"></div><div class="ln"></div><div class="ln" style="width:92%"></div><div class="ln" style="width:60%"></div>
         <div class="sig"><svg viewBox="0 0 260 74" style="position:absolute;inset:0;width:100%;height:100%"><path id="sigp" d="M8 52 C 26 6, 44 78, 62 40 S 92 8, 112 46 S 150 70, 172 34 S 212 20, 250 44" fill="none" stroke="#000" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="330" stroke-dashoffset="330"/></svg><span>Buyer</span></div>
         <div class="pill y" data-pop="16.25" data-sfx="yes" style="position:absolute;right:-30px;top:-20px;font-size:19px">Offer accepted</div></div>
-      <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:22px"><div class="glass" data-pop="15.10" style="padding:30px 32px;display:flex;flex-direction:column;gap:16px"><div class="lab">Under contract</div><div class="num" style="font-size:44px;line-height:1.05">14 Sample Ln, San Antonio</div>
-        <div style="display:flex;gap:36px;font-size:23px"><div><div class="lab" style="font-size:13px">Closes</div>Dec 18</div><div><div class="lab" style="font-size:13px">Loan</div>$485,000</div></div></div>
+      <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:22px"><div class="glass" data-pop="15.10" style="padding:30px 32px;display:flex;flex-direction:column;gap:16px"><div class="lab">Under contract</div><div class="num" style="font-size:44px;line-height:1.05">14 Sample Ln, San Diego</div>
+        <div style="display:flex;gap:36px;font-size:23px"><div><div class="lab" style="font-size:13px">Closes</div>Dec 18</div><div><div class="lab" style="font-size:13px">Loan</div>$760,000</div></div></div>
         <div style="display:flex;justify-content:flex-end"><div class="btn" id="handbtn">Hand off to Priya</div></div></div></div></div>
 
   <div class="sub2" id="b4"><div class="left"><div class="eb" data-rise="17.75"><b>06</b>Processing</div><h1 class="hl" data-words="17.80">Your Processor <em>Grabs It.</em></h1></div>
@@ -177,7 +182,7 @@ html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#131413
   <div class="sub2" id="b6a"><div class="left"><div class="eb" data-rise="23.55"><b>08</b>Conditions</div><h1 class="hl" data-words="23.60">The Underwriter Sends <em>This.</em></h1><div class="sub" data-rise="24.20">Seven VA loan conditions, written for other underwriters.</div></div>
     <div class="right"><div class="garb" data-pop="23.70"><pre id="garbtxt">CONDITIONAL APPROVAL - SUBJECT TO THE FOLLOWING PRIOR-TO-DOC (PTD) AND PRIOR-TO-FUNDING (PTF) CONDITIONS. FAILURE TO SATISFY MAY RESULT IN SUSPENSION.
 
-001 PTD - PROVIDE COPY OF DD-214 (MEMBER 4) AND VALID COE REFLECTING AVAILABLE ENTITLEMENT; FUNDING FEE EXEMPT STATUS TO BE VERIFIED PER VA AWARD LTR, IF APPLICABLE.
+001 PTD - ACTIVE DUTY: PROVIDE STATEMENT OF SERVICE SIGNED BY CO/ADJUTANT REFLECTING ETS &gt; 12 MOS AND VALID COE REFLECTING AVAILABLE ENTITLEMENT; MOST RECENT LES REQ'D.
 002 PTD - PROVIDE MOST RECENT CONSECUTIVE BANK STMT, ALL PAGES (INCL. BLANK), FOR ACCT ENDING #XXXX; SOURCE &amp; DOCUMENT ANY SINGLE DEPOSIT EXCEEDING 50% OF TOTAL MONTHLY QUALIFYING INCOME W/ LOE.
 003 PTD - VA NOV / APPRAISAL TO SUPPORT VALUE; MPR REPAIRS, IF ANY, TO BE COMPLETED PRIOR TO CLOSE; RESIDUAL INCOME TO MEET REGIONAL REQ.
 004 PTF - VVOE TO BE COMPLETED W/IN 10 BUSINESS DAYS OF NOTE DATE; ANY CHANGE IN EMPLOYMENT STATUS VOIDS APPROVAL.
@@ -188,10 +193,10 @@ html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#131413
 
   <div class="sub2" id="b6b"><div class="left"><div class="eb" data-rise="26.25"><b>08</b>Conditions</div><h1 class="hl" data-words="26.30">You Both Get <em>This.</em></h1><div class="sub" data-rise="26.90">Plain words, sorted by who owes it. Nobody retyped a thing.</div></div>
     <div class="right" style="gap:14px"><div class="h3" data-rise="26.35" style="font-size:28px">What we need <span>7 conditions, sorted</span></div>
-    <div class="glass row" data-pop="26.55" id="k0" style="padding:17px 24px"><div class="ck"></div><div class="t"><b style="font-size:26px">A copy of your DD-214</b></div><div class="pill b" style="font-size:17px;padding:7px 16px">Marcus</div></div>
+    <div class="glass row" data-pop="26.55" id="k0" style="padding:17px 24px"><div class="ck"></div><div class="t"><b style="font-size:26px">A Statement of Service from your command</b></div><div class="pill b" style="font-size:17px;padding:7px 16px">Marcus</div></div>
     <div class="glass row" data-pop="26.80" id="k1" style="padding:17px 24px"><div class="ck"></div><div class="t"><b style="font-size:26px">Newest bank statement, every page</b></div><div class="pill b" style="font-size:17px;padding:7px 16px">Marcus</div></div>
     <div class="glass row" data-pop="27.05" id="k2" style="padding:17px 24px"><div class="ck"></div><div class="t"><b style="font-size:26px">Your Certificate of Eligibility, pulled for you</b></div><div class="pill " style="font-size:17px;padding:7px 16px">Priya</div></div>
-    <div class="glass row" data-pop="27.30" id="k3" style="padding:17px 24px"><div class="ck"></div><div class="t"><b style="font-size:26px">A call to his employer before closing</b></div><div class="pill " style="font-size:17px;padding:7px 16px">Priya</div></div>
+    <div class="glass row" data-pop="27.30" id="k3" style="padding:17px 24px"><div class="ck"></div><div class="t"><b style="font-size:26px">The VA appraisal, ordered for you</b></div><div class="pill " style="font-size:17px;padding:7px 16px">Priya</div></div>
     <div class="lab" data-rise="27.50" style="font-size:15px">And three more, written the same way</div>
     <div style="display:flex;gap:12px;margin-top:6px"><div class="pill" data-pop="28.00" style="font-size:18px">✓ Loan officer sees it</div><div class="pill" data-pop="28.20" style="font-size:18px">✓ Processor sees it</div><div class="pill" data-pop="28.40" style="font-size:18px">✓ Borrower gets the list</div></div></div></div>
 
@@ -211,9 +216,24 @@ html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#131413
 
 <div class="scene" id="end"><div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:46px">
   <div data-rise="39.20" style="width:500px;color:#fff"><svg version="1.0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1581.000000 663.000000" role="img" preserveAspectRatio="xMidYMid meet"><g transform="translate(0.000000,663.000000) scale(0.100000,-0.100000)" fill="currentColor" stroke="none"><path d="M5540 4243 l0 -2391 273 -6 c149 -3 1169 -9 2265 -12 l1992 -7 0 357 0 356 -1393 0 c-767 0 -1597 3 -1845 7 l-452 6 2 671 3 671 1578 -4 1577 -4 0 357 0 356 -627 1 c-346 1 -1055 5 -1578 8 l-950 6 0 645 0 645 1843 -4 1842 -4 0 355 0 355 -1212 7 c-667 3 -1687 9 -2265 12 l-1053 7 0 -2390z M10640 6617 c0 -2 296 -566 658 -1253 362 -687 745 -1414 851 -1616 106 -203 194 -368 196 -368 2 0 88 161 191 358 103 196 472 897 819 1557 645 1223 687 1304 693 1318 2 4 -177 6 -399 5 l-402 -3 -447 -858 c-246 -472 -451 -859 -455 -859 -4 0 -209 387 -455 859 l-447 858 -401 3 c-221 1 -402 1 -402 -1z M12317 6536 l-28 -85 -92 -3 -92 -3 73 -53 c39 -30 72 -54 72 -55 0 -1 -11 -38 -25 -81 -14 -44 -23 -82 -20 -84 2 -2 21 9 42 25 21 16 52 39 68 50 l31 22 68 -50 c37 -28 70 -49 72 -47 2 3 -7 40 -21 84 -14 43 -25 80 -25 81 0 1 33 25 73 55 l72 53 -92 3 -92 3 -28 85 -28 85 -28 -85z M14623 6172 c-906 -1780 -1419 -2779 -1424 -2776 -4 2 -62 94 -129 204 -68 110 -126 202 -129 204 -7 5 -417 -772 -414 -784 4 -13 615 -1164 623 -1173 4 -5 133 238 285 540 153 301 671 1293 1150 2203 1045 1983 1065 2020 1065 2026 0 2 -180 4 -399 4 l-400 0 -228 -448z M0 4220 l0 -2390 435 0 435 0 0 850 0 850 728 0 727 -1 789 -849 789 -850 565 0 566 0 -46 48 c-25 26 -402 414 -837 862 l-790 815 262 6 c348 8 486 33 657 119 241 121 379 313 447 622 16 76 18 143 18 793 0 655 -1 717 -19 795 -43 200 -116 342 -236 460 -89 88 -187 146 -315 189 -208 69 -50 64 -2217 68 l-1958 4 0 -2391z m3587 1657 c137 -30 220 -84 264 -169 50 -98 54 -141 54 -638 0 -410 -2 -473 -17 -533 -23 -86 -41 -122 -87 -170 -45 -48 -91 -72 -189 -100 l-77 -22 -1332 -3 -1333 -3 0 831 0 831 1323 -4 c1177 -3 1330 -5 1394 -20z M7 853 c-4 -3 -7 -197 -7 -430 l0 -423 70 0 70 0 0 357 c0 210 4 353 9 348 5 -6 73 -161 152 -345 78 -184 147 -341 152 -348 7 -9 35 -12 94 -10 l85 3 151 355 152 355 3 -358 2 -357 75 0 75 0 -2 428 -3 427 -110 3 c-78 2 -115 -1 -126 -10 -9 -7 -80 -167 -159 -356 -130 -311 -145 -341 -155 -320 -7 13 -72 167 -145 343 -73 176 -140 326 -148 333 -17 13 -223 18 -235 5z M2535 851 c-57 -10 -105 -40 -126 -81 -17 -32 -19 -61 -19 -346 0 -306 0 -312 23 -344 12 -18 35 -43 50 -54 27 -20 42 -21 345 -24 313 -3 318 -2 362 20 33 17 51 35 68 68 21 43 22 54 22 330 0 157 -4 300 -10 319 -11 40 -42 76 -85 99 -26 14 -72 17 -310 19 -154 1 -298 -2 -320 -6z m547 -149 c22 -22 23 -30 27 -223 4 -232 -3 -303 -30 -330 -18 -18 -36 -19 -254 -19 l-236 0 -24 25 -25 24 0 248 c0 267 3 286 53 296 12 3 122 4 244 3 217 -1 223 -2 245 -24z M4562 847 c-9 -11 -12 -120 -10 -428 l3 -414 75 0 75 0 3 148 3 147 128 0 129 0 142 -150 142 -150 89 0 c64 0 89 3 89 12 0 7 -64 77 -142 155 l-143 143 61 0 c76 0 140 31 169 80 18 31 20 53 20 195 0 183 -9 210 -80 248 -38 21 -54 22 -391 25 -295 3 -352 1 -362 -11z m657 -141 c19 -17 21 -30 21 -126 0 -153 18 -144 -286 -148 l-244 -3 0 151 0 151 244 -3 c223 -3 246 -5 265 -22z M6602 851 c-9 -5 -12 -25 -10 -62 l3 -54 167 -3 168 -2 2 -363 3 -362 75 0 75 0 3 363 2 362 166 0 165 0 -3 63 -3 62 -400 2 c-220 2 -406 -1 -413 -6z M8780 849 c-54 -11 -88 -35 -115 -80 -19 -32 -20 -52 -20 -344 0 -355 1 -360 85 -402 43 -22 53 -23 345 -23 429 1 420 -6 420 280 l0 175 -205 0 -205 0 0 -60 0 -60 134 -3 133 -3 -3 -85 c-3 -71 -7 -88 -23 -100 -16 -11 -67 -14 -253 -14 -217 0 -234 1 -252 19 -28 28 -33 83 -29 319 4 281 -23 256 278 260 l230 3 25 -25 c19 -19 25 -36 25 -66 l0 -41 73 3 72 3 -1 72 c-2 85 -22 127 -74 158 -33 19 -53 20 -315 22 -154 1 -300 -2 -325 -8z M11078 848 c-14 -12 -398 -823 -398 -842 0 -4 35 -6 78 -4 l77 3 42 88 42 87 251 0 251 0 41 -90 41 -90 79 0 c53 0 78 4 78 12 0 18 -382 832 -394 840 -19 13 -171 9 -188 -4z m191 -333 l90 -200 -186 -3 c-102 -1 -188 -1 -190 1 -2 3 38 97 89 210 51 113 96 202 100 199 3 -4 47 -97 97 -207z M12990 849 c-59 -12 -90 -35 -118 -90 -22 -43 -23 -48 -20 -344 3 -343 5 -351 88 -392 43 -22 53 -23 342 -23 338 0 360 4 400 69 22 34 23 46 23 211 l0 175 -205 0 -205 0 0 -60 0 -60 134 -3 133 -3 -3 -85 c-3 -71 -7 -88 -23 -100 -16 -11 -67 -14 -252 -14 -213 0 -234 2 -255 19 l-24 19 0 256 c0 252 0 256 23 278 22 22 29 23 250 26 265 4 270 3 279 -81 l6 -48 71 3 71 3 -2 73 c-3 89 -22 129 -78 157 -37 18 -62 20 -315 22 -151 1 -295 -3 -320 -8z M15007 853 c-4 -3 -7 -197 -7 -430 l0 -423 403 2 402 3 3 48 c2 27 -2 55 -9 63 -9 12 -67 14 -330 14 l-319 0 0 120 0 120 278 2 277 3 0 60 0 60 -277 3 -278 2 0 115 0 115 328 2 327 3 3 48 c2 27 -2 55 -9 63 -9 12 -76 14 -399 14 -212 0 -390 -3 -393 -7z"></path></g></svg></div>
-  <div class="hl" style="font-size:100px;text-align:center" data-words="39.50">REV Family, Meet <em>Your Pipeline.</em></div>
+  <div class="hl" style="font-size:100px;text-align:center" data-words="39.50">Until You Are <em>Home.</em></div>
   <div class="pill b" data-pop="40.3" style="font-size:32px;padding:16px 40px">Let's Build It</div>
-  <div class="sub" data-rise="40.8" style="text-align:center;max-width:none">Reach Every Veteran. Built by a REV loan officer.</div></div></div>
+  <div class="sub" data-rise="40.8" style="text-align:center;max-width:none">The REV Pipeline: one CRM for loan officers and processors. Built by a REV loan officer.</div></div></div>
+<div class="scene" id="pcs1"><div style="position:absolute;left:120px;bottom:130px;width:900px"><h1 class="hl" style="font-size:112px" data-words="62.08">Orders <em>Came In.</em></h1></div></div>
+<div class="scene" id="pcs2"><div style="position:absolute;left:120px;bottom:130px;width:900px"><h1 class="hl" style="font-size:112px" data-words="64.08">Next Stop: <em>San Diego.</em></h1></div></div>
+<div class="scene" id="pcs3"><div style="position:absolute;left:120px;bottom:130px;width:900px"><h1 class="hl" style="font-size:112px" data-words="66.08">New City. <em>Same Family.</em></h1></div></div>
+<div class="scene" id="pcs4"><div style="position:absolute;left:120px;bottom:130px;width:900px"><h1 class="hl" style="font-size:112px" data-words="68.08">Now They Need <em>A Home.</em></h1></div></div>
+
+<div class="scene" id="borrower">
+  <div class="left" style="justify-content:flex-end;padding-bottom:96px"><div class="eb" data-rise="56.05"><b>08</b>Conditions</div><h1 class="hl" style="font-size:84px" data-words="56.1">Even The Homeowner <em>Gets It.</em></h1><div class="sub" data-rise="56.8">The same list, in a text he can act on tonight.</div></div>
+  <div class="right"><div class="phone" data-pop="56.15" style="margin:0 0 0 auto">
+    <div class="hd">Kyle · REV Mortgage<small>Text message</small></div>
+    <div class="bub" data-pop="56.5">Good news, Marcus. You're conditionally approved!</div>
+    <div class="bub" data-pop="57.0">Two things from you:<br>1. A Statement of Service from your command<br>2. Your newest bank statement, every page</div>
+    <div class="bub" data-pop="57.5">We've got the rest.</div>
+    <div class="bub me" data-pop="58.5">Sending both tonight!</div>
+  </div></div></div>
+
 <div class="scene" id="hook"><div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center">
   <div class="num" id="hk1" style="font-size:190px;line-height:1.04"><span style="color:var(--blue)">R</span>each</div>
   <div class="num" id="hk2" style="font-size:190px;line-height:1.04"><span style="color:var(--blue)">E</span>very</div>
@@ -233,7 +253,7 @@ html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#131413
   const back = x => { const c = 1.70158, k = c + 1; return 1 + k*Math.pow(x-1,3) + c*Math.pow(x-1,2); };
   const money = v => '$' + Math.round(v).toLocaleString('en-US');
   const DUR = 42.6;
-  const S = { open:[0,0.1], call:[1.7,5.2], intake:[5.2,8.6], board:[8.6,35.2], keys:[35.2,39.0], end:[39.0,DUR+1], hook:[49.8,52.3], bene:[52.8,55.3] };
+  const S = { open:[0,0.1], call:[1.7,5.2], intake:[5.2,8.6], board:[8.6,35.2], keys:[35.2,39.0], end:[39.0,DUR+1], hook:[49.8,52.3], bene:[52.8,55.3], borrower:[55.8,60.2], pcs1:[61.8,64.0], pcs2:[64.0,66.0], pcs3:[66.0,68.0], pcs4:[68.0,70.1] };
   const MOVES = [[8.9,1],[11.0,2],[14.6,3],[17.7,4],[20.7,5],[23.5,6],[30.5,7],[32.6,8]];
   const SUBS = { b1:[8.9,11.0], b2:[11.0,14.6], b3:[14.6,17.7], b4:[17.7,20.7], b5:[20.7,23.5], b6a:[23.5,26.2], b6b:[26.2,30.5], b7:[30.5,32.6], b8:[32.6,35.2] };
   const STAGES = ['Lead','Pre-Approved','Home Shopping','In Contract','Processing','Underwriting','Conditions','Clear To Close','Funded'];
@@ -269,7 +289,7 @@ html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#131413
 
 
 
-  const BG = [[2.0,5.2,'agent'],[5.2,8.6,'intake'],[8.6,11.0,'approved'],[11.0,14.6,'tour'],[14.6,17.7,'sign'],[17.7,20.7,'processor'],[20.7,26.2,'underwriter'],[26.2,30.5,'processor'],[30.5,32.6,'offer'],[32.6,35.2,'keys']]
+  const BG = [[2.0,5.2,'agent'],[5.2,8.6,'intake'],[8.6,11.0,'approved'],[11.0,14.6,'tour'],[14.6,17.7,'sign'],[17.7,20.7,'processor'],[20.7,26.2,'underwriter'],[26.2,30.5,'processor'],[30.5,32.6,'offer'],[32.6,35.2,'keys'],[55.8,60.2,'approved'],[61.8,64.0,'pcs1'],[64.0,66.0,'pcs2'],[66.0,68.0,'pcs3'],[68.0,70.1,'pcs4']]
     .map(([a, b, n]) => { const el = document.createElement('img'); el.src = 'img/' + n + '.jpg'; $('bgph').appendChild(el); return [a, b, n, el]; });
   const SP = []; const cols = ['#25A2CE','#7FD6F2','#E5BD13','#FFFFFF'];
   for (let i = 0; i < 30; i++) { const s = document.createElement('i'); s.className = 'spark'; s.style.background = cols[i % 4]; $('sparks').appendChild(s); SP.push(s); }
@@ -313,7 +333,7 @@ html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#131413
       $('callstat').textContent = ans ? 'On call · 0:0' + Math.min(9, secs) : 'Incoming call'; $('callstat').style.color = ans ? 'var(--sky)' : '';
       const q = p(t, 3.9, 0.36); $('quote').style.display = t >= 3.75 ? 'block' : 'none'; $('quote').style.opacity = Math.min(1, q*3); $('quote').style.transform = `scale(${0.8 + 0.2*back(q)})`; }
     // intake: fields type themselves, then save
-    { type($('f-name'), 'Marcus Hale', t, 5.7, 0.5); type($('f-phone'), '(210) 555-0142', t, 6.2, 0.4); type($('f-area'), 'San Antonio · VA loan', t, 6.6, 0.45);
+    { type($('f-name'), 'Marcus Hale', t, 5.7, 0.5); type($('f-phone'), '(619) 555-0142', t, 6.2, 0.4); type($('f-area'), 'San Diego · VA loan', t, 6.6, 0.45);
       press($('savebtn'), t, 7.2, 'Save lead', '✓ Saved'); }
     // the board: Marcus rides the track
     { let pos = 0; MOVES.forEach(([at]) => pos += easeInOut(p(t, at, 0.4)));
@@ -322,7 +342,7 @@ html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#131413
       r.style.opacity = easeOut(p(t, 8.65, 0.25)); r.style.borderColor = pos >= N ? 'var(--yel)' : ''; r.style.boxShadow = pos >= N ? '0 0 40px rgba(229,189,19,.8)' : '';
       nodes.forEach((n, i) => { const on = pos >= i - 0.02; n.className = 'node' + (on ? ' on' : ''); nlabs[i].className = 'nlab' + (Math.round(pos) === i ? ' on' : '');
         const arr = i ? MOVES[i-1][0] + 0.38 : 0; n.style.transform = `scale(${1 + 0.7*Math.sin(Math.PI*p(t, arr, 0.35))})`; }); }
-    $('amt1').textContent = money(485000*easeOut(p(t, 9.3, 0.8)));
+    $('amt1').textContent = money(760000*easeOut(p(t, 9.3, 0.8)));
     // the contract gets signed, then handed off
     $('sigp').setAttribute('stroke-dashoffset', 330*(1 - easeInOut(p(t, 15.35, 0.8))));
     press($('handbtn'), t, 17.15, 'Hand off to Priya', '✓ Sent to Priya');
@@ -334,7 +354,7 @@ html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#131413
       tick('k0', t, 29.0); tick('k1', t, 29.4); tick('k2', t, 999); tick('k3', t, 999); }
     { const cq = p(t, 30.65, 0.45), cb = $('ctcbig'); cb.style.opacity = Math.min(1, cq*3); cb.style.transform = `scale(${0.6 + 0.4*back(cq)})`; }
     { const f = p(t, 32.7, 0.45); $('funded').style.opacity = Math.min(1, f*3); $('funded').style.transform = `scale(${0.6 + 0.4*back(f)})`;
-      const a = easeOut(p(t, 33.0, 0.4)); $('famt').style.opacity = a; $('famt').textContent = money(485000*easeOut(p(t, 33.0, 0.9)));
+      const a = easeOut(p(t, 33.0, 0.4)); $('famt').style.opacity = a; $('famt').textContent = money(760000*easeOut(p(t, 33.0, 0.9)));
       const u = easeOut(p(t, 33.9, 0.4)); $('fsub').style.opacity = u; $('fsub').style.transform = `translateY(${20*(1-u)}px)`;
       if (t < 32.6) burst(t, 30.65, 960, 500, 30, 480); else burst(t, 32.7, 590, 520, 30, 480); }
     // the closing clock starts when she goes under contract and runs down to funded
@@ -349,12 +369,12 @@ html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#131413
   // Cut 8, the commercial: 34 s on a 120 BPM grid (one bar = 2 s). MAP is [out start, out end, source start,
   // source end]: each story beat is squeezed or stretched onto whole bars, with a hook up front and a three-beat
   // promise before the finish. Sounds are given in source time and mapped the same way.
-  const MAP = [[0,2,50,52],[2,4,2.25,5.2],[4,6,5.2,8.6],[6,8,8.6,11.0],[8,10,11.0,14.6],[10,12,14.6,17.7],[12,14,17.7,20.7],
-               [14,16,20.7,23.5],[16,18,23.5,26.2],[18,22,26.2,30.5],[22,24,53,55],[24,26,30.5,32.6],[26,28,32.6,35.2],[28,30,35.2,39.0],[30,34,39.0,42.6]];
+  const MAP = [[0,8,62,70],[8,10,50,52],[10,12,2.25,5.2],[12,14,5.2,8.6],[14,16,8.6,11.0],[16,18,11.0,14.6],[18,20,14.6,17.7],[20,22,17.7,20.7],
+               [22,24,20.7,23.5],[24,26,23.5,26.2],[26,30,26.2,30.5],[30,34,56,60],[34,36,53,55],[36,38,30.5,32.6],[38,40,32.6,35.2],[40,42,35.2,39.0],[42,46,39.0,42.6]];
   const inner = window.seek;
   const srcOf = t => { for (const [a, b, c, d] of MAP) if (t < b) return c + (Math.max(t, a) - a)/(b - a)*(d - c); const m = MAP[MAP.length - 1]; return m[3]; };
   const outOf = x => { for (const [a, b, c, d] of MAP) if (x >= c && x < d) return a + (x - c)/(d - c)*(b - a); return 0; };
-  window.DURATION = 34;
+  window.DURATION = 46;
   window.seek = t => inner(srcOf(t));
   window.CUES = [[2.3,'ringtone',0.5],[10.1,'ding',0.6],[16.25,'yes',0.6],[30.65,'ctc',0.6]].map(([x, n, g]) => [outOf(x), n, g]);
   window.seek(0);

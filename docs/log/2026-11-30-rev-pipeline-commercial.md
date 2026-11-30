@@ -133,3 +133,21 @@ VA home loans, REV should read as "Reach Every Veteran", and it needs Texas.
 - Keys scene says "Serving those who served." (from the REV voice guide). End card: "Reach Every Veteran. Built by a
   REV loan officer."
 - Kyle is not a veteran; nothing in the film says he is. One phrase in his note did not transcribe ("and say dammit").
+
+## Cuts 9 and 10, and where the session ended
+
+- Tagline: Kyle asked for "Until you are home" as the closing line (the design system's badge reads "HOME UNTIL YOU
+  ARE"). End card is now "Until You Are Home." with "Let's Build It".
+- He called the pasted underwriter approval turned into plain words "my biggest sell so far", readable by the loan
+  officer, the processor "or even the homeowner". Added a four-second beat: the borrower gets the same list as a text.
+- Then a new story for the open: a Marine or sailor gets orders, the family packs and comforts each other, they arrive
+  in San Diego, and the commercial begins. Four opening stills plus new found/keys stills were generated with the
+  earlier couple as a reference image so the same people run through the film (28 credits, 195 of 320 left). The story
+  moved from San Antonio to San Diego, $760,000; conditions ask for a Statement of Service (active duty), not a
+  DD-214. He is shown off duty in an olive t-shirt and dog tags on purpose: generated uniforms get insignia wrong and
+  the audience is veterans. The Texas stills are kept in `img/texas/`.
+- 46 s. Music is the same track spliced on bar lines to length (`hype_d.mp3`), original quiet intro under the family.
+- His last notes before signing off, not yet acted on: "this is for a CRM, not a video", "I want some better looks,
+  some brand Mortgage, and some military, just straightforward". He left frustrated with the back and forth. Next
+  session: ask which cut he wants to build from before generating anything, keep the CRM screens the hero, and make
+  the look plainer and more squarely REV (less glow, less story).
