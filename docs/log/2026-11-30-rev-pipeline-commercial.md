@@ -74,3 +74,16 @@ for pre-approval, for contract, for clear to close, and for the finish.
   pre-approved, in contract and clear to close; effects carry the rest.
 - Music enters just before "Funded!" (`window.MUSIC_AT`) and `assemble.mjs` cuts the track so its own ending lands on
   the last frame. Bed gain 0.7 since nothing sits under it now.
+
+## Cut 6, same day
+
+Kyle on cut 5: the music makes it "too smooth" and he hates it: "let's get rid of the music". He likes the stage
+sounds, wants clear to close to be an excited moment, and said to act like the best marketing person and bring what
+clipforge videos do.
+
+- No music at all (`assemble.mjs <picture> none <out>`).
+- Cold open on the ringing phone; the logo card at the start is gone (the hook is the action, as in his reels). The
+  logo closes the film.
+- "Clear To Close!" is now a full-width hit with a burst, the climb sting and a short cheer, then "Funded!" lands
+  with a synthesised fanfare and the cheer again (Runway crowd cheer, 5 credits, 285 left).
+- About 35.5 s.
