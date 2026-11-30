@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>REV Pipeline Prototype</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&family=Mr+Dafoe&display=swap">
+<style>
+/* Layout: an app shell on REV deep grey. A black top bar, a numbered flow strip that walks the five screens, then frosted panels in a two-column grid that stacks on a phone. One committed dark look matched to gorevmortgage.com: black and charcoal, the site's teal for action with black type, Anton caps for headlines, Nunito Sans for everything else, one script flourish per screen, red only for overdue. */
+:root{--bg:#0A0B0B;--ink:#FFFFFF;--muted:#A9ABAE;--line:rgba(255,255,255,.16);--glass:rgba(255,255,255,.055);--sunk:rgba(255,255,255,.05);
+  --blue:#48C8D0;--sky:#9BE6EA;--yel:#E5BD13;--red:#C13021;--char:#414042;
+  --display:"Anton","Arial Narrow",Impact,sans-serif;--head:"Nunito Sans",system-ui,sans-serif;--body:"Nunito Sans",system-ui,sans-serif;--num:"Nunito Sans",system-ui,sans-serif;--script:"Mr Dafoe","Brush Script MT",cursive;color-scheme:dark}
+html{overflow-x:clip}
+*,*::before,*::after{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:14px;line-height:1.45}
+.aura{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.aura i{position:absolute;border-radius:50%;filter:blur(90px);animation:drift 18s ease-in-out infinite alternate}
+.aura i:nth-child(1){width:560px;height:560px;left:-140px;top:-180px;background:#2A9AA2;opacity:.2}
+.aura i:nth-child(2){width:480px;height:480px;right:-120px;top:-60px;background:#14595F;opacity:.22;animation-delay:-7s}
+.aura i:nth-child(3){width:420px;height:420px;left:38%;top:46%;background:#48C8D0;opacity:.05;animation-delay:-12s}
+.aura i:nth-child(4){width:340px;height:340px;right:6%;bottom:-120px;background:#1D5F64;opacity:.08;animation-delay:-4s}
+@keyframes drift{to{transform:translate3d(50px,36px,0) scale(1.18)}}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{position:relative;z-index:10;background:rgba(0,0,0,.86);border-bottom:1px solid var(--line);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+header .wrap{padding-block:12px;display:flex;align-items:center;gap:10px 26px;flex-wrap:wrap}
+.logo{height:40px;width:auto;color:#fff;display:block}
+nav{display:flex;gap:20px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+nav button{white-space:nowrap;flex:none}
+nav button{font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:6px 0;border-bottom:2px solid transparent}
+nav button[aria-selected="true"]{color:#fff;border-bottom-color:var(--blue)}
+.sp{flex:1}
+.seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{padding:7px 14px;font-weight:600;font-size:12px;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:#fff;color:#000}
+main.wrap{padding-block:18px 56px;display:flex;flex-direction:column;gap:16px}
+
+/* flow strip */
+.flow{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.flow button{display:flex;align-items:center;gap:9px;padding:8px 14px 8px 8px;border-radius:999px;background:var(--sunk);border:1px solid var(--line);font-weight:600;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.flow button i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--char);color:#fff;font-weight:700;font-size:12px}
+.flow button[aria-current="true"]{color:#fff;border-color:var(--blue);background:rgba(72,200,208,.12)}
+.flow button[aria-current="true"] i{background:var(--blue);color:#000}
+
+.glass{position:relative;background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(12,13,13,.55) 40%,rgba(12,13,13,.6));border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(24px) saturate(105%);-webkit-backdrop-filter:blur(24px) saturate(105%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(255,255,255,.03),0 34px 70px -34px rgba(0,0,0,.9);min-width:0}
+.glass.hero{border-color:rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 0 60px -30px rgba(72,200,208,.45),0 34px 70px -34px rgba(0,0,0,.9)}
+.glass.hero::before{content:"";position:absolute;left:18px;right:18px;top:-1px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--sky),transparent)}
+.in{animation:in .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*60ms)}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+@media (prefers-reduced-motion:reduce){.in,.aura i,.btn::after,.stat b.y,.node.cur{animation:none!important}.tfill{transition:none!important}}
+.eb{display:inline-block;font-weight:800;font-size:12px;padding:5px 12px;background:var(--blue);color:#000}
+.eb.y{background:var(--yel)}
+h1{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(34px,5.6vw,60px);line-height:1.02;letter-spacing:.01em;margin:10px 0 6px;text-wrap:balance}
+.script{display:inline-block;font-family:var(--script);font-size:clamp(26px,3.4vw,38px);line-height:1;color:var(--blue);transform:rotate(-4deg);margin:-8px 0 14px 6px}
+h1 em{font-style:normal;color:var(--blue)}
+.rule{width:96px;height:6px;background:var(--blue);margin:12px 0}
+.sub{color:var(--muted);font-weight:500;margin:0}
+h2{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.03em;font-size:19px;margin:0;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+h2 small{font-family:var(--body);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--sky)}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--line)}
+.pb{padding:14px 18px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px;align-items:start}
+.stack{display:flex;flex-direction:column;gap:16px;min-width:0}
+@media (max-width:880px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.hero{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:flex-end;justify-content:space-between;padding:22px}
+.stats{display:flex;flex-wrap:wrap;gap:14px 34px}
+.stat b{display:block;font-family:var(--num);font-weight:800;font-size:32px;line-height:1;font-variant-numeric:tabular-nums}
+.stat b.y,.big{background:linear-gradient(105deg,#2FA9B1 0%,var(--blue) 30%,#E3FBFC 48%,var(--blue) 64%,#2FA9B1 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 5s linear infinite;filter:drop-shadow(0 0 18px rgba(72,200,208,.4))}
+@keyframes sheen{to{background-position:-220% 0}}
+.stat span{font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.rows>*{border-top:1px solid var(--line)}.rows>*:first-child{border-top:0}
+.row{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;padding:12px 18px;width:100%;text-align:left}
+button.row:hover{background:var(--sunk)}
+.row .m{flex:1 1 180px;min-width:0}
+.row .m b{display:block;font-family:var(--head);font-weight:800;font-size:16px}
+.row .m span{display:block;font-size:12.5px;color:var(--muted)}
+.av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;background:#060707;border:2px solid var(--blue)}
+.btn{position:relative;overflow:hidden;font-weight:700;font-size:13px;color:#000;background:var(--blue);border-radius:999px;padding:9px 18px;white-space:nowrap;box-shadow:0 0 16px -6px rgba(72,200,208,.6),0 10px 22px -12px rgba(0,0,0,.9)}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.6) 50%,transparent 70%);transform:translateX(-120%);animation:sweep 3.6s ease-in-out infinite}
+.btn.q::after,.btn.done::after{display:none}
+@keyframes sweep{55%,100%{transform:translateX(120%)}}
+.btn.q{background:rgba(255,255,255,.12);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.18);border:1px solid var(--line)}
+.btn.done{background:none;color:var(--sky);box-shadow:none;padding-inline:4px}
+.pill{display:inline-block;font-weight:700;font-size:11.5px;border-radius:999px;padding:4px 11px;background:var(--char);color:#fff;white-space:nowrap}
+.pill.b{background:var(--blue);color:#000}.pill.y{background:var(--yel);color:#000}.pill.r{background:var(--red)}
+.late{color:#FF9B8F;font-weight:600}
+
+/* stage track */
+.track{position:relative;height:6px;border-radius:6px;background:rgba(255,255,255,.14);margin:34px 10px 34px}
+.tfill{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:linear-gradient(90deg,var(--blue),var(--sky));box-shadow:0 0 22px rgba(155,230,234,.95);transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.node{position:absolute;top:-6px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--bg);border:3px solid rgba(255,255,255,.3)}
+.node.on{background:var(--blue);border-color:var(--blue);box-shadow:0 0 12px rgba(72,200,208,.9)}
+.node.cur{background:#fff;border-color:#fff;animation:pulse 1.7s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(155,230,234,.35),0 0 20px var(--sky)}50%{box-shadow:0 0 0 9px rgba(155,230,234,.1),0 0 28px var(--sky)}}
+.nlab{position:absolute;top:22px;transform:translateX(-50%);font-size:9.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.nlab.cur{color:#fff}
+.nlab.first{transform:none}.nlab.last{transform:translateX(-100%)}
+@media (max-width:760px){.nlab{display:none}.nlab.cur{display:block}}
+
+/* board */
+.scroll{overflow-x:auto}
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(210px,1fr);gap:12px;min-width:0}
+.col .ch{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);font-family:var(--display);text-transform:uppercase;letter-spacing:.03em;font-size:16px}
+.col .ch i{font-style:normal;font-family:var(--body);font-size:11px;background:var(--char);border-radius:999px;padding:0 8px}
+.col .ch span{margin-left:auto;font-family:var(--body);font-size:12px;color:var(--muted)}
+.col .cb{padding:10px;display:flex;flex-direction:column;gap:8px}
+.card{display:block;width:100%;text-align:left;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.14);transition:transform .2s,box-shadow .2s,border-color .2s}
+.card:hover{border-color:var(--sky);transform:translateY(-3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 0 26px -6px rgba(72,200,208,.9)}
+.card b{display:flex;justify-content:space-between;gap:8px;font-family:var(--head);font-weight:800;font-size:15px}
+.card b span{font-family:var(--num);color:var(--blue)}
+.card div{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;font-size:12px;color:var(--muted)}
+
+/* file */
+.facts{display:flex;flex-wrap:wrap;gap:12px 30px}
+.facts div span{display:block;font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.facts div b{font-weight:600;font-size:15px}
+.clock{display:flex;align-items:center;gap:12px;padding:8px 18px 8px 8px;border-radius:999px;border:2px solid var(--blue);background:rgba(0,0,0,.6);box-shadow:0 0 22px -10px rgba(72,200,208,.7)}
+.clock svg{width:46px;height:46px}
+.clock b{display:block;font-family:var(--num);font-weight:800;font-size:24px;line-height:1}
+.clock span{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.cond{display:flex;gap:12px;align-items:flex-start;padding:12px 18px}
+.cond input{width:19px;height:19px;margin-top:2px;flex:none;accent-color:#48C8D0}
+.cond .m{flex:1;min-width:0;font-weight:500}
+.cond.done .m{color:var(--muted)}
+.raw{font:400 12.5px/1.45 ui-monospace,Menlo,Consolas,monospace;color:#D5D7D9;text-transform:uppercase}
+textarea,input[type=text],input[type=tel],input[type=search],input[type=email],input[type=password]{font:inherit;width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:rgba(0,0,0,.35);color:#fff}
+textarea{font:12px/1.5 ui-monospace,Menlo,monospace;min-height:150px;resize:vertical}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);flex:1 1 170px;min-width:0}
+.formrow{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.bub{align-self:flex-start;max-width:92%;background:var(--char);font-weight:500;padding:10px 14px;border-radius:16px 16px 16px 4px;white-space:pre-wrap}
+.bub.me{align-self:flex-end;background:var(--blue);color:#000;border-radius:16px 16px 4px 16px}
+.msgs{display:flex;flex-direction:column;gap:8px}
+.by{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tag{color:var(--sky);font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:10px 18px;border-top:1px solid var(--line);white-space:nowrap}
+thead th{border-top:0;font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--sunk)}
+.meter{display:inline-block;width:64px;height:6px;border-radius:3px;background:rgba(255,255,255,.14);vertical-align:middle;margin-right:8px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--blue)}
+.foot{font-size:12px;color:var(--muted)}
+.fil{display:flex;gap:8px;flex-wrap:wrap}
+.fil button{font-weight:600;font-size:12.5px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--sunk);color:var(--muted)}
+.fil button[aria-pressed="true"]{background:#fff;color:#000;border-color:#fff}
+.av.lg{width:84px;height:84px;font-size:26px;border-width:3px;box-shadow:0 0 22px -6px rgba(72,200,208,.5)}
+.kv{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.kv b{font-weight:600}
+.cp{font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--char)}
+.note{white-space:pre-wrap;font-weight:500;line-height:1.6}
+.tl{display:grid;grid-template-columns:64px 70px minmax(0,1fr);gap:10px;padding:10px 18px;font-size:13px}
+.tl span:first-child{color:var(--muted);font-weight:600}
+.bar{display:grid;grid-template-columns:120px minmax(0,1fr) 40px;gap:12px;align-items:center;padding:6px 0;font-weight:600;font-size:13px}
+.bar div{height:20px;border-radius:5px;background:rgba(255,255,255,.1);overflow:hidden}
+.bar div i{display:block;height:100%;background:var(--blue);width:0;animation:grow 1s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:.2s}
+.bar.y div i{background:#fff}
+@keyframes grow{to{width:var(--w)}}
+.bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.big{font-family:var(--num);font-weight:800;font-size:64px;line-height:1;letter-spacing:-.02em}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+#modal{position:fixed;inset:0;z-index:20;display:none;overflow:auto;background:rgba(0,0,0,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:calc(18px + env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px))}
+#modal.on{display:block}
+.sheet{position:relative;max-width:1020px;margin:0 auto;display:flex;flex-direction:column;gap:14px;animation:in .35s cubic-bezier(.2,.8,.2,1) both}
+.sheet .glass{background:linear-gradient(160deg,rgba(34,36,36,.95),rgba(12,13,13,.95))}
+.sheet.lead{max-width:820px}
+.lf{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 26px;padding:18px}
+.lf>div{display:flex;flex-direction:column;gap:12px;min-width:0}
+.lf>div+div{border-left:1px solid var(--line);padding-left:26px}
+@media (max-width:700px){.lf{grid-template-columns:minmax(0,1fr)}.lf>div+div{border-left:0;padding-left:0;margin-top:18px}}
+.sec{display:flex;align-items:center;gap:12px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.sec::after{content:"";flex:1;height:1px;background:var(--line)}
+.lf label.f{flex:none}
+.lf textarea{font:inherit;min-height:104px}
+.lf details{border-top:1px dashed var(--line);padding-top:12px}
+.lf summary{cursor:pointer;font-weight:800;color:var(--blue)}
+.lf summary small{font-weight:600;color:var(--muted);margin-left:8px}
+.lf details>div{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.x{position:absolute;right:12px;top:12px;z-index:2;width:38px;height:38px;border-radius:50%;background:var(--char);font-size:20px;font-weight:700;line-height:1}
+.srch{position:relative;flex:0 1 230px;min-width:150px}
+.srch input{border-radius:999px;padding:9px 16px;background:rgba(255,255,255,.08)}
+#qres{position:absolute;left:0;top:46px;width:max(100%,300px);max-width:86vw;z-index:15;background:linear-gradient(160deg,rgba(34,36,36,.98),rgba(12,13,13,.98));border:1px solid var(--line);border-radius:16px;box-shadow:0 30px 60px -20px #000;overflow:hidden}
+#qres:empty{display:none}
+#so{font-size:12px;font-weight:700;padding:8px 14px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+body.out header nav,body.out .bellw,body.out #role,body.out .flow,body.out .srch,body.out #so{display:none}
+.glass.signin{max-width:440px;width:100%;margin:6vh auto 0;padding:28px;display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:flex-start;gap:18px}
+.signin label.f{flex:none}
+.sw{flex:none;width:46px;height:26px;border-radius:999px;background:rgba(255,255,255,.16);position:relative;transition:background .2s}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw[aria-pressed="true"]{background:var(--blue)}
+.sw[aria-pressed="true"]::after{transform:translateX(20px)}
+.bellw{position:relative}
+#bell{position:relative;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.08);display:grid;place-items:center}
+#bell svg{width:19px;height:19px}
+#bell i{position:absolute;right:-4px;top:-4px;min-width:19px;height:19px;border-radius:999px;background:var(--red);font-style:normal;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 5px;box-shadow:0 0 12px rgba(193,48,33,.9)}
+#notes{position:absolute;right:0;top:48px;width:min(340px,86vw);z-index:15;background:linear-gradient(160deg,rgba(40,46,50,.97),rgba(22,25,27,.97));border:1px solid var(--line);border-radius:16px;box-shadow:0 30px 60px -20px #000,0 0 40px -12px rgba(72,200,208,.7);overflow:hidden}
+@media (max-width:700px){#notes{position:fixed;left:14px;right:14px;top:calc(118px + env(safe-area-inset-top,0px));width:auto}nav{gap:16px}}
+.tk{flex:none;width:22px;height:22px;border-radius:7px;border:2px solid rgba(255,255,255,.4);display:grid;place-items:center;font-size:13px;font-weight:700;color:#000}
+.row.done .tk{background:var(--sky);border-color:var(--sky)}
+.row.done .m{opacity:.5}
+select{font:inherit;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:rgba(0,0,0,.35);color:#fff}
+#toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:#fff;color:#000;font-weight:700;padding:10px 18px;border-radius:999px;opacity:0;transition:.25s;pointer-events:none;z-index:9}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body style="margin:0">
+
+
+<div class="aura"><i></i><i></i><i></i><i></i></div>
+<header><div class="wrap"><svg class="logo" aria-label="REV Mortgage" version="1.0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1581.000000 663.000000" role="img" preserveAspectRatio="xMidYMid meet"><g transform="translate(0.000000,663.000000) scale(0.100000,-0.100000)" fill="currentColor" stroke="none"><path d="M5540 4243 l0 -2391 273 -6 c149 -3 1169 -9 2265 -12 l1992 -7 0 357 0 356 -1393 0 c-767 0 -1597 3 -1845 7 l-452 6 2 671 3 671 1578 -4 1577 -4 0 357 0 356 -627 1 c-346 1 -1055 5 -1578 8 l-950 6 0 645 0 645 1843 -4 1842 -4 0 355 0 355 -1212 7 c-667 3 -1687 9 -2265 12 l-1053 7 0 -2390z M10640 6617 c0 -2 296 -566 658 -1253 362 -687 745 -1414 851 -1616 106 -203 194 -368 196 -368 2 0 88 161 191 358 103 196 472 897 819 1557 645 1223 687 1304 693 1318 2 4 -177 6 -399 5 l-402 -3 -447 -858 c-246 -472 -451 -859 -455 -859 -4 0 -209 387 -455 859 l-447 858 -401 3 c-221 1 -402 1 -402 -1z M12317 6536 l-28 -85 -92 -3 -92 -3 73 -53 c39 -30 72 -54 72 -55 0 -1 -11 -38 -25 -81 -14 -44 -23 -82 -20 -84 2 -2 21 9 42 25 21 16 52 39 68 50 l31 22 68 -50 c37 -28 70 -49 72 -47 2 3 -7 40 -21 84 -14 43 -25 80 -25 81 0 1 33 25 73 55 l72 53 -92 3 -92 3 -28 85 -28 85 -28 -85z M14623 6172 c-906 -1780 -1419 -2779 -1424 -2776 -4 2 -62 94 -129 204 -68 110 -126 202 -129 204 -7 5 -417 -772 -414 -784 4 -13 615 -1164 623 -1173 4 -5 133 238 285 540 153 301 671 1293 1150 2203 1045 1983 1065 2020 1065 2026 0 2 -180 4 -399 4 l-400 0 -228 -448z M0 4220 l0 -2390 435 0 435 0 0 850 0 850 728 0 727 -1 789 -849 789 -850 565 0 566 0 -46 48 c-25 26 -402 414 -837 862 l-790 815 262 6 c348 8 486 33 657 119 241 121 379 313 447 622 16 76 18 143 18 793 0 655 -1 717 -19 795 -43 200 -116 342 -236 460 -89 88 -187 146 -315 189 -208 69 -50 64 -2217 68 l-1958 4 0 -2391z m3587 1657 c137 -30 220 -84 264 -169 50 -98 54 -141 54 -638 0 -410 -2 -473 -17 -533 -23 -86 -41 -122 -87 -170 -45 -48 -91 -72 -189 -100 l-77 -22 -1332 -3 -1333 -3 0 831 0 831 1323 -4 c1177 -3 1330 -5 1394 -20z M7 853 c-4 -3 -7 -197 -7 -430 l0 -423 70 0 70 0 0 357 c0 210 4 353 9 348 5 -6 73 -161 152 -345 78 -184 147 -341 152 -348 7 -9 35 -12 94 -10 l85 3 151 355 152 355 3 -358 2 -357 75 0 75 0 -2 428 -3 427 -110 3 c-78 2 -115 -1 -126 -10 -9 -7 -80 -167 -159 -356 -130 -311 -145 -341 -155 -320 -7 13 -72 167 -145 343 -73 176 -140 326 -148 333 -17 13 -223 18 -235 5z M2535 851 c-57 -10 -105 -40 -126 -81 -17 -32 -19 -61 -19 -346 0 -306 0 -312 23 -344 12 -18 35 -43 50 -54 27 -20 42 -21 345 -24 313 -3 318 -2 362 20 33 17 51 35 68 68 21 43 22 54 22 330 0 157 -4 300 -10 319 -11 40 -42 76 -85 99 -26 14 -72 17 -310 19 -154 1 -298 -2 -320 -6z m547 -149 c22 -22 23 -30 27 -223 4 -232 -3 -303 -30 -330 -18 -18 -36 -19 -254 -19 l-236 0 -24 25 -25 24 0 248 c0 267 3 286 53 296 12 3 122 4 244 3 217 -1 223 -2 245 -24z M4562 847 c-9 -11 -12 -120 -10 -428 l3 -414 75 0 75 0 3 148 3 147 128 0 129 0 142 -150 142 -150 89 0 c64 0 89 3 89 12 0 7 -64 77 -142 155 l-143 143 61 0 c76 0 140 31 169 80 18 31 20 53 20 195 0 183 -9 210 -80 248 -38 21 -54 22 -391 25 -295 3 -352 1 -362 -11z m657 -141 c19 -17 21 -30 21 -126 0 -153 18 -144 -286 -148 l-244 -3 0 151 0 151 244 -3 c223 -3 246 -5 265 -22z M6602 851 c-9 -5 -12 -25 -10 -62 l3 -54 167 -3 168 -2 2 -363 3 -362 75 0 75 0 3 363 2 362 166 0 165 0 -3 63 -3 62 -400 2 c-220 2 -406 -1 -413 -6z M8780 849 c-54 -11 -88 -35 -115 -80 -19 -32 -20 -52 -20 -344 0 -355 1 -360 85 -402 43 -22 53 -23 345 -23 429 1 420 -6 420 280 l0 175 -205 0 -205 0 0 -60 0 -60 134 -3 133 -3 -3 -85 c-3 -71 -7 -88 -23 -100 -16 -11 -67 -14 -253 -14 -217 0 -234 1 -252 19 -28 28 -33 83 -29 319 4 281 -23 256 278 260 l230 3 25 -25 c19 -19 25 -36 25 -66 l0 -41 73 3 72 3 -1 72 c-2 85 -22 127 -74 158 -33 19 -53 20 -315 22 -154 1 -300 -2 -325 -8z M11078 848 c-14 -12 -398 -823 -398 -842 0 -4 35 -6 78 -4 l77 3 42 88 42 87 251 0 251 0 41 -90 41 -90 79 0 c53 0 78 4 78 12 0 18 -382 832 -394 840 -19 13 -171 9 -188 -4z m191 -333 l90 -200 -186 -3 c-102 -1 -188 -1 -190 1 -2 3 38 97 89 210 51 113 96 202 100 199 3 -4 47 -97 97 -207z M12990 849 c-59 -12 -90 -35 -118 -90 -22 -43 -23 -48 -20 -344 3 -343 5 -351 88 -392 43 -22 53 -23 342 -23 338 0 360 4 400 69 22 34 23 46 23 211 l0 175 -205 0 -205 0 0 -60 0 -60 134 -3 133 -3 -3 -85 c-3 -71 -7 -88 -23 -100 -16 -11 -67 -14 -252 -14 -213 0 -234 2 -255 19 l-24 19 0 256 c0 252 0 256 23 278 22 22 29 23 250 26 265 4 270 3 279 -81 l6 -48 71 3 71 3 -2 73 c-3 89 -22 129 -78 157 -37 18 -62 20 -315 22 -151 1 -295 -3 -320 -8z M15007 853 c-4 -3 -7 -197 -7 -430 l0 -423 403 2 402 3 3 48 c2 27 -2 55 -9 63 -9 12 -67 14 -330 14 l-319 0 0 120 0 120 278 2 277 3 0 60 0 60 -277 3 -278 2 0 115 0 115 328 2 327 3 3 48 c2 27 -2 55 -9 63 -9 12 -76 14 -399 14 -212 0 -390 -3 -393 -7z"></path></g></svg><nav id="nav" role="tablist"></nav><div class="sp"></div><div class="srch"><input type="search" id="q" placeholder="Search anyone" aria-label="Search clients, realtors and files" autocomplete="off"><div id="qres"></div></div><div class="bellw" id="bellw"></div>
+  <div class="seg" id="role" aria-label="Signed in as"><button data-r="lo">Loan officer</button><button data-r="pr">Processor</button><button data-r="mg">Manager</button></div><button id="so" data-a="signout">Sign out</button></div></header>
+<main class="wrap"><div class="flow" id="flow" aria-label="Walk the flow"></div><div id="view" style="display:flex;flex-direction:column;gap:16px"></div>
+  <p class="foot">Prototype with sample data. Nothing is saved; a refresh resets it. Names, loans and conditions are made up.</p></main>
+<div id="modal" role="dialog" aria-modal="true" aria-label="Client card"></div>
+<div id="toast"></div>
+
+<script>
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $=id=>document.getElementById(id);
+const money=n=>"$"+n.toLocaleString("en-US");
+/* ---------- sample data: all invented ---------- */
+const STAGES=["Lead","Pre-Approved","Home Shopping","In Contract","Processing","Underwriting","Conditions","Clear To Close","Funded"];
+const APPROVAL=`CONDITIONAL APPROVAL - SAMPLE, NOT A REAL LOAN
+001 PTD - ACTIVE DUTY: PROVIDE STATEMENT OF SERVICE SIGNED BY CO/ADJUTANT REFLECTING ETS > 12 MOS AND VALID COE REFLECTING AVAILABLE ENTITLEMENT.
+002 PTD - PROVIDE MOST RECENT CONSECUTIVE BANK STMT, ALL PAGES (INCL. BLANK); SOURCE ANY SINGLE DEPOSIT EXCEEDING 50% OF QUALIFYING INCOME W/ LOE.
+003 PTD - MOST RECENT LES REQ'D; BAH/BAS TO BE DOCUMENTED.
+004 PTD - VA NOV / APPRAISAL TO SUPPORT VALUE; MPR REPAIRS, IF ANY, TO BE COMPLETED PRIOR TO CLOSE.
+005 PTF - EOI / HAZARD DEC PAGE W/ MORTGAGEE CLAUSE ISAOA/ATIMA, PREMIUM PAID IN FULL.`;
+const RULES=[[/statement of service/i,"A Statement of Service letter from your command.","Borrower","the Statement of Service"],[/bank stm/i,"Your newest bank statement, every page. A note on any large deposit.","Borrower","the bank statement"],[/\bLES\b/,"Your latest LES (military pay statement).","Borrower","the latest LES"],[/NOV|apprais/i,"The VA appraisal. We order it.","Processor","the VA appraisal"],[/EOI|hazard|insurance/i,"Homeowner's insurance with our lender listed, first year paid.","Insurance agent","homeowner's insurance"],[/gift/i,"A signed gift letter and proof the money moved.","Borrower","the gift letter"],[/title|prelim/i,"Updated title paperwork.","Title","updated title work"]];
+function parse(t){return t.split("\n").map(l=>l.trim().match(/^\d+\s*(PT[DF])?\s*-?\s*(.+)/)).filter(Boolean).map(m=>{const r=RULES.find(x=>x[0].test(m[2]));return{raw:m[2],plain:r?r[1]:"Plain-words version is written here in the real build.",who:r?r[2]:"Processor",short:r?r[3]:"one more item",when:m[1]==="PTF"?"Before funding":"Before docs",done:false}})}
+const F={
+ mh:{n:"Marcus Hale",ini:"MH",lo:"Kyle Melvin",st:6,amt:760000,prod:"VA Home Loan · $0 down",addr:"14 Sample Ln, San Diego",coe:"Dec 9",days:9,dates:[["VA appraisal due","Dec 2",2],["Contingency removal","Dec 4",4],["Closing","Dec 9",9],["Rate lock expires","Dec 12",12]],agent:"Tom Reyes",ball:"Marcus",conds:parse(APPROVAL),
+   thread:[["Kyle","<span class='tag'>@Priya</span> conditional approval is in. I'll get the Statement of Service from Marcus."],["Priya","VA appraisal is ordered. Still need his bank statement. <span class='tag'>@Kyle</span> can you nudge him?"]]},
+ ew:{n:"Erin Walsh",ini:"EW",lo:"Kyle Melvin",st:3,amt:612000,prod:"Conventional",addr:"8 Example Ct, Oceanside",coe:"Dec 20",days:20,agent:"Carla Ng",ball:"Kyle",conds:[],thread:[]},
+ cj:{n:"Carl Jensen",ini:"CJ",lo:"J. Marsh",st:4,amt:845000,prod:"VA Home Loan",addr:"22 Demo Way, Chula Vista",coe:"Dec 28",days:28,agent:"—",ball:"Priya",conds:[],thread:[]},
+ mt:{n:"Mia Torres",ini:"MT",lo:"J. Marsh",st:5,amt:560000,prod:"FHA",addr:"5 Placeholder Dr, Escondido",coe:"Dec 13",days:13,agent:"—",ball:"Underwriter",conds:[],thread:[]},
+ ba:{n:"Ben Achebe",ini:"BA",lo:"T. Okafor",st:7,amt:705000,prod:"VA Home Loan",addr:"31 Test Ave, Vista",coe:"Dec 3",days:3,agent:"—",ball:"Title",conds:[],thread:[]}
+};
+F.mh.conds[0].done=true;F.mh.conds[2].done=true;
+let leads=[{id:"rc",n:"Renee Castillo",sub:"VA · agent referral",chip:"New today",k:"r"},{id:"op",n:"Owen Park",sub:"Conventional · open house",chip:"Day 3",k:""}];
+const pre=[{id:"ps",n:"Priti Shah",amt:850000,sub:"Conventional",chip:"Wed call",k:"b"},{id:"lb",n:"Luke Brennan",amt:640000,sub:"VA Home Loan",chip:"Wed call",k:"b"}];
+const shop=[{id:"hk",n:"Hana Kim",amt:515000,sub:"FHA · offer out",chip:"Tue update",k:""}];
+const calls=[["TR","Tom Reyes","Realtor · sent you Marcus. <span class='late'>21 days since you talked</span>"],["PS","Priti Shah","Pre-approved $850K · offer went in Saturday"],["MH","Marcus Hale","In contract · one bank statement from clear to close"]];
+const st={role:"lo",view:"today",file:"mh",modal:null,fil:"All",bell:false,newTask:false,lead:false,pasteLead:false,draft:null,signed:false,editNotes:false,lo:null,intake:false,paste:false,raw:false,called:{}};
+const cnt=f=>[f.conds.filter(c=>c.done).length,f.conds.length];
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),2200)}
+function text(f){const first=f.n.split(" ")[0],mine=f.conds.filter(c=>!c.done&&c.who==="Borrower"),ours=f.conds.filter(c=>!c.done).length-mine.length;
+  if(!mine.length)return`Good news, ${first}. We have everything we need from you.${ours?` We're finishing ${ours} item${ours>1?"s":""} on our end.`:" Next stop is clear to close!"}`;
+  return`Good news, ${first}. You're conditionally approved! ${mine.length>1?mine.length+" things":"One thing"} from you:\n`+mine.map((c,i)=>`${i+1}. ${c.plain}`).join("\n")+`\nWe've got the rest.`}
+
+function agentText(f){const first=f.n.split(" ")[0],ag=f.agent&&f.agent!=="—"?f.agent.split(" ")[0]:"there",open=f.conds.filter(c=>!c.done),[g,t]=cnt(f);
+  const mine=open.filter(c=>c.who==="Borrower").map(c=>c.short),ours=open.filter(c=>c.who!=="Borrower").map(c=>c.short),list=a=>a.length>1?a.slice(0,-1).join(", ")+" and "+a[a.length-1]:a[0];
+  return`Hi ${ag}, quick update on ${f.n}${f.addr?" at "+f.addr:""}.\n\nWhere we are: ${STAGES[f.st]}${t?`, ${g} of ${t} conditions in`:""}.\nClosing: on track for ${f.coe}, ${f.days} days out.\n`+(open.length?(mine.length?`Waiting on ${first} for ${list(mine)}.\n`:"")+(ours.length?`On our side: ${list(ours)}.\n`:""):(t?"Every condition is in.\n":"Nothing is waiting on anyone right now.\n"))+`\nI'll update you again Tuesday.`}
+/* ---------- pieces ---------- */
+const panel=(title,small,right,body,i)=>`<section class="glass in" style="--i:${i||0}"><div class="ph"><h2>${title}${small?`<small>${small}</small>`:""}</h2>${right||""}</div>${body}</section>`;
+function track(s){const n=STAGES.length-1;return`<div class="track"><div class="tfill" style="width:${s/n*100}%"></div>${STAGES.map((x,i)=>`<i class="node ${i<=s?"on":""} ${i===s?"cur":""}" style="left:${i/n*100}%"></i><span class="nlab ${i===s?"cur":""} ${i===0?"first":i===n?"last":""}" style="left:${i/n*100}%">${x}</span>`).join("")}</div>`}
+
+/* ---------- loan officer ---------- */
+function loToday(){const done=Object.keys(st.called).length;
+  return`<section class="glass hero in"><div><span class="eb">Monday · November 30</span><h1>Good Morning, <em>Kyle.</em></h1><div><span class="script">Let's get them home</span></div><p class="sub">Three calls and one tag from your processor.</p></div>
+   <div class="stats"><div class="stat"><b class="y" id="cu">$0</b><span>In your pipeline</span></div><div class="stat"><b>2</b><span>Closing this month</span></div><div class="stat"><b>21%</b><span>Lead to close</span></div></div></section>
+  <div class="grid2"><div class="stack">${panel("Call next",done+" of 3 done",`<button class="btn" data-a="intake">+ New lead</button>`,`<div class="rows">${calls.map((c,i)=>`<div class="row"><span class="av">${c[0]}</span><button class="m" data-person="${c[0].toLowerCase()}" style="text-align:left"><b>${c[1]}</b><span>${c[2]}</span></button><button class="btn ${st.called[i]?"done":""}" data-call="${i}">${st.called[i]?"✓ Logged":"Call"}</button></div>`).join("")}</div>`,1)}</div>
+  <div class="stack">${taskPanel(2)}
+  ${panel("Closing clocks","","",`<div class="rows">${Object.keys(F).filter(k=>F[k].lo==="Kyle Melvin"&&F[k].st<8).map(k=>`<button class="row" data-file="${k}"><span class="m"><b>${F[k].n}</b><span>${STAGES[F[k].st]} · closes ${F[k].coe}</span></span><span class="pill ${F[k].days<10?"b":""}">${F[k].days} days</span></button>`).join("")}</div>`,3)}</div></div>`}
+function loPipe(){const col=(t,xs,sum)=>`<div class="glass col in"><div class="ch">${t}<i>${xs.length}</i>${sum?`<span>${sum}</span>`:""}</div><div class="cb">${xs.join("")||'<div class="foot" style="text-align:center;padding:10px 0">Nothing here</div>'}</div></div>`;
+  const c=(x)=>`<button class="card" data-person="${x.id}"><b>${esc(x.n)}${x.amt?`<span>${money(x.amt)}</span>`:""}</b><div><span>${esc(x.sub)}</span><span class="pill ${x.k}">${x.chip}</span></div></button>`;
+  const fc=k=>{const f=F[k];return`<button class="card" data-person="${k}"><b>${f.n}<span>${money(f.amt)}</span></b><div><span>${STAGES[f.st]}${f.conds.length?` · ${cnt(f)[0]}/${cnt(f)[1]} in`:""}</span><span class="pill ${f.days<10?"b":""}">${f.days}d to close</span></div></button>`};
+  return`<section class="glass hero in"><div><span class="eb">Pipeline</span><h1>Lead To <em>Keys.</em></h1><div><span class="script">Every stage</span></div><p class="sub">Every buyer, every stage. Tap anyone to pop up their card.</p></div><button class="btn" data-a="intake2">+ New lead</button></section>
+  <div class="scroll"><div class="board">${col("Lead",leads.map(c))}${col("Pre-Approved",pre.map(c),sum(pre))}${col("Home Shopping",shop.map(c),sum(shop))}${[["In Contract",3,3],["In Process",4,6],["Clear To Close",7,7]].map(([t,lo,hi])=>{const ks=Object.keys(F).filter(k=>F[k].lo==="Kyle Melvin"&&F[k].st>=lo&&F[k].st<=hi);return col(t,ks.map(fc),sum(ks.map(k=>F[k])))}).join("")}</div></div>`}
+
+/* ---------- shared loan file ---------- */
+function fileView(){const f=F[st.file],[got,tot]=cnt(f),me=st.role==="lo"?"Kyle":"Priya";let shown="";
+  const list=f.conds.length?`<div class="rows">${f.conds.map((c,i)=>{const g=c.when!==shown?`<div class="pb by" style="padding-block:8px;background:rgba(0,0,0,.25)">${c.when}</div>`:"";shown=c.when;
+     return g+`<label class="cond ${c.done?"done":""}"><input type="checkbox" data-cond="${i}" ${c.done?"checked":""}><span class="m ${st.raw?"raw":""}">${esc(st.raw?c.raw:c.plain)}</span><span class="pill ${c.who==="Borrower"&&!c.done?"b":""}">${c.who==="Borrower"?f.n.split(" ")[0]:c.who}</span></label>`}).join("")}</div>`
+   :`<div class="pb sub">No conditional approval yet. When the underwriter sends it, paste it here and the checklist builds itself.</div>`;
+  return`<section class="glass in"><div class="hero" style="padding-bottom:8px"><div><span class="eb">${STAGES[f.st]} · ${f.prod}</span><h1 style="font-size:clamp(28px,4.4vw,44px)">${f.n}</h1>
+     <div class="facts"><div><span>Loan</span><b style="color:var(--blue)">${money(f.amt)}</b></div><div><span>Property</span><b>${f.addr}</b></div><div><span>Closes</span><b>${f.coe}</b></div><div><span>Agent</span><b>${f.agent}</b></div></div>${P[st.file]?`<button class="btn q" data-person="${st.file}" style="margin-top:14px">Open client card</button>`:""}</div>
+     <div class="clock"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="6"/><circle cx="32" cy="32" r="26" fill="none" stroke="#48C8D0" stroke-width="6" stroke-linecap="round" stroke-dasharray="163.4" stroke-dashoffset="${163.4*(1-f.days/21)}" transform="rotate(-90 32 32)"/></svg><div><b>${f.days}</b><span>days to close</span></div></div></div>
+     <div class="pb" style="padding-top:0">${track(f.st)}</div>
+     <div class="ph" style="border-top:1px solid var(--line);border-bottom:0"><span class="sub">Ball is with <b style="color:#fff">${f.ball}</b></span>${f.st<8?`<button class="btn" data-a="adv">Move to ${STAGES[f.st+1]} →</button>`:`<span class="pill y">Funded</span>`}</div></section>
+  <div class="grid2"><div class="stack">
+   ${panel("Conditions",tot?`${got} of ${tot} in`:"",`<div style="display:flex;gap:8px;flex-wrap:wrap">${tot?`<div class="seg"><button data-a="plain" aria-pressed="${!st.raw}">Plain words</button><button data-a="raw" aria-pressed="${st.raw}">Underwriter's</button></div>`:""}<button class="btn q" data-a="paste">Paste approval</button></div>`,
+     (st.paste?`<div class="pb"><textarea id="ta" aria-label="Underwriter approval">${esc(APPROVAL)}</textarea><div class="formrow" style="margin-top:10px"><button class="btn" data-a="convert">Turn into plain words</button><button class="btn q" data-a="paste">Cancel</button></div></div>`:"")+list,1)}
+   ${tot?panel("Text to "+f.n.split(" ")[0],"Writes itself from what's still owed",`<button class="btn" data-a="copy">Copy</button>`,`<div class="pb msgs"><div class="bub" id="txt">${esc(text(f))}</div></div>`,2):""}
+   ${panel("Update for the agent","Writes itself from where the file stands",`<button class="btn" data-a="copyagent">Copy</button>`,`<div class="pb msgs"><div class="bub">${esc(agentText(f))}</div></div>`,3)}
+  </div><div class="stack">
+   ${panel("Team","","",`<div class="rows"><div class="row"><span class="av">KM</span><span class="m"><b>Kyle Melvin</b><span>Loan officer</span></span>${f.lo!=="Kyle Melvin"?`<span class="pill">${f.lo}</span>`:""}</div><div class="row"><span class="av">PN</span><span class="m"><b>Priya Nair</b><span>Processor</span></span>${f.st>=4?'<span class="pill b">Has the file</span>':'<button class="btn" data-a="handoff">Hand off</button>'}</div></div>`,2)}
+   ${panel("Key dates","","",`<div class="rows">${keyDates(f).map(d=>`<div class="row"><span class="m"><b>${d[0]}</b><span>${d[1]||"Date set from the contract"}</span></span><span class="pill ${d[2]<0?"":d[2]<=3?"r":d[2]<=7?"b":""}">${d[2]<0?"Done":d[2]===0?"Today":d[2]+" days"}</span></div>`).join("")}</div>`,2)}
+   ${panel("Thread","Tag a teammate to pass the ball","",`<div class="pb msgs">${f.thread.map(m=>`<div><div class="by">${m[0]}</div><div class="bub ${m[0]===me?"me":""}">${m[1]}</div></div>`).join("")||'<span class="sub">No messages yet.</span>'}<form class="formrow" id="say"><label class="f" style="flex:1 1 180px">Message as ${me}<input type="text" id="say-t" placeholder="@name and what you need"></label><button class="btn" type="submit">Send</button></form></div>`,3)}
+  </div></div>`}
+
+/* ---------- people: clients and realtors ---------- */
+const P={
+ mh:{n:"Marcus Hale",ini:"MH",type:"In contract",ph:"(619) 555-0142",em:"marcus.hale@example.com",src:"Referred by Tom Reyes",notes:"Active-duty Marine, just moved the family to San Diego on orders.\nWife Jenna, daughter Lily (6). Wants a yard for the dog.\nFirst-time buyer. Prefers texts during the workday.",ll:"Loans",loans:[["VA purchase · $760,000","In process · closes Dec 9","mh"]],next:["Nudge for his bank statement","Today"],hist:[["Nov 29","Call","Connected. Walked through the conditions."],["Nov 24","Text","Sent the pre-approval letter."],["Nov 20","Call","Intake, referred by Tom Reyes."]]},
+ ew:{n:"Erin Walsh",ini:"EW",type:"In contract",ph:"(760) 555-0118",em:"erin.walsh@example.com",src:"Referred by Carla Ng",notes:"Nurse at the VA hospital, works nights.\nBuying with her sister. Call after 3 pm.",ll:"Loans",loans:[["Conventional purchase · $612,000","In contract · closes Dec 20","ew"]],next:["Hand her file to processing","Today"],hist:[["Nov 28","Call","Offer accepted. Congratulated her."],["Nov 15","Email","Sent updated numbers."]]},
+ ps:{n:"Priti Shah",ini:"PS",type:"Pre-approved",ph:"(858) 555-0163",em:"priti.shah@example.com",src:"Open house",notes:"Relocating for a biotech job in January.\nWants a short commute to Sorrento Valley.",ll:"Loans",loans:[["Conventional purchase · $850,000","Pre-approved · letter good to Jan 28",null]],next:["Wednesday check-in call","Wed"],hist:[["Nov 28","Text","Offer went in Saturday."],["Nov 19","Call","Connected. Reviewed payment."]]},
+ rc:{n:"Renee Castillo",ini:"RC",type:"Lead",ph:"(619) 555-0109",em:"renee.castillo@example.com",src:"Referred by Tom Reyes",notes:"Navy spouse. Husband deploys in March, wants to close before then.",ll:"Loans",loans:[],next:["First call, day 1","Today"],hist:[["Nov 30","Lead","Came in from Tom Reyes."]]},
+ nf:{n:"Noah Fields",ini:"NF",type:"Past client",ph:"(619) 555-0190",em:"noah.fields@example.com",src:"Past client since 2023",notes:"Retired Navy chief. Two kids at SDSU.\nSends referrals from his old command.",ll:"Loans",loans:[["Refinance · $540,000","Closed Mar 2025",null],["VA purchase · $590,000","Closed Dec 2023",null]],next:["Home anniversary call","Dec 5"],hist:[["Sep 12","Call","Referred a shipmate, Carl Jensen."],["Mar 3","Card","Sent a closing thank-you."]]},
+ as:{n:"Ana Soto",ini:"AS",type:"Past client",ph:"(760) 555-0155",em:"ana.soto@example.com",src:"Past client since 2024",notes:"Teacher. Asked about pulling equity for a remodel.",ll:"Loans",loans:[["FHA purchase · $455,000","Closed Jun 2024",null]],next:["Annual mortgage review","Dec 15"],hist:[["Jun 14","Card","One-year home anniversary card."]]},
+ tr:{n:"Tom Reyes",ini:"TR",type:"Realtor",ph:"(619) 555-0121",em:"tom.reyes@example.com",src:"Harbor Realty · San Diego",notes:"Coaches his son's Little League team.\nMostly military buyers. Text him before 9 am.",ll:"Deals together",loans:[["Marcus Hale · $760,000","In process","mh"],["Dana Whitfield · $910,000","Closed Aug 2026",null],["Ben Ortiz · $455,000","Closed Feb 2026",null]],next:["Tuesday update on Marcus","Tue"],hist:[["Nov 20","Call","Sent you Marcus Hale."],["Nov 9","Call","Left a voicemail."],["Oct 22","Coffee","Met at his open house."]]},
+ op:{n:"Owen Park",ini:"OP",type:"Lead",ph:"(858) 555-0131",em:"owen.park@example.com",src:"Open house",notes:"Renting in North Park. Lease is up in April.",ll:"Loans",loans:[],next:["Text, day 3","Thu"],hist:[["Nov 27","Lead","Met at an open house."]]},
+ lb:{n:"Luke Brennan",ini:"LB",type:"Pre-approved",ph:"(619) 555-0176",em:"luke.brennan@example.com",src:"Referred by Carla Ng",notes:"Army veteran, works at the shipyard.\nLooking in Chula Vista near his parents.",ll:"Loans",loans:[["VA purchase · $640,000","Pre-approved · letter good to Dec 20",null]],next:["Wednesday check-in call","Wed"],hist:[["Nov 18","Call","Connected. Letter sent."]]},
+ hk:{n:"Hana Kim",ini:"HK",type:"Pre-approved",ph:"(760) 555-0127",em:"hana.kim@example.com",src:"Past client referral",notes:"First-time buyer. Parents are helping with closing costs.",ll:"Loans",loans:[["FHA purchase · $515,000","Home shopping · offer out on a condo",null]],next:["Tuesday update","Tue"],hist:[["Nov 29","Text","Offer went in on the condo."]]},
+ cn:{n:"Carla Ng",ini:"CN",type:"Realtor",ph:"(760) 555-0144",em:"carla.ng@example.com",src:"Coastline Homes · Oceanside",notes:"New to the area this year, building her book.\nLikes a weekly pipeline email.",ll:"Deals together",loans:[["Erin Walsh · $612,000","In contract","ew"]],next:["Coffee, talk co-marketing","Thu"],hist:[["Nov 28","Text","Erin's offer was accepted."],["Nov 10","Call","Connected."]]}
+};
+Object.assign(P.tr,{tier:"A",last:21,deals:3,sent:5});Object.assign(P.cn,{tier:"B",last:2,deals:1,sent:2});
+P.sa={n:"Sofia Alvarez",ini:"SA",type:"Realtor",ph:"(858) 555-0102",em:"sofia.alvarez@example.com",src:"Bayview Realty · La Jolla",notes:"Top producer in her office. Wants pre-approvals turned in a day.",ll:"Deals together",loans:[["Luke Brennan · $640,000","Pre-approved",null]],next:["Lunch, quarterly catch-up","Fri"],hist:[["Nov 24","Call","Connected."]],tier:"A",last:6,deals:2,sent:3};
+P.dm={n:"Devin Marsh",ini:"DM",type:"Realtor",ph:"(619) 555-0138",em:"devin.marsh@example.com",src:"Harbor Realty · San Diego",notes:"Met at Tom's open house. Newer agent, works with military renters.",ll:"Deals together",loans:[],next:["First coffee","This week"],hist:[["Oct 26","Coffee","Intro at an open house."]],tier:"B",last:35,deals:0,sent:1};
+P.gh={n:"Grant Hull",ini:"GH",type:"Realtor",ph:"(760) 555-0171",em:"grant.hull@example.com",src:"Summit Estates · Carlsbad",notes:"Mostly listings. Has his own lender but open to a second.",ll:"Deals together",loans:[],next:["Check in","Next week"],hist:[["Oct 3","Email","Sent a rate sheet."]],tier:"C",last:58,deals:0,sent:0};
+const DUE={A:14,B:30,C:60};
+function realtors(){const ks=Object.keys(P).filter(k=>P[k].type==="Realtor").sort((a,b)=>P[b].last/DUE[P[b].tier]-P[a].last/DUE[P[a].tier]),over=ks.filter(k=>P[k].last>DUE[P[k].tier]);
+  return`<section class="glass hero in"><div><span class="eb">Realtors</span><h1>Who Sends You <em>Business.</em></h1><div><span class="script">Your partners</span></div><p class="sub">Most overdue first. A-tier every 2 weeks, B every month, C every 2 months.</p></div>
+   <div class="stats"><div class="stat"><b>${ks.length}</b><span>Realtors</span></div><div class="stat"><b>${over.length}</b><span>Overdue for a call</span></div><div class="stat"><b>${ks.reduce((a,k)=>a+P[k].sent,0)}</b><span>Leads sent this year</span></div></div></section>
+  ${panel("Call list",over.length+" overdue","",`<div class="rows">${ks.map(k=>{const x=P[k],late=x.last>DUE[x.tier];return`<div class="row"><span class="av">${x.ini}</span><button class="m" data-person="${k}" style="text-align:left"><b>${x.n}</b><span>${x.src} · ${x.deals} deal${x.deals===1?"":"s"} together · sent ${x.sent} lead${x.sent===1?"":"s"}</span></button><span class="pill ${x.tier==="A"?"y":""}">Tier ${x.tier}</span><span class="pill ${late?"r":""}">${x.last===0?"Today":x.last+"d ago"}</span><button class="btn ${x.last===0?"done":""}" data-rcall="${k}">${x.last===0?"✓ Logged":"Call"}</button></div>`}).join("")}</div>`,1)}`}
+/* tasks anyone can create and hand to a teammate */
+let tasks=[{t:"Nudge Marcus for his bank statement",who:"lo",from:"Priya",due:"Today",file:"mh"},{t:"Hand Erin's file to processing",who:"lo",from:"Kyle",due:"Today",person:"ew"},{t:"Set up Carl's file and submit",who:"pr",from:"J. Marsh",due:"Today",file:"cj"},{t:"VA appraisal follow-up",who:"pr",from:"Kyle",due:"Tomorrow",file:"mh"}];
+const NAME={lo:"Kyle",pr:"Priya",mg:"Manager"};
+function taskPanel(i){const me=st.role,other=me==="lo"?"pr":"lo",mine=tasks.map((t,x)=>[t,x]).filter(([t])=>t.who===me||(t.from===NAME[me]&&t.who!==me));
+  return panel("Tasks",mine.filter(([t])=>t.who===me&&!t.done).length+" open",`<button class="btn q" data-a="newtask">+ New task</button>`,
+   (st.newTask?`<form class="pb formrow" id="task" style="border-bottom:1px solid var(--line)"><label class="f" style="flex:2 1 220px">Task<input type="text" id="t-t" placeholder="What needs to happen" required></label><label class="f">Assign to<select id="t-w"><option value="${me}">Me</option><option value="${other}">${NAME[other]}</option></select></label><label class="f">Due<select id="t-d"><option>Today</option><option>Tomorrow</option><option>This week</option></select></label><label class="f">Client<select id="t-c"><option value="">None</option>${Object.keys(P).filter(k=>P[k].type!=="Realtor").map(k=>`<option value="${k}">${P[k].n}</option>`).join("")}</select></label><button class="btn" type="submit">Add task</button></form>`:"")
+   +`<div class="rows">${mine.map(([t,x])=>`<div class="row ${t.done?"done":""}"><button class="tk" data-task="${x}" aria-label="Mark done">${t.done?"✓":""}</button><button class="m" style="text-align:left" ${t.file?`data-file="${t.file}"`:t.person?`data-person="${t.person}"`:""}><b>${esc(t.t)}</b><span>${t.who===me?(t.from===NAME[me]?"You set this":"From "+esc(t.from)):"You assigned this"}${t.file&&F[t.file]?" · "+F[t.file].n:t.person&&P[t.person]?" · "+P[t.person].n:""}</span></button>${t.who!==me?`<span class="pill b">With ${NAME[t.who]}</span>`:""}<span class="pill ${t.due==="Today"&&!t.done?"r":""}">${t.due}</span></div>`).join("")||'<div class="pb sub">Nothing open.</div>'}</div>`,i)}
+/* notifications: the bell */
+let notes=[{to:"lo",t:"Priya tagged you on Marcus Hale",s:"Still need his bank statement",file:"mh"},{to:"lo",t:"Erin Walsh's offer was accepted",s:"Ready to hand off",person:"ew"},{to:"pr",t:"J. Marsh handed off Carl Jensen",s:"New file in processing",file:"cj"},{to:"mg",t:"Ben Achebe closes in 3 days",s:"Waiting on title",file:"ba"}];
+const notify=(to,t,s,link)=>notes.unshift(Object.assign({to,t,s},link||{}));
+function bell(){const mine=notes.map((n,i)=>[n,i]).filter(([n])=>n.to===st.role);
+  return`<button id="bell" data-a="bell" aria-label="Notifications, ${mine.length} new"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1 1 12 0c0 6 2.5 7 2.5 7h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>${mine.length?`<i>${mine.length}</i>`:""}</button>${st.bell?`<div id="notes"><div class="ph"><h2>Notifications</h2></div><div class="rows">${mine.map(([n,i])=>`<button class="row" data-note="${i}"><span class="m"><b>${esc(n.t)}</b><span>${esc(n.s)}</span></span></button>`).join("")||'<div class="pb sub">You are caught up.</div>'}</div></div>`:""}`}
+/* moving a client forward from their card */
+const sum=xs=>{const t=xs.reduce((a,x)=>a+(x.amt||0),0);return t?(t>=1e6?"$"+(t/1e6).toFixed(2)+"M":"$"+Math.round(t/1e3)+"K"):""};
+function act(id){if(!P[id]||P[id].type==="Realtor"||P[id].type==="Past client")return null;
+  if(leads.some(x=>x.id===id))return["Mark pre-approved","pre"];if(pre.some(x=>x.id===id))return["Start home shopping","shop"];if(shop.some(x=>x.id===id))return["Offer accepted","contract"];
+  if(F[id]&&F[id].st===3)return["Hand off to processor","hand"];return null}
+function handoff(id){const f=F[id],first=f.n.split(" ")[0];f.st=4;f.ball="Priya";f.thread.push(["Kyle","<span class='tag'>@Priya</span> handing this one off. Notes are in the file."]);
+  notify("pr","Kyle handed off "+f.n,"New file in processing",{file:id});tasks.push({t:"Set up "+first+"'s file",who:"pr",from:"Kyle",due:"Today",file:id});
+  tasks.forEach(t=>{if(t.who==="lo"&&(t.person===id||t.file===id)&&/hand/i.test(t.t))t.done=true});if(P[id]){P[id].next=["Tuesday status update","Tue"];P[id].loans[0][1]="In process · closes "+f.coe}}
+function move(id){const a=act(id);if(!a)return;const x=P[id],take=arr=>arr.splice(arr.findIndex(l=>l.id===id),1)[0];
+  if(a[1]==="pre"){const l=take(leads);pre.unshift({id,n:l.n,amt:600000,sub:"Pre-approved today",chip:"Wed call",k:"b"});x.type="Pre-approved";x.loans=[["Purchase · $600,000","Pre-approved · letter good 90 days",null]];x.next=["Wednesday check-in call","Wed"]}
+  else if(a[1]==="shop"){const l=take(pre);shop.unshift(Object.assign(l,{sub:"Home shopping",chip:"Tue update",k:""}));x.loans[0][1]="Home shopping";x.next=["Tuesday update","Tue"]}
+  else if(a[1]==="contract"){const l=take(shop);F[id]={n:x.n,ini:x.ini,lo:"Kyle Melvin",st:3,amt:l.amt,prod:"Purchase",addr:"Address from the contract",coe:"Dec 21",days:21,agent:"—",ball:"Kyle",conds:[],thread:[]};x.type="In contract";x.loans=[["Purchase · "+money(l.amt),"In contract · closes Dec 21",id]];x.next=["Hand the file to processing","Today"];tasks.push({t:"Hand "+x.n.split(" ")[0]+"'s file to processing",who:"lo",from:"Kyle",due:"Today",person:id})}
+  else handoff(id);
+  x.hist.unshift(["Nov 30","Stage",a[0]+"."]);toast(a[0])}
+function keyDates(f){return f.dates||[["Appraisal due","",f.days-9],["Contingency removal","",f.days-6],["Closing",f.coe,f.days],["Rate lock expires","",f.days+3]]}
+const TYPES=["All","Lead","Pre-approved","In contract","Past client","Realtor"];
+function clients(){const ks=Object.keys(P).filter(k=>st.fil==="All"||P[k].type===st.fil);
+  return`<section class="glass hero in"><div><span class="eb">Clients and realtors</span><h1>Your <em>Book.</em></h1><div><span class="script">Everyone you serve</span></div><p class="sub">Everyone you work with. Tap a name to open the card.</p></div><button class="btn" data-a="intake2">+ New lead</button></section>
+  <div class="fil in">${TYPES.map(t=>`<button data-fil="${t}" aria-pressed="${st.fil===t}">${t}</button>`).join("")}</div>
+  ${panel(st.fil==="All"?"Everyone":st.fil,ks.length+"","",`<div class="rows">${ks.map(k=>{const x=P[k];return`<button class="row" data-person="${k}"><span class="av">${x.ini}</span><span class="m"><b>${x.n}</b><span>${x.src} · next: ${x.next[0]}</span></span><span class="pill ${x.type==="Realtor"?"y":x.type==="In contract"?"b":""}">${x.type}</span></button>`}).join("")}</div>`,1)}`}
+function cardView(){const x=P[st.modal];
+  return`<section class="glass hero in"><div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><span class="av lg">${x.ini}</span><div><span class="eb ${x.type==="Realtor"?"y":""}">${x.type}</span><h1 style="font-size:clamp(28px,4.4vw,44px)">${x.n}</h1><p class="sub">${x.src}</p></div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">${act(st.modal)?`<button class="btn" data-move="${st.modal}">${act(st.modal)[0]} →</button>`:""}<button class="btn q" data-touch="Call">Log a call</button><button class="btn q" data-touch="Text">Log a text</button><button class="btn q" data-touch="Email">Log an email</button></div></section>
+  <div class="grid2"><div class="stack">
+   ${panel("Contact","","",`<div class="pb" style="display:flex;flex-direction:column;gap:10px"><div class="kv"><span class="by">Phone</span><b>${x.ph}</b><button class="cp" data-copyv="${x.ph}">Copy</button></div><div class="kv"><span class="by">Email</span><b>${x.em}</b><button class="cp" data-copyv="${x.em}">Copy</button></div></div>`,1)}
+   ${panel("Relationship notes","What makes the next call personal",st.editNotes?"":`<button class="btn q" data-a="editnotes">Edit</button>`,st.editNotes?`<form class="pb" id="notesf"><textarea id="n-t" style="font:inherit;min-height:120px">${esc(x.notes)}</textarea><div class="formrow" style="margin-top:10px"><button class="btn" type="submit">Save notes</button><button class="btn q" type="button" data-a="editnotes">Cancel</button></div></form>`:`<div class="pb note">${esc(x.notes)}</div>`,2)}
+   ${panel(x.ll,x.loans.length+"","",x.loans.length?`<div class="rows">${x.loans.map(l=>l[2]?`<button class="row" data-file="${l[2]}"><span class="m"><b>${l[0]}</b><span>${l[1]}</span></span><span class="pill b">Open file</span></button>`:`<div class="row"><span class="m"><b>${l[0]}</b><span>${l[1]}</span></span></div>`).join("")}</div>`:`<div class="pb sub">No loan yet. One is created when this lead is pre-approved.</div>`,3)}
+  </div><div class="stack">
+   ${panel("Next follow-up","","",`<div class="rows"><div class="row"><span class="m"><b>${esc(x.next[0])}</b><span>Shows on your day when it comes due</span></span><span class="pill ${x.next[1]==="Today"?"r":""}">${x.next[1]}</span></div></div><form class="pb formrow" id="fu" style="border-top:1px solid var(--line)"><label class="f" style="flex:2 1 180px">Set a new one<input type="text" id="fu-t" placeholder="Check on the appraisal" required></label><label class="f">When<select id="fu-d"><option>Today</option><option>Tomorrow</option><option>This week</option><option>Next week</option></select></label><button class="btn" type="submit">Set</button></form>`,2)}
+   ${panel("History",x.hist.length+" touches","",`<div class="rows">${x.hist.map(h=>`<div class="tl"><span>${h[0]}</span><span class="by" style="align-self:center">${h[1]}</span><span>${esc(h[2])}</span></div>`).join("")}</div>`,3)}
+  </div></div>`}
+
+/* ---------- reports and the manager's branch view ---------- */
+const bar=(l,v,max,y)=>`<div class="bar ${y?"y":""}"><span>${l}</span><div><i style="--w:${100*v/max}%"></i></div><em>${v}</em></div>`;
+function reports(){const br=st.role==="mg";const f=br?[412,188,96,81]:[48,21,11,10];
+  return`<section class="glass hero in"><div><span class="eb">${br?"Branch reports":"Your reports"} · last 90 days</span><h1>Lead To <em>Close.</em></h1><div><span class="script">By the numbers</span></div><p class="sub">${br?"Every loan officer in the branch, rolled up.":"Your own numbers. Your manager sees the branch."}</p></div>
+   <div class="stats"><div class="stat"><b>${br?24:22}</b><span>Days, contract to close</span></div><div class="stat"><b>${br?"93%":"9 of 10"}</b><span>Closed on time</span></div><div class="stat"><b>${br?"58%":"60%"}</b><span>VA loans</span></div></div></section>
+  <div class="grid2"><div class="stack">${panel("The funnel","","",`<div class="pb"><div class="big">${(100*f[3]/f[0]).toFixed(1)}%</div><p class="sub" style="margin-bottom:12px">${f[3]} closed out of ${f[0]} leads</p>${bar("Leads",f[0],f[0])}${bar("Pre-approved",f[1],f[0])}${bar("In contract",f[2],f[0])}${bar("Closed",f[3],f[0],1)}</div>`,1)}
+   ${panel("Where files wait","Average days in each stage","",`<div class="pb">${bar("Processing",br?5:4,10)}${bar("Underwriting",br?7:6,10)}${bar("Conditions",br?8:9,10)}${bar("Clear to close",3,10)}</div>`,2)}</div>
+  <div class="stack">${panel("By source","","",`<div class="scroll"><table><thead><tr><th>Source</th><th class="n">Leads</th><th class="n">Closed</th><th class="n">Ratio</th></tr></thead><tbody>${(br?[["Realtor referral",171,48],["Past client",62,19],["Open house",74,9],["Internet lead",105,5]]:[["Realtor referral",19,5],["Past client",8,3],["Open house",9,1],["Internet lead",12,1]]).map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td><td class="n">${(100*r[2]/r[1]).toFixed(1)}%</td></tr>`).join("")}</tbody></table></div>`,2)}
+   ${panel("Top referring realtors","","",`<div class="rows">${[["tr","Tom Reyes","3 deals · Harbor Realty"],["cn","Carla Ng","1 deal · Coastline Homes"]].map(r=>`<button class="row" data-person="${r[0]}"><span class="av">${P[r[0]].ini}</span><span class="m"><b>${r[1]}</b><span>${r[2]}</span></span></button>`).join("")}</div>`,3)}</div></div>`}
+const LOS=[["Kyle Melvin",48,21,11,10,62],["J. Marsh",61,25,14,12,48],["T. Okafor",55,28,19,16,71],["R. Delgado",39,14,8,6,29],["S. Whitaker",44,19,9,8,40]];
+function branch(){
+  return`<section class="glass hero in"><div><span class="eb">Branch · Monday</span><h1>The Whole <em>Branch.</em></h1><div><span class="script">By the numbers</span></div><p class="sub">Every loan officer and processor on one screen.</p></div>
+   <div class="stats"><div class="stat"><b class="y">$41.2M</b><span>In the pipeline</span></div><div class="stat"><b>38</b><span>Files in process</span></div><div class="stat"><b>14</b><span>Closing this month</span></div><div class="stat"><b>93%</b><span>On time</span></div></div></section>
+  <div class="grid2"><div class="stack">${panel("Loan officers","Last 90 days · tap a name to open their pipeline","",`<div class="scroll"><table><thead><tr><th>Loan officer</th><th class="n">Leads</th><th class="n">Pre-app</th><th class="n">Contract</th><th class="n">Closed</th><th class="n">Lead to close</th><th class="n">Calls / wk</th></tr></thead><tbody>${LOS.map(r=>`<tr class="click" data-lo="${r[0]}"><td><b>${r[0]}</b></td><td class="n">${r[1]}</td><td class="n">${r[2]}</td><td class="n">${r[3]}</td><td class="n">${r[4]}</td><td class="n">${(100*r[4]/r[1]).toFixed(1)}%</td><td class="n">${r[5]}</td></tr>`).join("")}</tbody></table></div>`,1)}
+   ${panel("Processors","","",`<div class="scroll"><table><thead><tr><th>Processor</th><th class="n">Files</th><th class="n">Conditions out</th><th class="n">Closing this week</th></tr></thead><tbody><tr><td><b>Priya Nair</b></td><td class="n">19</td><td class="n">31</td><td class="n">3</td></tr><tr><td><b>Marco Ruiz</b></td><td class="n">19</td><td class="n">44</td><td class="n">2</td></tr></tbody></table></div>`,2)}</div>
+  <div class="stack">${panel("Needs attention","Clock is short or nobody has touched it","",`<div class="rows"><button class="row" data-file="ba"><span class="m"><b>Ben Achebe</b><span>3 days to close · waiting on title · T. Okafor</span></span><span class="pill r">3 days</span></button><button class="row" data-file="mh"><span class="m"><b>Marcus Hale</b><span>9 days to close · 3 conditions out · Kyle Melvin</span></span><span class="pill b">9 days</span></button><div class="row"><span class="m"><b>Sara Kent</b><span>Pre-approved · no touch in 16 days · R. Delgado</span></span><span class="pill">16d idle</span></div></div>`,2)}</div></div>`}
+
+/* ---------- manager drill-down: one loan officer's pipeline ---------- */
+const POOL=["A. Rivera","B. Coleman","C. Nguyen","D. Patel","E. Brooks","F. Morales","G. Hayes","H. Tran","I. Russo","J. Bell"];
+function loBoard(){const name=st.lo,row=LOS.find(r=>r[0]===name),own=name==="Kyle Melvin",i=LOS.indexOf(row);
+  const col=(t,xs)=>`<div class="glass col in"><div class="ch">${t}<i>${xs.length}</i></div><div class="cb">${xs.join("")||'<div class="foot" style="text-align:center;padding:10px 0">Nothing here</div>'}</div></div>`;
+  const c=x=>`<button class="card" ${x.id?`data-person="${x.id}"`:""}><b>${esc(x.n)}${x.amt?`<span>${money(x.amt)}</span>`:""}</b><div><span>${esc(x.sub)}</span><span class="pill ${x.k||""}">${x.chip}</span></div></button>`;
+  const fake=(n,sub,chip,amt,off)=>Array.from({length:n},(_,j)=>({n:POOL[(i*3+j+(off||0))%10],sub,chip,amt:amt?amt+j*45000+i*20000:0}));
+  const fc=k=>{const f=F[k];return`<button class="card" data-file="${k}"><b>${f.n}<span>${money(f.amt)}</span></b><div><span>${STAGES[f.st]}</span><span class="pill ${f.days<10?"b":""}">${f.days}d to close</span></div></button>`};
+  const fs=(lo,hi)=>Object.keys(F).filter(k=>F[k].lo===name&&F[k].st>=lo&&F[k].st<=hi).map(fc);
+  return`<section class="glass hero in"><div><button class="btn q" data-a="backbranch" style="margin-bottom:12px">← Branch</button><div><span class="eb">Loan officer · last 90 days</span></div><h1>${esc(name)}</h1><p class="sub">${own?"Live pipeline.":"Sample pipeline for the demo."} Tap a file to open it.</p></div>
+   <div class="stats"><div class="stat"><b>${row[1]}</b><span>Leads</span></div><div class="stat"><b>${row[4]}</b><span>Closed</span></div><div class="stat"><b class="y">${(100*row[4]/row[1]).toFixed(1)}%</b><span>Lead to close</span></div><div class="stat"><b>${row[5]}</b><span>Calls / week</span></div></div></section>
+  <div class="scroll"><div class="board">${col("Lead",(own?leads:fake(3,"New lead","Day 1")).map(c))}${col("Pre-Approved",(own?pre:fake(2,"Pre-approved","Wed call",520000,3)).map(c))}${col("Home Shopping",(own?shop:fake(1,"Home shopping","Tue update",610000,5)).map(c))}${col("In Contract",fs(3,3))}${col("In Process",fs(4,6))}${col("Clear To Close",fs(7,7))}</div></div>`}
+/* ---------- new lead: the pop-up, laid out like Bird Dog's ---------- */
+const SAMPLE_LEAD=`New inquiry from the website\nName: Jordan Avery\nPhone: (619) 555-0184\nEmail: jordan.avery@example.com\nLooking in: Oceanside\nMessage: Active duty Navy, PCS in February. Want to use my VA loan.`;
+const opt=(xs,sel)=>xs.map(x=>`<option ${x===sel?"selected":""}>${x}</option>`).join("");
+function leadForm(){const d=st.draft||{};const v=k=>esc(d[k]||"");
+  return`<section class="glass in"><div class="ph"><h2>New lead</h2><button class="btn q" type="button" data-a="pastelead" style="margin-right:44px">${st.pasteLead?"Hide paste":"Paste a lead email"}</button></div>
+  ${st.pasteLead?`<div class="pb" style="border-bottom:1px solid var(--line)"><label class="f">The lead email, as it came<textarea id="pl" style="min-height:120px">${esc(SAMPLE_LEAD)}</textarea></label><div class="formrow" style="margin-top:10px"><button class="btn" type="button" data-a="fillLead">Fill the form</button><span class="sub">Name, phone, email and city get picked out.</span></div></div>`:""}
+  <form id="lead"><div class="lf"><div><div class="sec">Deal details</div>
+    <label class="f">Name<input type="text" id="l-n" value="${v("n")}" required></label>
+    <label class="f">Type<select id="l-ty">${opt(["Lead","Pre-approved"],d.ty)}</select></label>
+    <div class="two"><label class="f">Channel<select id="l-ch"><option value="">Select</option>${opt(["Agent referral","Current-client referral","Past-client referral","VIP","Personal network","Online (REV)"],d.ch)}</select></label>
+     <label class="f">Lead source (detail)<select id="l-src"><option value="">Select</option>${opt(["Agent referral","Past client referral","Friend / family","Open house","Sign call","Internet lead","Social media","Seminar / event","Repeat client","Other"],d.src)}</select></label></div>
+    <label class="f">Referring agent<input type="text" id="l-ag" list="aglist" placeholder="Type agent name" value="${v("ag")}"></label><datalist id="aglist">${Object.keys(P).filter(k=>P[k].type==="Realtor").map(k=>`<option value="${P[k].n}">`).join("")}</datalist>
+    <details ${d.open?"open":""}><summary>More details<small>loan, product, area, notes</small></summary><div>
+     <div class="two"><label class="f">Purpose<select id="l-pu"><option value="">Select</option>${opt(["Purchase","Refinance","Cash-out refi"],d.pu)}</select></label><label class="f">Product<select id="l-pr"><option value="">Select</option>${opt(["VA","Conventional","FHA","Jumbo","Non-QM","USDA","DPA"],d.pr)}</select></label></div>
+     <div class="two"><label class="f">Loan amount<input type="text" id="l-am" inputmode="numeric" placeholder="$" value="${v("am")}"></label><label class="f">Looking in<input type="text" id="l-ar" value="${v("ar")}"></label></div>
+     <label class="f">Deal notes<textarea id="l-dn" style="min-height:70px">${v("dn")}</textarea></label></div></details>
+   </div><div><div class="sec">Person</div>
+    <label class="f">Phone<input type="tel" id="l-p" value="${v("p")}"></label>
+    <label class="f">Email<input type="email" id="l-e" value="${v("e")}"></label>
+    <label class="f">Personal notes<textarea id="l-pn" placeholder="Family, hobbies, kids' names, branch of service">${v("pn")}</textarea></label>
+   </div></div>
+   <div class="ph" style="border-top:1px solid var(--line);border-bottom:0;justify-content:flex-end"><span class="sub" style="margin-right:auto">Follow-ups set themselves: day 1, 3 and 7.</span><button class="btn q" type="button" data-a="close">Cancel</button><button class="btn" type="submit">Save</button></div></form></section>`}
+/* ---------- processor board ---------- */
+function prBoard(){const col=(t,st2)=>{const ks=Object.keys(F).filter(k=>F[k].st===st2);return`<div class="glass col in"><div class="ch">${t}<i>${ks.length}</i><span>${sum(ks.map(k=>F[k]))}</span></div><div class="cb">${ks.map(k=>{const f=F[k],[g,tt]=cnt(f);return`<button class="card" data-file="${k}"><b>${f.n}<span>${f.days}d</span></b><div><span>${f.lo}${tt?` · ${g}/${tt} in`:""}</span><span class="pill ${f.ball==="Priya"?"b":""}">${f.ball}</span></div></button>`}).join("")||'<div class="foot" style="text-align:center;padding:10px 0">Nothing here</div>'}</div></div>`};
+  return`<section class="glass hero in"><div><span class="eb">Processing board</span><h1>Contract To <em>Funded.</em></h1><div><span class="script">On the clock</span></div><p class="sub">Every loan officer's files by stage. The tag shows who has the ball.</p></div></section>
+  <div class="scroll"><div class="board">${col("Processing",4)}${col("Underwriting",5)}${col("Conditions",6)}${col("Clear To Close",7)}</div></div>`}
+/* ---------- reminder settings ---------- */
+const RSET=[["Leads","Call on day 1, text on day 3, call on day 7",true],["Pre-approved","Check-in call every Wednesday",true],["Home shopping","Update the buyer's agent every Tuesday",true],["In contract","Status to the buyer and both agents every Tuesday",true],["Conditions","Nudge whoever owes one after 48 hours",true],["Funded","Thank-you card that day, review request on day 7",true],["Past clients","Home anniversary call and an annual mortgage review",true],["Stuck files","Flag a pre-approved buyer with no touch in 14 days",false]];
+function rules(){return`<section class="glass hero in"><div><span class="eb">Reminders</span><h1>Set It <em>Once.</em></h1><div><span class="script">For the whole branch</span></div><p class="sub">These land on each person's day automatically. Nobody creates them by hand.</p></div></section>
+  <div class="grid2"><div class="stack">${panel("Automatic reminders",RSET.filter(r=>r[2]).length+" on","",`<div class="rows">${RSET.map((r,i)=>`<div class="row"><span class="m"><b>${r[0]}</b><span>${r[1]}</span></span><button class="sw" data-sw="${i}" aria-pressed="${r[2]}" aria-label="${r[0]} reminder"></button></div>`).join("")}</div>`,1)}</div>
+  <div class="stack">${panel("Realtor call rhythm","Changes the Realtors call list","",`<div class="rows">${["A","B","C"].map(t=>`<div class="row"><span class="m"><b>Tier ${t}</b><span>Call at least every</span></span><label style="flex:0 0 150px"><select data-due="${t}" aria-label="Tier ${t} days">${[7,14,21,30,45,60,90].map(d=>`<option value="${d}" ${DUE[t]===d?"selected":""}>${d} days</option>`).join("")}</select></label></div>`).join("")}</div>`,2)}</div></div>`}
+/* ---------- sign in ---------- */
+function signin(){return`<section class="glass hero signin in"><div><span class="script" style="margin:0 0 4px">Welcome back</span><h1 style="margin-top:0">Sign <em>In.</em></h1><p class="sub">Everyone signs in as themselves and sees their own book.</p></div>
+  <form id="signin" style="display:flex;flex-direction:column;gap:12px"><label class="f">Email<input type="email" id="si-e" value="kyle.melvin@example.com" required></label><label class="f">Password<input type="password" id="si-p" value="samplepass" required></label><button class="btn" type="submit" style="padding:13px">Sign in</button></form>
+  <div><div class="by" style="margin-bottom:8px">For the demo, sign in as</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn q" data-as="lo">Loan officer</button><button class="btn q" data-as="pr">Processor</button><button class="btn q" data-as="mg">Manager</button></div></div></section>`}
+
+/* ---------- processor ---------- */
+function prToday(){const ks=Object.keys(F).filter(k=>F[k].st>=4),out=ks.reduce((a,k)=>a+cnt(F[k])[1]-cnt(F[k])[0],0);
+  return`<section class="glass hero in"><div><span class="eb">Processor · Monday</span><h1>Your <em>Files.</em></h1><div><span class="script">On the clock</span></div><p class="sub">Every file in process across your loan officers, and who has the ball.</p></div>
+   <div class="stats"><div class="stat"><b>${ks.length}</b><span>Files open</span></div><div class="stat"><b>${out}</b><span>Conditions out</span></div><div class="stat"><b>${ks.filter(k=>F[k].ball==="Priya").length}</b><span>Files with you</span></div></div></section>
+  <div class="grid2"><div class="stack">${panel("Files","Soonest closing first","",`<div class="scroll"><table><thead><tr><th>Borrower</th><th>Loan officer</th><th>Stage</th><th>Conditions</th><th>Closes</th><th>Ball</th></tr></thead><tbody>${ks.sort((a,b)=>F[a].days-F[b].days).map(k=>{const f=F[k],[g,t]=cnt(f);return`<tr class="click" data-file="${k}"><td><b>${f.n}</b></td><td>${f.lo}</td><td>${STAGES[f.st]}</td><td>${t?`<span class="meter"><i style="width:${100*g/t}%"></i></span>${g}/${t}`:"Not issued"}</td><td>${f.coe}</td><td><span class="pill ${f.ball==="Priya"?"b":""}">${f.ball}</span></td></tr>`}).join("")}</tbody></table></div>`,1)}</div>
+  <div class="stack">${taskPanel(2)}</div></div>`}
+
+/* ---------- shell ---------- */
+const FLOW=[["Your day","lo","today"],["Add a lead","lo","today"],["Pipeline","lo","pipe"],["Loan file","lo","file"],["Client card","lo","pipe"],["Realtors","lo","realtors"],["Processor","pr","today"],["Reports","lo","rep"],["Manager","mg","branch"]];
+let step=0;
+function render(){
+  document.body.classList.toggle("out",!st.signed);
+  if(!st.signed){$("view").innerHTML=signin();$("modal").classList.remove("on");$("modal").innerHTML="";return}
+  const tabs=st.role==="lo"?[["today","Today"],["pipe","Pipeline"],["realtors","Realtors"],["clients","Clients"],["rep","Reports"]]:st.role==="mg"?[["branch","Branch"],["rep","Reports"],["rules","Reminders"]]:[["today","Today"],["board","Board"]];
+  $("nav").innerHTML=tabs.map(([k,l])=>`<button role="tab" data-v="${k}" aria-selected="${st.view===k}">${l}</button>`).join("")+(st.view==="file"?`<button role="tab" aria-selected="true">Loan file</button>`:"");
+  document.querySelectorAll("#role button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.r===st.role));
+  $("flow").innerHTML=FLOW.map((f,i)=>`<button data-step="${i}" aria-current="${i===step}"><i>${i+1}</i>${f[0]}</button>`).join("");
+  $("view").innerHTML=st.view==="file"?fileView():st.view==="rep"?reports():st.view==="branch"?branch():st.view==="lob"?loBoard():st.view==="rules"?rules():st.view==="board"?prBoard():st.view==="clients"?clients():st.view==="realtors"?realtors():st.role==="pr"?prToday():st.view==="pipe"?loPipe():loToday();
+  $("bellw").innerHTML=bell();
+  const m=$("modal");m.classList.toggle("on",!!(st.modal||st.lead));m.setAttribute("aria-label",st.lead?"New lead":"Client card");m.innerHTML=st.lead?`<div class="sheet lead"><button class="x" data-a="close" aria-label="Close">×</button>${leadForm()}</div>`:st.modal?`<div class="sheet"><button class="x" data-a="close" aria-label="Close">×</button>${cardView()}</div>`:"";
+  const cu=$("cu");if(cu){const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/1100),e=1-Math.pow(1-p,4);cu.textContent=money(Math.round(3377000*e));if(p<1&&cu.isConnected)requestAnimationFrame(f)})(t0)}
+}
+function go(i){step=i;const f=FLOW[i];st.role=f[1];st.view=f[2];st.intake=false;st.lead=i===1;st.draft=null;st.pasteLead=false;st.paste=false;if(i===3)st.file="mh";st.modal=i===4?"mh":null;render();window.scrollTo(0,0)}
+function find(q){q=q.trim().toLowerCase();if(!q){$("qres").innerHTML="";return}
+  const ps=Object.keys(P).filter(k=>(P[k].n+" "+P[k].src+" "+P[k].type).toLowerCase().includes(q)).slice(0,6),fs=Object.keys(F).filter(k=>(F[k].n+" "+F[k].addr).toLowerCase().includes(q)).slice(0,4);
+  $("qres").innerHTML=`<div class="rows">${ps.map(k=>`<button class="row" data-person="${k}"><span class="av">${P[k].ini}</span><span class="m"><b>${P[k].n}</b><span>${P[k].type} · ${P[k].src}</span></span></button>`).join("")}${fs.map(k=>`<button class="row" data-file="${k}"><span class="m"><b>${F[k].n} · loan file</b><span>${STAGES[F[k].st]} · ${F[k].addr}</span></span><span class="pill b">File</span></button>`).join("")}${ps.length+fs.length?"":'<div class="pb sub">No one by that name.</div>'}</div>`}
+document.addEventListener("input",e=>{if(e.target.id==="q")find(e.target.value)});
+document.addEventListener("click",e=>{const t=e.target;
+  if(t.closest("#qres"))setTimeout(()=>{$("q").value="";$("qres").innerHTML=""},0);else if(!t.closest(".srch"))$("qres").innerHTML="";
+  const as=t.closest("[data-as]");if(as){st.signed=true;st.role=as.dataset.as;st.view=st.role==="mg"?"branch":"today";step=st.role==="pr"?6:st.role==="mg"?8:0;render();return}
+  const lo=t.closest("[data-lo]");if(lo){st.lo=lo.dataset.lo;st.view="lob";render();window.scrollTo(0,0);return}
+  const sw=t.closest("[data-sw]");if(sw){const r=RSET[+sw.dataset.sw];r[2]=!r[2];render();toast(r[0]+" reminder "+(r[2]?"on":"off"));return}
+  if(st.bell&&!t.closest("#bellw")){st.bell=false;$("bellw").innerHTML=bell()}
+  const no=t.closest("[data-note]");if(no){const n=notes.splice(+no.dataset.note,1)[0];st.bell=false;st.modal=null;if(n.file){st.file=n.file;st.view="file"}else if(n.person)st.modal=n.person;render();return}
+  const mv=t.closest("[data-move]");if(mv){move(mv.dataset.move);render();return}
+  const tk=t.closest("[data-task]");if(tk){const x=tasks[+tk.dataset.task];x.done=!x.done;render();return}
+  const rc=t.closest("[data-rcall]");if(rc){const x=P[rc.dataset.rcall];x.last=0;x.hist.unshift(["Nov 30","Call","Logged just now."]);render();toast("Call logged");return}
+  const s=t.closest("[data-step]");if(s){go(+s.dataset.step);return}
+  const v=t.closest("[data-v]");if(v){st.view=v.dataset.v;st.intake=false;st.modal=null;step={pipe:2,clients:2,realtors:5,rep:7,branch:8}[st.view]||0;render();return}
+  const pe=t.closest("[data-person]");if(pe){if(!P[pe.dataset.person])return;st.modal=pe.dataset.person;st.editNotes=false;render();$("modal").scrollTop=0;return}
+  if(t.id==="modal"||t.closest('[data-a="close"]')){st.modal=null;st.lead=false;st.pasteLead=false;st.draft=null;render();return}
+  const fi=t.closest("[data-fil]");if(fi){st.fil=fi.dataset.fil;render();return}
+  const tc=t.closest("[data-touch]");if(tc){P[st.modal].hist.unshift(["Nov 30",tc.dataset.touch,"Logged just now."]);render();toast(tc.dataset.touch+" logged");return}
+  const cv=t.closest("[data-copyv]");if(cv){try{navigator.clipboard.writeText(cv.dataset.copyv).then(()=>toast("Copied"),()=>toast("Copy is blocked here"))}catch(err){toast("Copy is blocked here")}return}
+  const r=t.closest("[data-r]");if(r){st.role=r.dataset.r;st.view=st.role==="mg"?"branch":"today";st.intake=false;step=st.role==="pr"?6:st.role==="mg"?8:0;st.newTask=false;render();return}
+  const c=t.closest("[data-call]");if(c){st.called[c.dataset.call]=1;render();toast("Call logged");return}
+  const fl=t.closest("[data-file]");if(fl){st.modal=null;st.file=fl.dataset.file;st.view="file";st.paste=false;st.raw=false;step=st.role==="pr"?6:st.role==="mg"?8:3;render();window.scrollTo(0,0);return}
+  const a=t.closest("[data-a]");if(!a)return;const k=a.dataset.a,f=F[st.file];
+  if(k==="intake"||k==="intake2"){st.lead=true;st.modal=null;st.draft=null;st.pasteLead=false;step=1;render();const n=$("l-n");if(n)n.focus();return}
+  if(k==="pastelead"){st.pasteLead=!st.pasteLead;render();return}
+  if(k==="fillLead"){const x=$("pl").value,g=(re)=>{const m=x.match(re);return m?m[1].trim():""};st.draft={n:g(/name[:\s]+([^\n]+)/i),p:g(/(\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4})/),e:g(/([\w.+-]+@[\w-]+\.[\w.]+)/),ar:g(/(?:looking in|city|area)[:\s]+([^\n]+)/i),dn:g(/message[:\s]+([^\n]+)/i),ch:"Online (REV)",src:"Internet lead",pr:/\bVA\b/.test(x)?"VA":"",pu:"Purchase",open:true};st.pasteLead=false;render();toast("Form filled. Review and save.");return}
+  if(k==="bell"){st.bell=!st.bell;$("bellw").innerHTML=bell();return}
+  if(k==="signout"){st.signed=false;st.modal=null;st.bell=false;render();window.scrollTo(0,0);return}
+  if(k==="backbranch"){st.view="branch";render();return}
+  if(k==="editnotes"){st.editNotes=!st.editNotes;render();return}
+  if(k==="copyagent"){const x=agentText(f);try{navigator.clipboard.writeText(x).then(()=>toast("Agent update copied"),()=>toast("Copy is blocked here"))}catch(err){toast("Copy is blocked here")}return}
+  if(k==="paste")st.paste=!st.paste;
+  else if(k==="convert"){const p=parse($("ta").value);if(!p.length){toast("No numbered conditions found");return}f.conds=p;f.st=Math.max(f.st,6);f.ball=f.n.split(" ")[0];st.paste=false;st.raw=false;toast(p.length+" conditions, in plain words")}
+  else if(k==="plain")st.raw=false;else if(k==="raw")st.raw=true;
+  else if(k==="adv"){f.st++;f.ball=["","","","Kyle","Priya","Underwriter",f.n.split(" ")[0],"Title","Done"][f.st]||f.ball;toast("Moved to "+STAGES[f.st])}
+  else if(k==="handoff"){handoff(st.file);toast("Handed off to Priya")}
+  else if(k==="newtask")st.newTask=!st.newTask;
+  else if(k==="copy"){const x=text(f);try{navigator.clipboard.writeText(x).then(()=>toast("Text copied"),()=>toast("Copy is blocked here"))}catch(err){toast("Copy is blocked here")}return}
+  render()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&(st.modal||st.lead)){st.modal=null;st.lead=false;st.pasteLead=false;st.draft=null;render()}});
+document.addEventListener("change",e=>{const du=e.target.closest("[data-due]");if(du){DUE[du.dataset.due]=+du.value;toast("Tier "+du.dataset.due+": every "+du.value+" days");return}
+  const c=e.target.closest("[data-cond]");if(c){F[st.file].conds[+c.dataset.cond].done=c.checked;render()}});
+document.addEventListener("submit",e=>{e.preventDefault();
+  if(e.target.id==="signin"){st.signed=true;st.role="lo";st.view="today";step=0;render();toast("Signed in as Kyle");return}
+  if(e.target.id==="notesf"){P[st.modal].notes=$("n-t").value.trim();st.editNotes=false;render();toast("Notes saved");return}
+  if(e.target.id==="fu"){const x=P[st.modal],tx=$("fu-t").value.trim(),d=$("fu-d").value;x.next=[tx,d];tasks.unshift(Object.assign({t:tx,who:"lo",from:"Kyle",due:d},F[st.modal]?{file:st.modal}:{person:st.modal}));x.hist.unshift(["Nov 30","Plan","Follow-up set: "+tx]);render();toast("Follow-up set for "+d.toLowerCase());return}
+  if(e.target.id==="lead"){const g=i=>$(i).value.trim(),nm=g("l-n"),id="n"+Date.now(),ag=g("l-ag"),src=g("l-src")||g("l-ch"),pr=g("l-pr"),amt=parseInt(g("l-am").replace(/[^0-9]/g,""))||0,pre2=g("l-ty")==="Pre-approved";
+    P[id]={n:nm,ini:nm.replace(/^(Sgt\.|Mr\.|Ms\.)\s*/,"").split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase(),type:pre2?"Pre-approved":"Lead",ph:g("l-p")||"Not on file",em:g("l-e")||"Not on file",src:ag?"Referred by "+ag:(src||"Added today"),notes:[g("l-pn"),g("l-dn"),g("l-ar")?"Looking in "+g("l-ar")+".":""].filter(Boolean).join("\n")||"Nothing yet. Add what you learn on the first call.",ll:"Loans",loans:pre2?[[(pr||"Purchase")+" · "+(amt?money(amt):"amount to come"),"Pre-approved",null]]:[],next:pre2?["Wednesday check-in call","Wed"]:["First call, day 1","Today"],hist:[["Nov 30","Lead","Added by Kyle."+(ag?" Referred by "+ag+".":"")]]};
+    const row={id,n:nm,amt,sub:[pr,ag?"via "+ag:src].filter(Boolean).join(" · ")||"New lead",chip:pre2?"Wed call":"New today",k:pre2?"b":"r"};(pre2?pre:leads).unshift(row);
+    st.lead=false;st.draft=null;st.pasteLead=false;st.view="pipe";step=2;render();toast("Lead saved. Follow-ups set.");return}
+  if(e.target.id==="say"){const v=$("say-t").value.trim();if(!v)return;const me=st.role==="lo"?"Kyle":"Priya",to=/@priya/i.test(v)?"pr":/@kyle/i.test(v)?"lo":null;F[st.file].thread.push([me,esc(v).replace(/@\w+/g,m=>`<span class='tag'>${m}</span>`)]);if(to&&to!==st.role){notify(to,me+" tagged you on "+F[st.file].n,v,{file:st.file});toast("Tagged "+NAME[to])}render()}
+  if(e.target.id==="task"){const who=$("t-w").value,c=$("t-c").value,t={t:$("t-t").value.trim(),who,from:NAME[st.role],due:$("t-d").value};if(c){if(F[c])t.file=c;else t.person=c}tasks.unshift(t);st.newTask=false;if(who!==st.role){notify(who,NAME[st.role]+" gave you a task",t.t,c?(F[c]?{file:c}:{person:c}):{});toast("Assigned to "+NAME[who])}else toast("Task added");render()}});
+render();
+</script>
+
+</body>
+</html>
