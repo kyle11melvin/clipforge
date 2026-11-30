@@ -163,6 +163,11 @@ focus moves into it and the page behind is inert; when it closes, focus returns 
 
 ### Do:
 
+- Every stage move can be undone: the client card and the loan file both carry a "Back to <previous stage>" button.
+- The client card and the loan file open with a "Next step" box: one sentence on what to do now and what the
+  button does, written for someone who has never used it (Kyle, 2026-11-30: "imagine someone that's never used it").
+- In Contract moves forward only by "Hand off to processor", which creates the processor's task and notification.
+
 - Give anything meant to be pasted elsewhere (borrower text, agent update, morning report) a Copy button.
 - Give forms that open inline a visible Cancel.
 - Use the company's own milestone names: Processing, Underwriting, Conditional Approval, Resubmittal, Clear To
