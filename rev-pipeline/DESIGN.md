@@ -185,7 +185,7 @@ focus moves into it and the page behind is inert; when it closes, focus returns 
 - The loan file has one "Updates to send" panel (text to the borrower, update for the agent) and no Team panel; the
   team is one line under the owner.
 - The client card has one "Log a touch" button, then Call / Text / Email.
-- The conditions toggle reads "Simplified" and "Underwriter's". Kyle dislikes "plain words"; do not use it in the UI.
+- The conditions toggle reads "Borrower version" and "Underwriter's". Kyle dislikes "plain words"; do not use it in the UI.
 - Say "Owner", never "ball" ("Owner: Marcus"). Say "2 of 5 received", not "2 of 5 in".
 - Before adding a feature or a tab, find something to remove.
 
