@@ -148,3 +148,5 @@ said, and which file to start from. Where an entry and SKILL.md disagree, SKILL.
   Looks-like / feels-like: real dusk walk-past, then his own whip pan dissolves into a Runway snow-night edit of the
   wide pass. Aleph 2.0 rewrote the sign's letters (216 credits lost); `flux-video-edit` kept them for 22. Read every
   letter of real signage on a contact sheet before building on a generated shot. Verdict: not in yet.
+  **Round 2:** "That's good", then cut the real first scene and all the text: he wanted the shot alone (6.5 s).
+  "Make this a cool shot" means the shot, not a meme format around it.

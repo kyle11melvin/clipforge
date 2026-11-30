@@ -23,3 +23,8 @@ plus one soft air hit; no music.
 
 **Delivered:** private page with Save MP4, caption, cover (a frame of the snow shot with the headline) and stills.
 No verdict from Kyle yet. Instagram may want its AI label on this one.
+
+**Round 2.** Kyle: "That's good get rid of the first scene with what it actually looks like and just keep the last
+scene. Also get rid of the text." Now 6.5 s: only the snow shot from 0.5 s in, no type, the clip's own ambience.
+`overlay.html` is no longer used. My looks-like/feels-like framing and headline were more than he wanted: when he
+says "make this a cool shot", deliver the shot.
