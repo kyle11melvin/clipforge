@@ -10,3 +10,4 @@ ffmpeg -v error -y -i ../../.agents/skills/media-use/audio/assets/sfx/typing.mp3
 # milestone stings (pre-approved, in contract, clear to close)
 python3 -I stings.py sfx && for n in ding yes ctc fanfare; do ffmpeg -v error -y -i sfx/$n.wav sfx/$n.mp3 && rm sfx/$n.wav; done
 # sfx/cheer.mp3 is a 5 s crowd cheer generated with Runway (2026-11-30, 5 credits); it is not rebuilt here.
+# sfx/ringtone.mp3 is the first 1.25 s of a soft marimba ringtone generated with Runway (2 credits); not rebuilt here.

@@ -95,3 +95,10 @@ make noise: the phone rings, pre-approved, the contract is accepted ("yes"), the
 `window.CUES` is now a hand list only: three rings, a ding, the "yes" sting, a soft tick every half second from
 contract to clear to close, the climb, then fanfare and cheer at funded. No pops, whooshes, clicks, typing or chimes;
 `data-pop` no longer makes sound. Standing rule for this project: one sound per story beat, nothing decorative.
+
+## Cut 6 sound pass 2
+
+Kyle on the ticking-and-cheer mix: "the most annoying sounds of the entire world... just make it flow like a smooth
+video... all the sounds aren't bad." Ticking and cheer removed, the synthesised ring replaced by 1.25 s of a soft
+Runway marimba ringtone (2 credits, 283 left), the bell stings dropped an octave with fewer overtones and a slower
+attack. Six cues in all. Lesson: repeating sounds (ticks, pops on every card) are what he hears as annoying.
