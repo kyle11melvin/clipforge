@@ -8,20 +8,24 @@
 set -e
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; G="$ROOT/graphics/va-limit"
 cd "$ROOT/videos/va-limit2"
-DUR=56.1; SFX=${SFX:-0.5}; CUTV=cut.mp4; OV=overlay.mov; COMP="$G/overlay.html"; SFXJ="$G/sfx.json"; OUTV=final-graphics.mp4
-THIRD="between(t,27.87,50.83)"
-if [ -n "$SHORT" ]; then   # the cut without the $95,000 / $65,000 / $30,000 lines (tight-cut.py SHORT=1), 41.6 s
-  DUR=41.6; CUTV=cut-short.mp4; OV=overlay-short.mov; COMP="$G/overlay.html#short"; SFXJ=sfx-short.json; OUTV=final-short.mp4; THIRD="between(t,27.87,37.3)"
-  python3 -I -c "
-import json,sys
-ev=json.load(open(sys.argv[1])); out=[]
-for e in ev:
-    t=e['t']
-    if t<37.3: out.append(e)
-    elif t>=50.8: e=dict(e); e['t']=37.28 if abs(t-50.8)<.01 else round(t-14.5,2); out.append(e)
-json.dump(out,open('sfx-short.json','w'))" "$G/sfx.json"
+DUR=55.07; SFX=${SFX:-0.5}; CUTV=cut.mp4; OV=overlay.mov; COMP="$G/overlay.html"; OUTV=final-graphics.mp4
+# every time after 25.337 s is 1.0333 s earlier than sfx.json and overlay.html's cues say: the pause after "matter?" was cut
+THIRD="between(t,26.837,49.797)"
+if [ -n "$SHORT" ]; then   # the cut without the $95,000 / $65,000 / $30,000 lines (tight-cut.py SHORT=1), 40.6 s
+  DUR=40.57; CUTV=cut-short.mp4; OV=overlay-short.mov; COMP="$G/overlay.html#short"; OUTV=final-short.mp4; THIRD="between(t,26.837,36.267)"
 fi
-# his footage is blurred and darkened under each cutaway (CUT in overlay.html, minus its OFF of 3.8 s): the glass and the cards sit over it
+SFXJ=sfx-run.json
+python3 -I -c "
+import json,sys
+ev=json.load(open(sys.argv[1])); short=bool(sys.argv[2]); out=[]
+for e in ev:
+    e=dict(e); t=e['t']
+    if short:
+        if 37.3<=t<50.8: continue
+        if t>=50.8: t=37.28 if abs(t-50.8)<.01 else t-14.5
+    if t>=25.337: t-=1.0333
+    e['t']=round(t,2); out.append(e)
+json.dump(out,open('sfx-run.json','w'))" "$G/sfx.json" "$SHORT"
 CUTAWAYS="between(t,7.07,13.73)+between(t,16.3,23.67)+$THIRD"
 [ -f "$G/runway/f/001.jpg" ] || { mkdir -p "$G/runway/f"; ffmpeg -v error -y -i "$G/runway/fourplex.mp4" -vf scale=900:-2:flags=lanczos -q:v 3 "$G/runway/f/%03d.jpg"; }
 [ -f $OV ] && [ -z "$FORCE" ] || node "$ROOT/src/graphics/render.mjs" "$COMP" $OV --alpha --duration $DUR --workers 3

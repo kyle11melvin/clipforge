@@ -17,7 +17,9 @@ KEEP = [("a", 5.00, 12.05, 1),      # FACE A   (the Thanksgiving greeting, 1.2-5
         ("c", 31.44, 41.38, 1.06),  # FACE C1  But here's what most veterans don't know. | cutaway from 34.0: If you have your full
                                     #          entitlement, the county loan limit doesn't apply to you. It's zero down on whatever
                                     #          your income and credit qualify for.
-        ("c", 49.60, 53.80, 1),     # FACE C2  So when does the limit matter? I sat down with a veteran this week
+        ("c", 49.60, 51.27, 1),     # FACE C2  So when does the limit matter?
+        ("c", 52.30, 53.80, 1.06),  #          (his note 2026-11-30: "a stall or a gap" here; 1.03 s of the 1.3 s pause is out, and the
+                                    #          join is a punch-in on the turn) I sat down with a veteran this week
         ("c", 55.52, 62.68, 1),     # cutaway  He owns his current home with a VA loan. He's planning on keeping it and turning it into
                                     #          rental, and he's gonna buy a new multi-unit
         ("c", 64.77, 69.62, 1),     # cutaway  With the 2026 county loan limits, he was gonna have to do $95,000 down.
@@ -28,7 +30,7 @@ KEEP = [("a", 5.00, 12.05, 1),      # FACE A   (the Thanksgiving greeting, 1.2-5
 # the multi-unit line runs on through "using his VA benefit", and the ending follows it. 41.6 s. Writes cut-short.mp4.
 import os
 SHORT = bool(os.environ.get("SHORT"))
-if SHORT: KEEP = KEEP[:5] + [("c", 55.52, 64.00, 1), KEEP[-1]]
+if SHORT: KEEP = KEEP[:6] + [("c", 55.52, 64.00, 1), KEEP[-1]]
 OUT = "videos/va-limit2/cut-short.mp4" if SHORT else "videos/va-limit2/cut.mp4"
 DROP = {"um", "uh", "uf"}
 clips = sorted({k[0] for k in KEEP})
