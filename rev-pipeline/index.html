@@ -265,7 +265,7 @@ const cnt=f=>[f.conds.filter(c=>c.done).length,f.conds.length];
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),2200)}
 function text(f){const first=f.n.split(" ")[0],mine=f.conds.filter(c=>!c.done&&c.who==="Borrower"),ours=f.conds.filter(c=>!c.done).length-mine.length;
   if(!mine.length)return`Good news, ${first}. We have everything we need from you.${ours?` We're finishing ${ours} item${ours>1?"s":""} on our end.`:" Next stop is clear to close!"}`;
-  return`Good news, ${first}. You're conditionally approved! ${mine.length>1?mine.length+" things":"One thing"} from you:\n`+mine.map((c,i)=>`${i+1}. ${c.plain}`).join("\n")+`\nWe've got the rest.`}
+  return(f.st<6?`Hi ${first}, quick update. Before your file goes to underwriting we need ${mine.length>1?mine.length+" things":"one thing"} from you:\n`:`Good news, ${first}. You're conditionally approved! ${mine.length>1?mine.length+" things":"One thing"} from you:\n`)+mine.map((c,i)=>`${i+1}. ${c.plain}`).join("\n")+`\nWe've got the rest.`}
 
 function agentText(f){const first=f.n.split(" ")[0],ag=f.agent&&f.agent!=="—"?f.agent.split(" ")[0]:"there",open=f.conds.filter(c=>!c.done),[g,t]=cnt(f);
   const mine=open.filter(c=>c.who==="Borrower").map(c=>c.short),ours=open.filter(c=>c.who!=="Borrower").map(c=>c.short),list=a=>a.length>1?a.slice(0,-1).join(", ")+" and "+a[a.length-1]:a[0];
