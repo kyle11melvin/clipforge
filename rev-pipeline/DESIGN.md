@@ -1,53 +1,178 @@
-# REV Pipeline prototype: design context
+---
+name: REV Pipeline prototype
+description: A clickable team CRM prototype for a mortgage company, in the look of gorevmortgage.com.
+colors:
+  ground: "#0A0B0B"
+  ink: "#FFFFFF"
+  muted: "#A9ABAE"
+  line: "rgba(255,255,255,.16)"
+  glass: "rgba(255,255,255,.055)"
+  teal: "#48C8D0"
+  teal-light: "#9BE6EA"
+  charcoal: "#414042"
+  red: "#C13021"
+  yellow: "#E5BD13"
+typography:
+  display:
+    fontFamily: "Anton, 'Arial Narrow', Impact, sans-serif"
+    fontSize: "clamp(34px, 5.6vw, 60px)"
+    fontWeight: 400
+    lineHeight: 1.02
+    letterSpacing: "0.01em"
+  panel-title:
+    fontFamily: "Anton, 'Arial Narrow', Impact, sans-serif"
+    fontSize: "19px"
+    fontWeight: 400
+    letterSpacing: "0.03em"
+  body:
+    fontFamily: "'Nunito Sans', system-ui, sans-serif"
+    fontSize: "14px"
+    fontWeight: 400
+    lineHeight: 1.45
+  label:
+    fontFamily: "'Nunito Sans', system-ui, sans-serif"
+    fontSize: "10.5px"
+    fontWeight: 600
+    letterSpacing: "0.12em"
+  script:
+    fontFamily: "'Mr Dafoe', 'Brush Script MT', cursive"
+    fontSize: "clamp(26px, 3.4vw, 38px)"
+    fontWeight: 400
+rounded:
+  card: "12px"
+  panel: "18px"
+  pill: "999px"
+spacing:
+  gutter: "16px"
+  panel-pad: "18px"
+  stack-gap: "16px"
+components:
+  button-primary:
+    backgroundColor: "{colors.teal}"
+    textColor: "#000000"
+    rounded: "{rounded.pill}"
+    padding: "9px 18px"
+  button-quiet:
+    backgroundColor: "rgba(255,255,255,.12)"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.pill}"
+    padding: "9px 18px"
+  panel:
+    backgroundColor: "{colors.glass}"
+    rounded: "{rounded.panel}"
+  pill-flag:
+    backgroundColor: "{colors.red}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.pill}"
+---
+
+# REV Pipeline prototype
 
 Read this before changing `index.html`. It records what Kyle approved and rejected, so the next change starts from
 the same place. All data in the prototype is made up; keep it that way.
 
-## What it is
+## Overview
 
 A clickable prototype of a team CRM for a mortgage company: loan officers work leads, realtors and clients; processors
 carry files from contract to funding; a manager sees the branch. One self-contained HTML file, no build step, no saved
 state. A refresh resets it.
 
-## Who it is for
+It is shown to company owners and managers, mostly on phones, to win a pilot. It has to look like a finished product
+and never show a dead button. The look is matched to gorevmortgage.com, sampled from Kyle's screenshots. The REV
+Mortgage Design System artifact says Electric Blue and Outfit / Chakra Petch / Poppins; the live site disagrees, and
+the site wins here.
 
-Shown to company owners and managers, mostly on phones, to win a pilot. It has to look like a finished product and
-never show a dead button.
+The features Kyle calls the strongest:
 
-## Look (matched to gorevmortgage.com, sampled from Kyle's screenshots)
+1. Paste the underwriter's conditional approval and get conditions in plain words, sorted by who owes them.
+2. The thread on the loan file between loan officer and processor, with tagging.
+3. The loan story (income, credit, liabilities, assets, other) the loan officer writes for the handoff.
+4. The manager's Morning Report, replacing a daily emailed spreadsheet.
 
-- Ground: near-black `#0A0B0B`, solid black top bar. Kyle asked for "a little more black" and "less neon or green".
-- Accent: teal `#48C8D0`, only on things you act on or read first. Black type on teal. Red `#C13021` only for overdue
-  or flagged. Yellow `#E5BD13` only on Tier A / Realtor tags and the missing-CD cell.
-- Type: Anton, uppercase, for headlines and panel titles; Nunito Sans for everything else; Mr Dafoe for one script
-  line per screen at most. These are best matches by eye to the site, not confirmed as its exact fonts.
-- Panels: dark frosted glass, 18 px radius, a light top edge, a faint teal glow in the top corners only.
-- Logo: the stacked REV / MORTGAGE mark, white.
+## Colors
 
-The REV Mortgage Design System artifact says Electric Blue and Outfit / Chakra Petch / Poppins. The live site
-disagrees, and the site wins here.
+### Primary
 
-## Rejected, do not bring back
+Teal `#48C8D0`, only on things you act on or read first. Type on teal is black, including the @name tag inside your
+own thread messages (black, bold, underlined).
+
+### Secondary
+
+Red `#C13021` only for overdue or flagged. Yellow `#E5BD13` only on Tier A / Realtor tags and a missing closing
+disclosure.
+
+### Neutral
+
+Near-black ground `#0A0B0B`, a solid black top bar, white ink, grey `#A9ABAE` for secondary text, charcoal `#414042`
+for neutral pills. Kyle asked for "a little more black" and "less neon or green".
+
+### Named Rules
+
+- A flag is never colour alone on a phone: the Morning Report cards spell it out ("Lock expires 12/1/2026").
+
+## Typography
+
+Anton, uppercase, for headlines and panel titles. Nunito Sans for everything else. Mr Dafoe for one script line per
+screen at most. These are best matches by eye to the site, not confirmed as its exact fonts. Small labels are Nunito
+Sans, uppercase, tracked.
+
+## Layout
+
+- Desktop: top bar with logo, tabs, search, bell and the demo role switch; then panels in a two-column grid.
+- Phone (700 px and under): one slim row (logo, search, bell, menu), then the tabs. The role switch, Settings and
+  Sign out live in the menu. Every tab must fit the row without scrolling.
+- Phone tables that matter become stacked cards (processor files, turn times, processors, Morning Report).
+- Phone boards show one stage per screen width with the next one peeking, snap between stages, and carry a row of
+  stage buttons above for jumping.
+- The loan file on a phone has a sticky jump bar: Conditions, Thread, Text to borrower, Agent update, Key dates.
+- Anything tappable is at least 44 px tall on a phone.
+
+## Elevation & Depth
+
+Dark frosted glass panels with a light top edge and a deep, offset drop shadow. A faint teal glow sits on the hero
+panel and primary buttons only. Kyle asked for the glow and the glass; do not strip them as "AI look".
+
+## Shapes
+
+Panels 18 px, cards 12 px, buttons and pills fully round. The eyebrow tag on hero panels is a square teal block.
+
+## Components
+
+### Buttons
+
+Primary is teal with black type. A light sheen sweeps across primary buttons once when a screen opens, then stops
+(Kyle, 2026-11-30: "have it do it once"). Quiet buttons are translucent white with a hairline.
+
+### Cards / Containers
+
+Panels have a title row (Anton title, small teal note, action on the right) and a body. Board cards lift on hover.
+
+### Navigation
+
+Tabs are tracked uppercase with a teal underline on the current one. A loan file always has a Back button that names
+where it returns to, and an X.
+
+### Pop-ups
+
+Tap any person's name anywhere and their card pops up. Close with the X, a tap outside, or Escape. When one opens,
+focus moves into it and the page behind is inert; when it closes, focus returns to what opened it.
+
+## Do's and Don'ts
+
+### Do:
+
+- Give anything meant to be pasted elsewhere (borrower text, agent update, morning report) a Copy button.
+- Give forms that open inline a visible Cancel.
+- Use the company's own milestone names: Processing, Underwriting, Conditional Approval, Resubmittal, Clear To
+  Close, Docs Sent, Sent To Closing, Funded.
+- Keep table rows that open something reachable by keyboard (tabindex, Enter).
+
+### Don't:
 
 - Flat mockups, static option sheets, step-by-step walkthrough screens.
 - The numbered 1 to 9 demo strip ("we don't need those").
 - A heavy teal wash over the whole screen.
 - Reminders as a top tab (it lives in Settings).
 - The client card as its own tab (it is a pop-up from any name).
-
-## Patterns to keep
-
-- Tap any person's name anywhere and their card pops up. Close with the X, a tap outside, or Escape.
-- A loan file always has a Back button that names where it returns to, and an X.
-- Anything meant to be pasted elsewhere (borrower text, agent update, morning report) has a Copy button.
-- Forms that open inline have a visible Cancel.
-- On a phone, tables that matter become stacked cards; wide boards may scroll sideways inside their own panel.
-- Stage names follow the company's own milestones: Processing, Underwriting, Conditional Approval, Resubmittal,
-  Clear To Close, Docs Sent, Sent To Closing, Funded.
-
-## The features Kyle calls the strongest
-
-1. Paste the underwriter's conditional approval and get conditions in plain words, sorted by who owes them.
-2. The thread on the loan file between loan officer and processor, with tagging.
-3. The loan story (income, credit, liabilities, assets, other) the loan officer writes for the handoff.
-4. The manager's Morning Report, replacing a daily emailed spreadsheet.
+- Animations that loop forever on controls.
+- Real names or anything from the production Morning Report.
