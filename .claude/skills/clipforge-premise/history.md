@@ -50,3 +50,14 @@ said, and which file to start from. Where an entry and SKILL.md disagree, SKILL.
   a visible source (Freddie Mac for rates) → to-scale chart → buy-now vs wait table → stamp → punchline →
   a question back to the audience ("Still waiting?"). Round example price ($1,000,000), P&I only, with an
   on-screen "example, not a quote" footer. Spell out any assumption made from a garbled brief in the report.
+
+## Parked premise: the down payment that dropped (Kyle, 2026-11-29)
+
+Cut from the VA loan limit reel so that reel could be about holding more than one VA loan; he wants it as its own
+reel: "another video in the future is a pretty strong message". His story: a veteran he pre-approved keeps his home
+(VA loan) as a rental and buys a multi-unit; about $95,000 down under the 2026 county limit, about $65,000 under 2027,
+$30,000 less. He says the figures are close, not to the dollar. Before scripting, get the inputs from him (price,
+county, entitlement already used) and show the math on screen: by the handbook formula the limit increase alone moves a
+down payment by a quarter of the increase (about $8,500 to $9,800 in Orange and San Diego counties), so the reel has to
+say what else changed. Footage of him saying these lines exists: clip c of `Clipforge/VA county loan limit`, 64.8 to
+81.1 s, and the glass rows and countdown are in `graphics/va-limit/overlay.html` (the full, non-short cut).
