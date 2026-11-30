@@ -94,7 +94,7 @@ button.row:hover{background:var(--sunk)}
 .node.on{background:var(--blue);border-color:var(--blue);box-shadow:0 0 12px rgba(72,200,208,.9)}
 .node.cur{background:#fff;border-color:#fff;animation:pulse 1.7s ease-in-out infinite}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(155,230,234,.35),0 0 20px var(--sky)}50%{box-shadow:0 0 0 9px rgba(155,230,234,.1),0 0 28px var(--sky)}}
-.nlab{position:absolute;top:22px;transform:translateX(-50%);font-size:9.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.nlab{position:absolute;top:22px;transform:translateX(-50%);font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
 .nlab.cur{color:#fff}
 .nlab.first{transform:none}.nlab.last{transform:translateX(-100%)}
 @media (max-width:760px){.nlab{display:none}.nlab.cur{display:block}}
@@ -159,6 +159,10 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--sunk)}
 .bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
 .big{font-family:var(--num);font-weight:800;font-size:64px;line-height:1;letter-spacing:-.02em}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+table.mr th,table.mr td{padding:8px 12px;font-size:12.5px}
+table.mr td.bad{background:rgba(193,48,33,.6);font-weight:800}
+table.mr td.warn{background:rgba(229,189,19,.9);color:#000;font-weight:800}
+tr.grp td{background:rgba(72,200,208,.14);font-family:var(--display);text-transform:uppercase;letter-spacing:.04em;font-size:14px;color:#fff}
 #modal{position:fixed;inset:0;z-index:20;display:none;overflow:auto;background:rgba(0,0,0,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:calc(18px + env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px))}
 #modal.on{display:block}
 .sheet{position:relative;max-width:1020px;margin:0 auto;display:flex;flex-direction:column;gap:14px;animation:in .35s cubic-bezier(.2,.8,.2,1) both}
@@ -220,8 +224,9 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const $=id=>document.getElementById(id);
 const money=n=>"$"+n.toLocaleString("en-US");
 /* ---------- sample data: all invented ---------- */
-const STAGES=["Lead","Pre-Approved","Home Shopping","In Contract","Processing","Underwriting","Conditional Approval","Resubmittal","Clear To Close","Funded"];
-const SHORT={"Conditional Approval":"Cond. Approval"},LAST=STAGES.length-1;
+const STAGES=["Lead","Pre-Approved","Home Shopping","In Contract","Processing","Underwriting","Conditional Approval","Resubmittal","Clear To Close","Docs Sent","Sent To Closing","Funded"];
+const SHORT={"Conditional Approval":"Cond. Approval","Sent To Closing":"To Closing","Home Shopping":"Shopping"},LAST=STAGES.length-1;
+const BALLS=["","","","Kyle","Priya","Underwriter","","Underwriter","Title","Closer","Title","Done"];
 const APPROVAL=`CONDITIONAL APPROVAL - SAMPLE, NOT A REAL LOAN
 001 PTD - ACTIVE DUTY: PROVIDE STATEMENT OF SERVICE SIGNED BY CO/ADJUTANT REFLECTING ETS > 12 MOS AND VALID COE REFLECTING AVAILABLE ENTITLEMENT.
 002 PTD - PROVIDE MOST RECENT CONSECUTIVE BANK STMT, ALL PAGES (INCL. BLANK); SOURCE ANY SINGLE DEPOSIT EXCEEDING 50% OF QUALIFYING INCOME W/ LOE.
@@ -260,7 +265,7 @@ let leads=[{id:"rc",n:"Renee Castillo",sub:"VA · agent referral",chip:"New toda
 const pre=[{id:"ps",n:"Priti Shah",amt:850000,sub:"Conventional",chip:"Wed call",k:"b"},{id:"lb",n:"Luke Brennan",amt:640000,sub:"VA Home Loan",chip:"Wed call",k:"b"}];
 const shop=[{id:"hk",n:"Hana Kim",amt:515000,sub:"FHA · offer out",chip:"Tue update",k:""}];
 const calls=[["TR","Tom Reyes","Realtor · sent you Marcus. <span class='late'>21 days since you talked</span>"],["PS","Priti Shah","Pre-approved $850K · offer went in Saturday"],["MH","Marcus Hale","In contract · one bank statement from clear to close"]];
-const st={role:"lo",view:"today",file:"mh",modal:null,fil:"All",bell:false,newTask:false,lead:false,pasteLead:false,draft:null,ftab:"details",editStory:false,addCond:false,signed:false,editNotes:false,lo:null,intake:false,paste:false,raw:false,called:{}};
+const st={role:"lo",view:"today",file:"mh",modal:null,fil:"All",bell:false,newTask:false,lead:false,pasteLead:false,draft:null,mail:false,mr:{proc:"",lo:"",builder:"",flag:false},ftab:"details",editStory:false,addCond:false,signed:false,editNotes:false,lo:null,intake:false,paste:false,raw:false,called:{}};
 const cnt=f=>[f.conds.filter(c=>c.done).length,f.conds.length];
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),2200)}
 function text(f){const first=f.n.split(" ")[0],mine=f.conds.filter(c=>!c.done&&c.who==="Borrower"),ours=f.conds.filter(c=>!c.done).length-mine.length;
@@ -285,7 +290,7 @@ function loPipe(){const col=(t,xs,sum)=>`<div class="glass col in"><div class="c
   const c=(x)=>`<button class="card" data-person="${x.id}"><b>${esc(x.n)}${x.amt?`<span>${money(x.amt)}</span>`:""}</b><div><span>${esc(x.sub)}</span><span class="pill ${x.k}">${x.chip}</span></div></button>`;
   const fc=k=>{const f=F[k];return`<button class="card" data-person="${k}"><b>${f.n}<span>${money(f.amt)}</span></b><div><span>${STAGES[f.st]}${f.conds.length?` · ${cnt(f)[0]}/${cnt(f)[1]} in`:""}</span><span class="pill ${f.days<10?"b":""}">${f.days}d to close</span></div></button>`};
   return`<section class="glass hero in"><div><span class="eb">Pipeline</span><h1>Lead To <em>Keys.</em></h1><div><span class="script">Every stage</span></div><p class="sub">Every buyer, every stage. Tap anyone to pop up their card.</p></div><button class="btn" data-a="intake2">+ New lead</button></section>
-  <div class="scroll"><div class="board">${col("Lead",leads.map(c))}${col("Pre-Approved",pre.map(c),sum(pre))}${col("Home Shopping",shop.map(c),sum(shop))}${[["In Contract",3,3],["In Process",4,7],["Clear To Close",8,8]].map(([t,lo,hi])=>{const ks=Object.keys(F).filter(k=>F[k].lo==="Kyle Melvin"&&F[k].st>=lo&&F[k].st<=hi);return col(t,ks.map(fc),sum(ks.map(k=>F[k])))}).join("")}</div></div>`}
+  <div class="scroll"><div class="board">${col("Lead",leads.map(c))}${col("Pre-Approved",pre.map(c),sum(pre))}${col("Home Shopping",shop.map(c),sum(shop))}${[["In Contract",3,3],["In Process",4,7],["Clear To Close",8,10]].map(([t,lo,hi])=>{const ks=Object.keys(F).filter(k=>F[k].lo==="Kyle Melvin"&&F[k].st>=lo&&F[k].st<=hi);return col(t,ks.map(fc),sum(ks.map(k=>F[k])))}).join("")}</div></div>`}
 
 /* ---------- shared loan file ---------- */
 function fileView(){const f=F[st.file],[got,tot]=cnt(f),me=st.role==="lo"?"Kyle":"Priya";let shown="";
@@ -293,10 +298,10 @@ function fileView(){const f=F[st.file],[got,tot]=cnt(f),me=st.role==="lo"?"Kyle"
      return g+`<label class="cond ${c.done?"done":""}"><input type="checkbox" data-cond="${i}" ${c.done?"checked":""}><span class="m ${st.raw?"raw":""}">${esc(st.raw?c.raw:c.plain)}</span><span class="pill ${c.who==="Borrower"&&!c.done?"b":""}">${c.who==="Borrower"?f.n.split(" ")[0]:c.who}</span></label>`}).join("")}</div>`
    :`<div class="pb sub">Nothing outstanding yet. Add a condition yourself, or paste the underwriter's approval when it arrives and the checklist builds itself.</div>`;
   return`<section class="glass in"><div class="hero" style="padding-bottom:8px"><div><span class="eb">${STAGES[f.st]} · ${f.prod}</span><h1 style="font-size:clamp(28px,4.4vw,44px)">${f.n}</h1>
-     <div class="facts"><div><span>Loan</span><b style="color:var(--blue)">${money(f.amt)}</b></div><div><span>Property</span><b>${f.addr?esc(f.addr):"Not yet"}</b></div><div><span>Closes</span><b>${f.coe}</b></div><div><span>Agent</span><b>${f.agent}</b></div></div>${P[st.file]?`<button class="btn q" data-person="${st.file}" style="margin-top:14px">Open client card</button>`:""}${f.addr?"":`<form id="addr" class="formrow" style="margin-top:12px;max-width:460px"><label class="f">Property address<input type="text" id="ad-t" placeholder="Street, city" required></label><button class="btn" type="submit">Add</button></form>`}</div>
+     <div class="facts"><div><span>Loan</span><b style="color:var(--blue)">${money(f.amt)}</b></div><div><span>Property</span><b>${f.addr?esc(f.addr):"Not yet"}</b></div><div><span>Closes</span><b>${f.coe}</b></div><div><span>Agent</span>${agentId(f)?`<button data-person="${agentId(f)}" style="font-weight:800;font-size:15px;color:var(--blue);text-decoration:underline;text-underline-offset:3px">${f.agent}</button>`:`<b>${f.agent}</b>`}</div>${f.builder?`<div><span>Builder</span><b>${f.builder}</b></div>`:""}</div>${P[st.file]?`<button class="btn q" data-person="${st.file}" style="margin-top:14px">Open client card</button>`:""}${f.addr?"":`<form id="addr" class="formrow" style="margin-top:12px;max-width:460px"><label class="f">Property address<input type="text" id="ad-t" placeholder="Street, city" required></label><button class="btn" type="submit">Add</button></form>`}</div>
      <div class="clock"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="6"/><circle cx="32" cy="32" r="26" fill="none" stroke="#48C8D0" stroke-width="6" stroke-linecap="round" stroke-dasharray="163.4" stroke-dashoffset="${163.4*(1-f.days/21)}" transform="rotate(-90 32 32)"/></svg><div><b>${f.days}</b><span>days to close</span></div></div></div>
      <div class="pb" style="padding-top:0">${track(f.st)}</div>
-     <div class="ph" style="border-top:1px solid var(--line);border-bottom:0"><span class="sub">Ball is with <b style="color:#fff">${f.ball}</b></span>${f.st<LAST?`<button class="btn" data-a="adv">Move to ${STAGES[f.st+1]} →</button>`:`<span class="pill y">Funded</span>`}</div></section>
+     <div class="ph" style="border-top:1px solid var(--line);border-bottom:0"><span class="sub">Ball is with <b style="color:#fff">${f.ball}</b></span><div style="display:flex;gap:8px;flex-wrap:wrap">${f.st>3?`<button class="btn q" data-a="back">← Back to ${STAGES[f.st-1]}</button>`:""}${f.st<LAST?`<button class="btn" data-a="adv">Move to ${STAGES[f.st+1]} →</button>`:`<span class="pill y">Funded</span>`}</div></div></section>
   ${ftabs(f)}
   ${st.ftab==="story"?storyView(f):`<div class="grid2"><div class="stack">
    ${panel("Conditions",tot?`${got} of ${tot} in`:"",`<div style="display:flex;gap:8px;flex-wrap:wrap">${tot?`<div class="seg"><button data-a="plain" aria-pressed="${!st.raw}">Plain words</button><button data-a="raw" aria-pressed="${st.raw}">Underwriter's</button></div>`:""}<button class="btn q" data-a="addcond">+ Add condition</button><button class="btn q" data-a="paste">Paste approval</button></div>`,
@@ -304,7 +309,7 @@ function fileView(){const f=F[st.file],[got,tot]=cnt(f),me=st.role==="lo"?"Kyle"
    ${tot?panel("Text to "+f.n.split(" ")[0],"Writes itself from what's still owed",`<button class="btn" data-a="copy">Copy</button>`,`<div class="pb msgs"><div class="bub" id="txt">${esc(text(f))}</div></div>`,2):""}
    ${panel("Update for the agent","Writes itself from where the file stands",`<button class="btn" data-a="copyagent">Copy</button>`,`<div class="pb msgs"><div class="bub">${esc(agentText(f))}</div></div>`,3)}
   </div><div class="stack">
-   ${panel("Team","","",`<div class="rows"><div class="row"><span class="av">KM</span><span class="m"><b>Kyle Melvin</b><span>Loan officer</span></span>${f.lo!=="Kyle Melvin"?`<span class="pill">${f.lo}</span>`:""}</div><div class="row"><span class="av">PN</span><span class="m"><b>Priya Nair</b><span>Processor</span></span>${f.st>=4?'<span class="pill b">Has the file</span>':'<button class="btn" data-a="handoff">Hand off</button>'}</div></div>`,2)}
+   ${panel("Team","","",`<div class="rows"><div class="row"><span class="av">KM</span><span class="m"><b>Kyle Melvin</b><span>Loan officer</span></span>${f.lo!=="Kyle Melvin"?`<span class="pill">${f.lo}</span>`:""}</div>${f.partner?`<div class="row"><span class="av">${f.partner.split(" ").map(w=>w[0]).join("")}</span><span class="m"><b>${f.partner}</b><span>Loan partner</span></span></div>`:""}<div class="row"><span class="av">PN</span><span class="m"><b>Priya Nair</b><span>Processor</span></span>${f.st>=4?'<span class="pill b">Has the file</span>':'<button class="btn" data-a="handoff">Hand off</button>'}</div></div>`,2)}
    ${panel("Key dates","","",`<div class="rows">${keyDates(f).map(d=>`<div class="row"><span class="m"><b>${d[0]}</b><span>${d[1]||"Date set from the contract"}</span></span><span class="pill ${d[2]<0?"":d[2]<=3?"r":d[2]<=7?"b":""}">${d[2]<0?"Done":d[2]===0?"Today":d[2]+" days"}</span></div>`).join("")}</div>`,2)}
    ${panel("Thread","Tag a teammate to pass the ball","",`<div class="pb msgs">${f.thread.map(m=>`<div><div class="by">${m[0]}</div><div class="bub ${m[0]===me?"me":""}">${m[1]}</div></div>`).join("")||'<span class="sub">No messages yet.</span>'}<form class="formrow" id="say"><label class="f" style="flex:1 1 180px">Message as ${me}<input type="text" id="say-t" placeholder="@name and what you need"></label><button class="btn" type="submit">Send</button></form></div>`,3)}
   </div></div>`}`}
@@ -358,7 +363,7 @@ function move(id){const a=act(id);if(!a)return;const x=P[id],take=arr=>arr.splic
   else if(a[1]==="contract"){const l=take(shop);F[id]={n:x.n,ini:x.ini,lo:"Kyle Melvin",st:3,amt:l.amt,prod:"Purchase",addr:"",coe:"Dec 21",days:21,agent:"—",ball:"Kyle",conds:[],thread:[]};x.type="In contract";x.loans=[["Purchase · "+money(l.amt),"In contract · closes Dec 21",id]];x.next=["Hand the file to processing","Today"];tasks.push({t:"Hand "+x.n.split(" ")[0]+"'s file to processing",who:"lo",from:"Kyle",due:"Today",person:id})}
   else handoff(id);
   x.hist.unshift(["Nov 30","Stage",a[0]+"."]);toast(a[0])}
-function keyDates(f){return f.dates||[["Appraisal due","",f.days-9],["Contingency removal","",f.days-6],["Closing",f.coe,f.days],["Rate lock expires","",f.days+3]]}
+function keyDates(f){return f.dates||[["Appraisal due","",f.days-9],["Contingency removal","",f.days-6],["Closing",f.coe,f.days],["Rate lock expires","",f.lock??f.days+3]]}
 const TYPES=["All","Lead","Pre-approved","In contract","Past client","Realtor"];
 function clients(){const ks=Object.keys(P).filter(k=>st.fil==="All"||P[k].type===st.fil);
   return`<section class="glass hero in"><div><span class="eb">Clients and realtors</span><h1>Your <em>Book.</em></h1><div><span class="script">Everyone you serve</span></div><p class="sub">Everyone you work with. Tap a name to open the card.</p></div><button class="btn" data-a="intake2">+ New lead</button></section>
@@ -403,7 +408,7 @@ function loBoard(){const name=st.lo,row=LOS.find(r=>r[0]===name),own=name==="Kyl
   const fs=(lo,hi)=>Object.keys(F).filter(k=>F[k].lo===name&&F[k].st>=lo&&F[k].st<=hi).map(fc);
   return`<section class="glass hero in"><div><button class="btn q" data-a="backbranch" style="margin-bottom:12px">← Branch</button><div><span class="eb">Loan officer · last 90 days</span></div><h1>${esc(name)}</h1><p class="sub">${own?"Live pipeline.":"Sample pipeline for the demo."} Tap a file to open it.</p></div>
    <div class="stats"><div class="stat"><b>${row[1]}</b><span>Leads</span></div><div class="stat"><b>${row[4]}</b><span>Closed</span></div><div class="stat"><b class="y">${(100*row[4]/row[1]).toFixed(1)}%</b><span>Lead to close</span></div><div class="stat"><b>${row[5]}</b><span>Calls / week</span></div></div></section>
-  <div class="scroll"><div class="board">${col("Lead",(own?leads:fake(3,"New lead","Day 1")).map(c))}${col("Pre-Approved",(own?pre:fake(2,"Pre-approved","Wed call",520000,3)).map(c))}${col("Home Shopping",(own?shop:fake(1,"Home shopping","Tue update",610000,5)).map(c))}${col("In Contract",fs(3,3))}${col("In Process",fs(4,7))}${col("Clear To Close",fs(8,8))}</div></div>`}
+  <div class="scroll"><div class="board">${col("Lead",(own?leads:fake(3,"New lead","Day 1")).map(c))}${col("Pre-Approved",(own?pre:fake(2,"Pre-approved","Wed call",520000,3)).map(c))}${col("Home Shopping",(own?shop:fake(1,"Home shopping","Tue update",610000,5)).map(c))}${col("In Contract",fs(3,3))}${col("In Process",fs(4,7))}${col("Clear To Close",fs(8,10))}</div></div>`}
 /* ---------- new lead: the pop-up, laid out like Bird Dog's ---------- */
 const SAMPLE_LEAD=`New inquiry from the website\nName: Jordan Avery\nPhone: (619) 555-0184\nEmail: jordan.avery@example.com\nLooking in: Oceanside\nMessage: Active duty Navy, PCS in February. Want to use my VA loan.`;
 const opt=(xs,sel)=>xs.map(x=>`<option ${x===sel?"selected":""}>${x}</option>`).join("");
@@ -426,10 +431,42 @@ function leadForm(){const d=st.draft||{};const v=k=>esc(d[k]||"");
     <label class="f">Personal notes<textarea id="l-pn" placeholder="Family, hobbies, kids' names, branch of service">${v("pn")}</textarea></label>
    </div></div>
    <div class="ph" style="border-top:1px solid var(--line);border-bottom:0;justify-content:flex-end"><span class="sub" style="margin-right:auto">Follow-ups set themselves: day 1, 3 and 7.</span><button class="btn q" type="button" data-a="close">Cancel</button><button class="btn" type="submit">Save</button></div></form></section>`}
+/* ---------- morning report: the production manager's daily sheet, live ---------- */
+const agentId=f=>Object.keys(P).find(k=>P[k].type==="Realtor"&&P[k].n===f.agent);
+Object.assign(F.mh,{partner:"Ana Flores",lock:12,credit:58,sentAgo:11,msAgo:1});Object.assign(F.ba,{partner:"Jo Kim",builder:"Summit Ridge Homes",lock:2,credit:44,cdAgo:4,sentAgo:38,msAgo:2});
+Object.assign(F.mt,{partner:"Jo Kim",lock:20,credit:9,sentAgo:14,msAgo:3});Object.assign(F.cj,{builder:"Lone Oak Builders",lock:40,credit:80,sentAgo:1,msAgo:1});Object.assign(F.ew,{partner:"Ana Flores",lock:25,credit:70,sentAgo:0,msAgo:2});
+const T0=new Date(2026,10,30),dt=n=>{const d=new Date(T0);d.setDate(d.getDate()+n);return(d.getMonth()+1)+"/"+d.getDate()+"/"+d.getFullYear()};
+const GORD=["Docs Sent","Sent To Closing","Clear To Close","2nd Resubmit","Resubmittal","Conditional Approval","Underwriting","Processing"];
+const MRX=[["Avery Collins","Docs Sent",-1,3,12,2,45,"T. Okafor","Ana Flores","","Summit Ridge Homes","Marco Ruiz",40],["Jordan Pike","Docs Sent",0,2,9,0,60,"J. Marsh","Jo Kim","","","Marco Ruiz",33],["Riley Stone","Docs Sent",1,1,6,8,70,"S. Whitaker","Ana Flores","Dee Park","Lone Oak Builders","Priya Nair",28],["Casey Lund","Docs Sent",2,1,5,1,30,"R. Delgado","","","Bluebonnet Homes","Marco Ruiz",52],
+ ["Morgan Tate","Sent To Closing",0,0,10,0,65,"T. Okafor","Jo Kim","","Summit Ridge Homes","Priya Nair",31],["Devon Hart","Sent To Closing",1,2,null,14,50,"J. Marsh","Ana Flores","","Lone Oak Builders","Marco Ruiz",35],["Quinn Mercer","Sent To Closing",3,4,7,10,2,"S. Whitaker","","","","Marco Ruiz",60],
+ ["Harper Doyle","Clear To Close",2,1,8,9,40,"R. Delgado","Jo Kim","","Bluebonnet Homes","Marco Ruiz",25],["Rowan Ellis","Clear To Close",4,2,null,12,55,"T. Okafor","Ana Flores","Dee Park","","Marco Ruiz",22],
+ ["Sage Whitlock","2nd Resubmit",7,3,null,20,33,"J. Marsh","","","Summit Ridge Homes","Marco Ruiz",80],["Emery Vance","Resubmittal",8,1,null,15,48,"S. Whitaker","Jo Kim","","","Marco Ruiz",19],["Finley Cross","Underwriting",16,1,null,30,75,"R. Delgado","","","Lone Oak Builders","Marco Ruiz",9]]
+ .map(r=>({n:r[0],ms:r[1],close:r[2],msAgo:r[3],cdAgo:r[4],lock:r[5],credit:r[6],lo:r[7],p1:r[8],p2:r[9],builder:r[10],proc:r[11],sentAgo:r[12]}));
+const TT=[["Underwriting to decision",1,1.2,3],["Decision to resubmittal",4,5.1,6],["Resubmittal to clear to close",1,0.9,1],["Clear to close to closing",2,2.6,4]];
+function mrAll(){return MRX.concat(Object.keys(F).filter(k=>F[k].st>=4&&F[k].st<LAST).map(k=>{const f=F[k];return{n:f.n,ms:STAGES[f.st],close:f.days,msAgo:f.msAgo??1,cdAgo:f.cdAgo??null,lock:f.lock??f.days+3,credit:f.credit??60,lo:f.lo,p1:f.partner||"",p2:"",builder:f.builder||"",proc:"Priya Nair",sentAgo:f.sentAgo??10,file:k}}))}
+function flags(r){const closing=["Docs Sent","Sent To Closing","Clear To Close"].includes(r.ms);return{late:r.close<0,lock:r.lock<=0||r.lock<r.close,credit:r.credit<r.close,cd:r.cdAgo==null&&(closing||r.close<=3)}}
+const flagList=r=>{const f=flags(r),o=[];if(f.late)o.push("past its estimated closing date");if(f.lock)o.push(r.lock<=0?"lock expires today":"lock expires "+dt(r.lock)+", before closing");if(f.credit)o.push("credit report expires "+dt(r.credit)+", before closing");if(f.cd)o.push("CD not received");return o};
+function mrRows(){const m=st.mr;return mrAll().filter(r=>(!m.proc||r.proc===m.proc)&&(!m.lo||r.lo===m.lo)&&(!m.builder||r.builder===m.builder)&&(!m.flag||flagList(r).length))}
+function morning(){const all=mrAll(),rows=mrRows(),fl=all.filter(r=>flagList(r).length),uniq=k=>[...new Set(all.map(r=>r[k]).filter(Boolean))].sort(),m=st.mr;
+  const sel=(k,l,xs)=>`<label class="f" style="flex:1 1 150px">${l}<select data-mr="${k}"><option value="">All</option>${xs.map(x=>`<option ${m[k]===x?"selected":""}>${x}</option>`).join("")}</select></label>`;
+  const procs=uniq("proc").map(x=>[x,all.filter(r=>r.proc===x).length]),mx=Math.max(...procs.map(x=>x[1]));
+  return`<section class="glass hero in"><div><span class="eb">Morning report · ${dt(0)}</span><h1>Every File, <em>Every Morning.</em></h1><div><span class="script">No spreadsheet</span></div><p class="sub">Built from the pipeline as it stands. Nobody assembles it and nobody emails it around.</p></div>
+   <div class="stats"><div class="stat"><b>${all.length}</b><span>Files in process</span></div><div class="stat"><b>${all.filter(r=>r.close>=0&&r.close<=5).length}</b><span>Closing in 5 days</span></div><div class="stat"><b class="y">${fl.length}</b><span>Need attention</span></div></div></section>
+  <div class="grid2"><div class="stack">${panel("Turn times","Actual against target, business days","",`<div class="scroll"><table><thead><tr><th>Step</th><th class="n">Target</th><th class="n">Actual</th><th class="n">Files over</th><th></th></tr></thead><tbody>${TT.map(t=>`<tr><td><b>${t[0]}</b></td><td class="n">${t[1]}</td><td class="n">${t[2].toFixed(1)}</td><td class="n">${t[3]}</td><td><span class="pill ${t[2]>t[1]?"r":"b"}">${t[2]>t[1]?"Over":"On target"}</span></td></tr>`).join("")}</tbody></table></div>`,1)}</div>
+   <div class="stack">${panel("By processor","Files each one is carrying","",`<div class="pb">${procs.map(x=>bar(x[0],x[1],mx)).join("")}</div>`,2)}</div></div>
+  <section class="glass in" style="--i:3"><div class="ph"><h2>The report<small>${rows.length} of ${all.length} files</small></h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn q" data-a="mrflag" aria-pressed="${m.flag}">${m.flag?"Showing flagged only":"Flagged only"}</button><button class="btn" data-a="mail">Email this report</button></div></div>
+   <div class="pb formrow" style="border-bottom:1px solid var(--line)">${sel("proc","Processor",uniq("proc"))}${sel("lo","Loan officer",uniq("lo"))}${sel("builder","Builder",uniq("builder"))}</div>
+   <div class="scroll"><table class="mr"><thead><tr><th>Est closing</th><th>Borrower</th><th>Milestone date</th><th>CD received</th><th>Lock exp</th><th>Credit exp</th><th>Loan officer</th><th>Loan partner</th><th>Loan partner II</th><th>Processor</th><th>Builder</th><th>Sent to processing</th></tr></thead><tbody>${GORD.map(g=>{const rs=rows.filter(r=>r.ms===g).sort((a,b)=>a.close-b.close);return rs.length?`<tr class="grp"><td colspan="12">${g} · ${rs.length}</td></tr>`+rs.map(r=>{const f=flags(r);return`<tr ${r.file?`class="click" data-file="${r.file}"`:""}><td class="${f.late?"bad":""}">${dt(r.close)}</td><td><b>${r.n}</b></td><td>${dt(-r.msAgo)}</td><td class="${f.cd?"warn":""}">${r.cdAgo==null?(f.cd?"Missing":""):dt(-r.cdAgo)}</td><td class="${f.lock?"bad":""}">${dt(r.lock)}</td><td class="${f.credit?"bad":""}">${dt(r.credit)}</td><td>${r.lo}</td><td>${r.p1}</td><td>${r.p2}</td><td>${r.proc}</td><td>${r.builder}</td><td>${dt(-r.sentAgo)}</td></tr>`}).join(""):""}).join("")||'<tr><td colspan="12" class="sub">No files match those filters.</td></tr>'}</tbody></table></div>
+   <div class="pb foot">Red: lock or credit report expires before closing, or the closing date has passed. Yellow: closing disclosure not received.</div></section>`}
+function mailText(){const all=mrAll(),fl=all.filter(r=>flagList(r).length).sort((a,b)=>a.close-b.close);
+  return`Good morning team,\n\nHere is today's pipeline: ${all.length} files in process, ${all.filter(r=>r.close>=0&&r.close<=5).length} closing in the next 5 days, ${fl.length} that need attention.\n\nBY MILESTONE\n${GORD.map(g=>[g,all.filter(r=>r.ms===g).length]).filter(x=>x[1]).map(x=>x[0]+": "+x[1]).join("\n")}\n\nTURN TIMES (actual vs target, business days)\n${TT.map(t=>`${t[0]}: ${t[2].toFixed(1)} vs ${t[1]}${t[2]>t[1]?" (over, "+t[3]+" files)":""}`).join("\n")}\n\nNEEDS ATTENTION\n${fl.map(r=>`- ${r.n} (${r.lo} / ${r.proc}), closing ${dt(r.close)}: ${flagList(r).join("; ")}`).join("\n")}\n\nThe full report is live in the pipeline.`}
+function mailTable(){return["Est Closing\tBorrower\tLast Finished Milestone\tMilestone Date\tCD Received\tLock Exp\tCredit Exp\tLoan Officer\tLoan Partner\tLoan Partner II\tProcessor\tBuilder\tSent to Processing"].concat(GORD.flatMap(g=>mrAll().filter(r=>r.ms===g).sort((a,b)=>a.close-b.close).map(r=>[dt(r.close),r.n,r.ms,dt(-r.msAgo),r.cdAgo==null?"":dt(-r.cdAgo),dt(r.lock),dt(r.credit),r.lo,r.p1,r.p2,r.proc,r.builder,dt(-r.sentAgo)].join("\t")))).join("\n")}
+function mailView(){return`<section class="glass in"><div class="ph"><h2>Email the morning report</h2></div><div class="pb" style="display:flex;flex-direction:column;gap:12px"><label class="f">To<input type="text" value="Production team" aria-label="To"></label><label class="f">Subject<input type="text" id="ml-s" value="Morning Report ${(T0.getMonth()+1)}.${T0.getDate()}"></label><label class="f">Message<textarea id="ml-b" style="font:inherit;min-height:300px">${esc(mailText())}</textarea></label></div>
+  <div class="ph" style="border-top:1px solid var(--line);border-bottom:0;justify-content:flex-end"><span class="sub" style="margin-right:auto">In the real build this sends from here. For now, copy it into an email.</span><button class="btn q" data-a="copytable">Copy table for Excel</button><button class="btn" data-a="copymail">Copy email</button></div></section>`}
 /* ---------- processor board ---------- */
 function prBoard(){const col=(t,st2)=>{const ks=Object.keys(F).filter(k=>F[k].st===st2);return`<div class="glass col in"><div class="ch">${t}<i>${ks.length}</i><span>${sum(ks.map(k=>F[k]))}</span></div><div class="cb">${ks.map(k=>{const f=F[k],[g,tt]=cnt(f);return`<button class="card" data-file="${k}"><b>${f.n}<span>${f.days}d</span></b><div><span>${f.lo}${tt?` · ${g}/${tt} in`:""}</span><span class="pill ${f.ball==="Priya"?"b":""}">${f.ball}</span></div></button>`}).join("")||'<div class="foot" style="text-align:center;padding:10px 0">Nothing here</div>'}</div></div>`};
   return`<section class="glass hero in"><div><span class="eb">Processing board</span><h1>Contract To <em>Funded.</em></h1><div><span class="script">On the clock</span></div><p class="sub">Every loan officer's files by stage. The tag shows who has the ball.</p></div></section>
-  <div class="scroll"><div class="board">${col("Processing",4)}${col("Underwriting",5)}${col("Cond. Approval",6)}${col("Resubmittal",7)}${col("Clear To Close",8)}</div></div>`}
+  <div class="scroll"><div class="board">${col("Processing",4)}${col("Underwriting",5)}${col("Cond. Approval",6)}${col("Resubmittal",7)}${col("Clear To Close",8)}${col("Docs Sent",9)}${col("To Closing",10)}</div></div>`}
 /* ---------- reminder settings ---------- */
 const RSET=[["Leads","Call on day 1, text on day 3, call on day 7",true],["Pre-approved","Check-in call every Wednesday",true],["Home shopping","Update the buyer's agent every Tuesday",true],["In contract","Status to the buyer and both agents every Tuesday",true],["Conditions","Nudge whoever owes one after 48 hours",true],["Funded","Thank-you card that day, review request on day 7",true],["Past clients","Home anniversary call and an annual mortgage review",true],["Stuck files","Flag a pre-approved buyer with no touch in 14 days",false]];
 function rules(){return`<section class="glass hero in"><div><span class="eb">Reminders</span><h1>Set It <em>Once.</em></h1><div><span class="script">For the whole branch</span></div><p class="sub">These land on each person's day automatically. Nobody creates them by hand.</p></div></section>
@@ -453,13 +490,13 @@ let step=0;
 function render(){
   document.body.classList.toggle("out",!st.signed);
   if(!st.signed){$("view").innerHTML=signin();$("modal").classList.remove("on");$("modal").innerHTML="";return}
-  const tabs=st.role==="lo"?[["today","Today"],["pipe","Pipeline"],["realtors","Realtors"],["clients","Clients"],["rep","Reports"]]:st.role==="mg"?[["branch","Branch"],["rep","Reports"],["rules","Reminders"]]:[["today","Today"],["board","Board"]];
+  const tabs=st.role==="lo"?[["today","Today"],["pipe","Pipeline"],["realtors","Realtors"],["clients","Clients"],["rep","Reports"]]:st.role==="mg"?[["branch","Branch"],["mr","Morning report"],["rep","Reports"],["rules","Reminders"]]:[["today","Today"],["board","Board"]];
   $("nav").innerHTML=tabs.map(([k,l])=>`<button role="tab" data-v="${k}" aria-selected="${st.view===k}">${l}</button>`).join("")+(st.view==="file"?`<button role="tab" aria-selected="true">Loan file</button>`:"");
   document.querySelectorAll("#role button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.r===st.role));
   $("flow").innerHTML=FLOW.map((f,i)=>`<button data-step="${i}" aria-current="${i===step}"><i>${i+1}</i>${f[0]}</button>`).join("");
-  $("view").innerHTML=st.view==="file"?fileView():st.view==="rep"?reports():st.view==="branch"?branch():st.view==="lob"?loBoard():st.view==="rules"?rules():st.view==="board"?prBoard():st.view==="clients"?clients():st.view==="realtors"?realtors():st.role==="pr"?prToday():st.view==="pipe"?loPipe():loToday();
+  $("view").innerHTML=st.view==="file"?fileView():st.view==="rep"?reports():st.view==="branch"?branch():st.view==="lob"?loBoard():st.view==="mr"?morning():st.view==="rules"?rules():st.view==="board"?prBoard():st.view==="clients"?clients():st.view==="realtors"?realtors():st.role==="pr"?prToday():st.view==="pipe"?loPipe():loToday();
   $("bellw").innerHTML=bell();
-  const m=$("modal");m.classList.toggle("on",!!(st.modal||st.lead));m.setAttribute("aria-label",st.lead?"New lead":"Client card");m.innerHTML=st.lead?`<div class="sheet lead"><button class="x" data-a="close" aria-label="Close">×</button>${leadForm()}</div>`:st.modal?`<div class="sheet"><button class="x" data-a="close" aria-label="Close">×</button>${cardView()}</div>`:"";
+  const m=$("modal");m.classList.toggle("on",!!(st.modal||st.lead||st.mail));m.setAttribute("aria-label",st.lead?"New lead":"Client card");m.innerHTML=st.mail?`<div class="sheet lead"><button class="x" data-a="close" aria-label="Close">×</button>${mailView()}</div>`:st.lead?`<div class="sheet lead"><button class="x" data-a="close" aria-label="Close">×</button>${leadForm()}</div>`:st.modal?`<div class="sheet"><button class="x" data-a="close" aria-label="Close">×</button>${cardView()}</div>`:"";
   const cu=$("cu");if(cu){const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/1100),e=1-Math.pow(1-p,4);cu.textContent=money(Math.round(3377000*e));if(p<1&&cu.isConnected)requestAnimationFrame(f)})(t0)}
 }
 function go(i){step=i;const f=FLOW[i];st.role=f[1];st.view=f[2];st.intake=false;st.lead=i===1;st.draft=null;st.pasteLead=false;st.paste=false;if(i===3)st.file="mh";st.modal=i===4?"mh":null;render();window.scrollTo(0,0)}
@@ -481,7 +518,7 @@ document.addEventListener("click",e=>{const t=e.target;
   const s=t.closest("[data-step]");if(s){go(+s.dataset.step);return}
   const v=t.closest("[data-v]");if(v){st.view=v.dataset.v;st.intake=false;st.modal=null;step={pipe:2,clients:2,realtors:5,rep:7,branch:8}[st.view]||0;render();return}
   const pe=t.closest("[data-person]");if(pe){if(!P[pe.dataset.person])return;st.modal=pe.dataset.person;st.editNotes=false;render();$("modal").scrollTop=0;return}
-  if(t.id==="modal"||t.closest('[data-a="close"]')){st.modal=null;st.lead=false;st.pasteLead=false;st.draft=null;render();return}
+  if(t.id==="modal"||t.closest('[data-a="close"]')){st.modal=null;st.lead=false;st.mail=false;st.pasteLead=false;st.draft=null;render();return}
   const fi=t.closest("[data-fil]");if(fi){st.fil=fi.dataset.fil;render();return}
   const tc=t.closest("[data-touch]");if(tc){P[st.modal].hist.unshift(["Nov 30",tc.dataset.touch,"Logged just now."]);render();toast(tc.dataset.touch+" logged");return}
   const cv=t.closest("[data-copyv]");if(cv){try{navigator.clipboard.writeText(cv.dataset.copyv).then(()=>toast("Copied"),()=>toast("Copy is blocked here"))}catch(err){toast("Copy is blocked here")}return}
@@ -497,18 +534,22 @@ document.addEventListener("click",e=>{const t=e.target;
   if(k==="backbranch"){st.view="branch";render();return}
   if(k==="editnotes"){st.editNotes=!st.editNotes;render();return}
   if(k==="editstory"){st.editStory=!st.editStory;render();return}
+  if(k==="mail"){st.mail=true;render();return}
+  if(k==="mrflag"){st.mr.flag=!st.mr.flag;render();return}
+  if(k==="copymail"||k==="copytable"){const x=k==="copymail"?"Subject: "+$("ml-s").value+"\n\n"+$("ml-b").value:mailTable(),ok=k==="copymail"?"Email copied":"Table copied. Paste it into Excel.";try{navigator.clipboard.writeText(x).then(()=>toast(ok),()=>toast("Copy is blocked here"))}catch(err){toast("Copy is blocked here")}return}
   if(k==="addcond"){st.addCond=!st.addCond;st.paste=false;render();const i=$("cd-t");if(i)i.focus();return}
   if(k==="copyagent"){const x=agentText(f);try{navigator.clipboard.writeText(x).then(()=>toast("Agent update copied"),()=>toast("Copy is blocked here"))}catch(err){toast("Copy is blocked here")}return}
   if(k==="paste")st.paste=!st.paste;
   else if(k==="convert"){const p=parse($("ta").value);if(!p.length){toast("No numbered conditions found");return}f.conds=f.conds.filter(c=>c.manual).concat(p);sortConds(f);f.st=Math.max(f.st,6);f.ball=f.n.split(" ")[0];st.paste=false;st.raw=false;toast(p.length+" conditions, in plain words")}
   else if(k==="plain")st.raw=false;else if(k==="raw")st.raw=true;
-  else if(k==="adv"){f.st++;f.ball=["","","","Kyle","Priya","Underwriter",f.n.split(" ")[0],"Underwriter","Title","Done"][f.st]||f.ball;toast("Moved to "+STAGES[f.st])}
+  else if(k==="adv"||k==="back"){f.st+=k==="adv"?1:-1;f.ball=BALLS[f.st]||f.n.split(" ")[0];if(P[st.file])P[st.file].hist.unshift(["Nov 30","Stage",(k==="adv"?"Moved to ":"Moved back to ")+STAGES[f.st]+"."]);toast((k==="adv"?"Moved to ":"Moved back to ")+STAGES[f.st])}
   else if(k==="handoff"){handoff(st.file);toast("Handed off to Priya")}
   else if(k==="newtask")st.newTask=!st.newTask;
   else if(k==="copy"){const x=text(f);try{navigator.clipboard.writeText(x).then(()=>toast("Text copied"),()=>toast("Copy is blocked here"))}catch(err){toast("Copy is blocked here")}return}
   render()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&(st.modal||st.lead)){st.modal=null;st.lead=false;st.pasteLead=false;st.draft=null;render()}});
-document.addEventListener("change",e=>{const du=e.target.closest("[data-due]");if(du){DUE[du.dataset.due]=+du.value;toast("Tier "+du.dataset.due+": every "+du.value+" days");return}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&(st.modal||st.lead||st.mail)){st.modal=null;st.lead=false;st.mail=false;st.pasteLead=false;st.draft=null;render()}});
+document.addEventListener("change",e=>{const mrs=e.target.closest("[data-mr]");if(mrs){st.mr[mrs.dataset.mr]=mrs.value;render();return}
+  const du=e.target.closest("[data-due]");if(du){DUE[du.dataset.due]=+du.value;toast("Tier "+du.dataset.due+": every "+du.value+" days");return}
   const c=e.target.closest("[data-cond]");if(c){F[st.file].conds[+c.dataset.cond].done=c.checked;render()}});
 document.addEventListener("submit",e=>{e.preventDefault();
   if(e.target.id==="signin"){st.signed=true;st.role="lo";st.view="today";step=0;render();toast("Signed in as Kyle");return}
