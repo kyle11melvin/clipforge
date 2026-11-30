@@ -142,3 +142,11 @@ said, and which file to start from. Where an entry and SKILL.md disagree, SKILL.
   story needs and get them all from ChatGPT in one message **before** building the cut.
   Full-size Canva images come out through a scratch design + `export-design` (log 2026-11-16). When two chats are on
   the same job, find the other with `list_sessions`, read its page, and merge into one cut rather than showing two.
+
+## Harbor holidays (2026-11-29) — `graphics/holiday-harbor/`
+  His phone clip of the `#HAPPYHARBORDAYS` letters; brief was "be creative, use Runway to make this a cool shot".
+  Looks-like / feels-like: real dusk walk-past, then his own whip pan dissolves into a Runway snow-night edit of the
+  wide pass. Aleph 2.0 rewrote the sign's letters (216 credits lost); `flux-video-edit` kept them for 22. Read every
+  letter of real signage on a contact sheet before building on a generated shot. Verdict: not in yet.
+  **Round 2:** "That's good", then cut the real first scene and all the text: he wanted the shot alone (6.5 s).
+  "Make this a cool shot" means the shot, not a meme format around it.
