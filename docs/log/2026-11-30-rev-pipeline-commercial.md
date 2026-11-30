@@ -36,3 +36,14 @@ intake, pre-approval, home shopping, in contract (show a contract), the processo
 - Music: Runway, instrumental, 12 credits (42 s came back for a 34 s ask; the first 33.5 s is used with a fade).
   Bed gain 0.5 under the effects. Final mean -15.5 dB, max -2.0 dB. Not heard by Claude.
 - `make-sfx.sh` rebuilds the synthesised phone ring and trimmed typing sound (`*.mp3` is ignored).
+
+## Cut 3, same day
+
+Kyle on cut 2: "That's good." He wanted more clarity on the conditional approval: how garbage it is as the underwriter
+sends it, then the clean terms the loan officer and processor both read "without them having to do anything... that's
+the best part." The conditions beat is now two beats (22.2 to 29.2 s), and the film is 37.3 s.
+
+- "The Underwriter Sends This." A pale sheet of seven made-up conditions in underwriter shorthand creeps upward under
+  a red "As the underwriter wrote it" chip, then a blue scan line runs down it.
+- "You Both Get This." Four plain rows sorted by who owes them, "and three more, written the same way", then three
+  chips: loan officer sees it, processor sees it, borrower gets the list. Sub line: "Nobody retyped a thing."
