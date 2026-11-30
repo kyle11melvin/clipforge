@@ -102,3 +102,20 @@ Kyle on the ticking-and-cheer mix: "the most annoying sounds of the entire world
 video... all the sounds aren't bad." Ticking and cheer removed, the synthesised ring replaced by 1.25 s of a soft
 Runway marimba ringtone (2 credits, 283 left), the bell stings dropped an octave with fewer overtones and a slower
 attack. Six cues in all. Lesson: repeating sounds (ticks, pops on every card) are what he hears as annoying.
+
+## Cut 7: rebuilt as a commercial
+
+Kyle on the quiet cut: "too choppy... too smooth... too boring", "make this a new commercial that I can sell to Rev
+Mortgage", "act like you're a marketing genius", and mid-build: "the pictures are boring".
+
+- Structure: hook ("Every Loan. One Screen."), the story, a three-beat promise ("No Retyping. No Chasing. No
+  Surprises."), Clear To Close, Funded, keys, and a close with a call to action ("Let's Build It", "Built by a REV
+  loan officer").
+- Cut to music: a 34 s stomp-and-clap track from Runway (12 credits) measured at exactly 120 BPM with beats on the
+  grid, so one bar is 2 s. `MAP` at the end of the comp remaps output time to the old source timeline, one story beat
+  per bar (two bars for the plain-words conditions). The track's first 8 s are much quieter than the rest (about
+  -28 dB against -16 dB), so the mix lifts them by about 7 dB.
+- Pictures: a full-bleed photo behind every beat with a slow push in and a dark wash (six new Runway stills, 24
+  credits: the agent on the phone, intake, the approved couple, signing, the processor, the underwriter), with the
+  panels as frosted glass on top (`backdrop-filter`).
+- Sound on top of the track: ringtone, ding, "yes", the climb. Credits left: 247 of 320.
