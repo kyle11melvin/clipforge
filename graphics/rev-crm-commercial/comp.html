@@ -1,8 +1,9 @@
 <!doctype html>
 <html><head><meta charset="utf-8">
-<!-- REV pipeline concept commercial, 1920x1080, 46 s. Every name and number is made up.
-     Contract: window.seek(t) draws any frame; no CSS animation. window.CUES lists the sound cues
-     (collected from data-pop elements plus the explicit list at the bottom) for assemble.py. -->
+<!-- REV pipeline concept commercial, cut 3 (2026-11-30), 1920x1080, 33.5 s. Every name and number is made up.
+     Kyle: "way too slow... agent calls, the phone is ringing, answer it, lead comes in, intake, pre-approval,
+     home shopping, move it through the stages, with the pops". One beat every two to three seconds.
+     Contract: window.seek(t) draws any frame; no CSS animation. window.CUES is the sound list for assemble.mjs. -->
 <style>
 @font-face{font-family:Outfit;font-weight:700;src:url(fonts/outfit-latin-700-normal.woff2)}
 @font-face{font-family:Outfit;font-weight:800;src:url(fonts/outfit-latin-800-normal.woff2)}
@@ -13,140 +14,165 @@
 @font-face{font-family:Poppins;font-weight:700;src:url(fonts/poppins-latin-700-normal.woff2)}
 :root{--blue:#25A2CE;--sky:#7FD6F2;--yel:#E5BD13;--red:#C13021;--mut:#A3A5A8}
 *{box-sizing:border-box}
-html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#0B0C0B;color:#fff;font-family:Poppins;font-weight:400}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#131413;color:#fff;font-family:Poppins;font-weight:600}
 #bg{position:absolute;inset:0}
 #bg i{position:absolute;border-radius:50%}
 #g1{width:1300px;height:1300px;left:-420px;top:-620px;background:radial-gradient(closest-side,rgba(37,162,206,.55),rgba(37,162,206,0))}
 #g2{width:1100px;height:1100px;right:-380px;top:-420px;background:radial-gradient(closest-side,rgba(15,95,125,.7),rgba(15,95,125,0))}
-#g3{width:900px;height:900px;left:620px;top:520px;background:radial-gradient(closest-side,rgba(229,189,19,.16),rgba(229,189,19,0))}
+#g3{width:900px;height:900px;left:620px;top:520px;background:radial-gradient(closest-side,rgba(229,189,19,0),rgba(229,189,19,0))}
 #chrome{position:absolute;left:120px;right:120px;top:64px;display:flex;justify-content:space-between;align-items:center;opacity:0}
-#chrome svg{height:20px;width:auto;color:#fff;display:block}
+#chrome svg{height:36px;width:auto;color:#fff;display:block}
 #chrome .l{display:flex;gap:22px;align-items:center;font:600 16px Poppins;letter-spacing:.24em;text-transform:uppercase;color:var(--sky)}
 #chrome .r{font:500 16px Poppins;color:var(--mut);letter-spacing:.08em}
 .scene{position:absolute;inset:0;opacity:0}
-.left{position:absolute;left:120px;top:0;bottom:0;width:800px;display:flex;flex-direction:column;justify-content:center;gap:28px}
+.left{position:absolute;left:120px;top:0;bottom:0;width:820px;display:flex;flex-direction:column;justify-content:center;gap:24px}
 .right{position:absolute;left:1000px;right:120px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;gap:22px}
-.eb{font:600 22px Poppins;letter-spacing:.24em;text-transform:uppercase;color:var(--sky)}
-.eb b{color:#fff;font-weight:700;margin-right:14px}
-.hl{font:800 104px/1.0 Outfit;letter-spacing:-.035em;margin:0}
+.eb{align-self:flex-start;display:inline-block;font:700 22px Poppins;letter-spacing:.02em;padding:8px 18px;background:var(--blue);color:#000}
+.left .hl::after{content:"";display:block;width:140px;height:8px;background:var(--blue);margin-top:34px}
+
+.eb b{font-weight:700;margin-right:12px}
+.hl{font:700 100px/1.02 Outfit;letter-spacing:-.02em;margin:0}
 .hl .w{display:inline-block;white-space:pre}
 .hl em{font-style:normal;color:var(--blue)}
-.sub{font:400 30px/1.4 Poppins;color:var(--mut);max-width:720px;text-wrap:balance}
-.glass{background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.13);border-radius:34px;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.09),0 50px 90px -40px rgba(0,0,0,.95)}
-.lab{font:600 17px Poppins;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.sub{font:700 27px/1.4 Poppins;color:#E4E5E6;max-width:720px;text-wrap:balance}
+.glass{background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.13);border-radius:14px;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.09),0 50px 90px -40px rgba(0,0,0,.95)}
+.lab{font:700 17px Poppins;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
 .h3{font:600 30px Chakra;display:flex;justify-content:space-between;align-items:baseline}
 .h3 span{font:600 17px Poppins;letter-spacing:.14em;text-transform:uppercase;color:var(--sky)}
-.pill{display:inline-flex;align-items:center;gap:10px;font:600 20px Poppins;border-radius:999px;padding:10px 22px;border:1.5px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:10px;font:600 20px Poppins;border-radius:999px;padding:10px 22px;border:0;background:#414042;color:#fff;font-weight:700;white-space:nowrap}
 .pill.b{background:var(--blue);border-color:var(--blue);color:#000}
-.pill.y{border-color:rgba(229,189,19,.6);color:var(--yel)}
+.pill.y{background:var(--yel);color:#000}
 .av{flex:none;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font:700 24px Poppins;background:#0D1012;border:3px solid var(--blue);box-shadow:0 0 28px rgba(37,162,206,.6)}
 .btn{font:700 22px Poppins;color:#000;background:var(--blue);border-radius:999px;padding:14px 34px;box-shadow:0 14px 34px -8px rgba(37,162,206,.9);white-space:nowrap}
 .btn.done{background:none;color:var(--sky);box-shadow:none;padding:14px 8px}
 .row{display:flex;align-items:center;gap:22px;padding:22px 26px}
 .row .t{flex:1;min-width:0}
-.row .t b{display:block;font:600 27px Poppins}
-.row .t span{display:block;font:400 20px Poppins;color:var(--mut);margin-top:2px}
+.row .t b{display:block;font:600 28px Chakra}
+.row .t span{display:block;font:600 19px Poppins;color:var(--mut);margin-top:2px}
 .ck{flex:none;width:40px;height:40px;border-radius:50%;border:3px solid rgba(255,255,255,.3);display:grid;place-items:center;font:700 22px Poppins;color:#000}
 .ck.on{background:var(--sky);border-color:var(--sky);box-shadow:0 0 22px rgba(127,214,242,.8)}
-.num{font-family:Outfit;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.num{font-family:Outfit;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .spark{position:absolute;width:12px;height:12px;border-radius:50%;opacity:0}
+.sub2{position:absolute;inset:0;opacity:0}
+.sub2 .left{top:330px;bottom:70px}
+.sub2 .right{top:330px;bottom:70px}
+#track{position:absolute;left:150px;right:150px;top:236px;height:8px;border-radius:8px;background:rgba(255,255,255,.12)}
+#tfill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:8px;background:var(--blue);box-shadow:0 0 22px rgba(37,162,206,.9)}
+.node{position:absolute;top:-8px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#131413;border:4px solid rgba(255,255,255,.28)}
+.node.on{border-color:var(--blue);background:var(--blue)}
+.nlab{position:absolute;top:34px;width:220px;margin-left:-110px;text-align:center;font:700 16px Poppins;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.nlab.on{color:#fff}
+#rider{position:absolute;top:-92px;display:flex;align-items:center;gap:12px;padding:8px 22px 8px 8px;border-radius:999px;background:#0D1012;border:3px solid var(--blue);box-shadow:0 0 34px rgba(37,162,206,.75);white-space:nowrap;font:600 22px Chakra}
+#rider .av{width:46px;height:46px;font-size:16px;box-shadow:none;border-width:2px}
+.ring{position:absolute;left:50%;top:50%;border-radius:50%;border:3px solid var(--blue)}
+.who{position:absolute;top:26px;width:170px;text-align:center}
+.who .av,.who img{display:block;margin:0 auto 8px;width:100px;height:100px;border-radius:50%}
+.who .av{font-size:30px;display:grid}
+.who img{object-fit:cover;border:3px solid var(--blue);box-shadow:0 0 28px rgba(37,162,206,.6)}
+.wn{font:600 22px Chakra}
+.hl2{position:absolute;left:230px;right:230px;top:76px;height:6px;background:rgba(255,255,255,.14)}
+.hfill{height:100%;width:0;background:var(--blue);box-shadow:0 0 16px rgba(37,162,206,.9)}
+.mini{position:absolute;top:-42px;left:0;margin-left:-29px;width:58px;height:74px;background:#fff;box-shadow:0 12px 30px rgba(0,0,0,.7);opacity:0}
+.mini::before{content:"";position:absolute;left:9px;right:9px;top:12px;height:5px;background:#000;box-shadow:0 12px 0 #C9CBCC,0 22px 0 #C9CBCC,0 32px 0 #C9CBCC,0 42px 0 #C9CBCC}
+.hchip{position:absolute;right:22px;top:14px;font-size:16px;padding:6px 14px;opacity:0}
+.paper{position:relative;flex:none;width:330px;height:430px;background:#fff;color:#000;padding:28px 26px;box-shadow:0 34px 70px -20px rgba(0,0,0,.95)}
+.paper h5{font:700 15px/1.25 Poppins;letter-spacing:.05em;margin:0 0 6px;text-transform:uppercase}
+.paper .ln{height:7px;background:#D6D8D9;margin-top:13px}
+.paper .sig{position:absolute;left:26px;right:26px;bottom:44px;height:74px;border-bottom:2px solid #000}
+.paper .sig span{position:absolute;left:0;bottom:-24px;font:700 11px Poppins;letter-spacing:.08em;text-transform:uppercase;color:#414042}
+.stepn{flex:none;width:52px;height:52px;border-radius:50%;background:var(--blue);color:#000;display:grid;place-items:center;font:700 24px Poppins}
+.stepn.y{background:var(--yel)}
 </style></head><body>
-<div id="bg"><i id="g1"></i><i id="g2"></i><i id="g3"></i></div>
-<div id="chrome"><div class="l"><svg version="1.0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1905.000000 134.000000" role="img" preserveAspectRatio="xMidYMid meet"><g transform="translate(0.000000,134.000000) scale(0.100000,-0.100000)" fill="currentColor" stroke="none"><path d="M12 1328 c-17 -17 -17 -1299 0 -1316 17 -17 349 -17 366 0 9 9 12 69 12 210 l0 198 134 0 134 0 176 -205 c102 -119 186 -207 199 -210 12 -3 114 -4 227 -3 173 3 205 5 207 18 2 8 -81 105 -183 215 l-186 200 64 8 c78 9 160 48 193 91 55 72 59 101 60 366 l0 245 -29 58 c-33 68 -88 109 -167 126 -74 16 -1191 15 -1207 -1z m1000 -328 c17 -21 19 -36 16 -127 -2 -82 -7 -106 -21 -120 -16 -16 -45 -18 -317 -21 l-300 -3 0 151 0 151 301 -3 301 -3 20 -25z M1752 1328 c-17 -17 -17 -1299 0 -1316 9 -9 169 -12 659 -12 356 0 654 3 663 6 24 9 24 289 0 298 -9 3 -225 6 -480 6 l-464 0 0 110 0 110 393 0 c215 0 398 4 405 8 9 7 12 42 10 143 l-3 134 -402 3 -403 2 0 105 0 105 464 0 c255 0 471 3 480 6 24 9 24 289 0 298 -9 3 -307 6 -663 6 -490 0 -650 -3 -659 -12z M3296 1325 c-6 -17 488 -1280 512 -1307 14 -16 40 -18 268 -18 252 0 254 0 268 22 29 45 515 1288 510 1303 -5 13 -34 15 -186 15 -99 0 -187 -4 -197 -9 -11 -7 -80 -181 -202 -515 -101 -277 -187 -499 -190 -493 -4 7 -84 226 -179 487 -178 492 -186 510 -204 522 -6 4 -97 8 -202 8 -161 0 -193 -2 -198 -15z M5825 1328 c-3 -7 -4 -308 -3 -668 l3 -655 80 0 80 0 5 587 5 588 264 -568 c145 -312 270 -577 277 -589 13 -21 22 -23 109 -23 84 0 95 2 108 21 8 11 134 275 278 586 l264 566 3 -573 c1 -413 5 -577 14 -587 8 -10 32 -13 87 -11 l76 3 0 665 0 665 -137 3 c-133 2 -138 2 -151 -20 -8 -13 -131 -278 -273 -591 -142 -312 -261 -567 -264 -567 -3 0 -122 255 -264 568 -142 312 -265 577 -273 590 -13 21 -19 22 -149 22 -98 0 -136 -3 -139 -12z M8117 1329 c-87 -21 -137 -60 -178 -139 l-24 -45 0 -475 0 -475 27 -50 c32 -62 59 -88 123 -117 50 -23 51 -23 510 -23 l460 0 53 24 c57 26 102 71 129 129 16 33 18 84 21 481 2 301 -1 461 -8 497 -16 76 -61 132 -135 169 l-60 30 -440 2 c-242 1 -457 -3 -478 -8z m881 -162 c61 -33 62 -42 62 -497 0 -455 -1 -464 -62 -497 -30 -17 -65 -18 -423 -18 -358 0 -393 1 -423 18 -61 33 -62 42 -62 497 0 442 2 464 52 491 45 24 96 27 458 26 332 -2 368 -4 398 -20z M9675 1328 c-3 -7 -4 -308 -3 -668 l3 -655 73 -3 c46 -2 79 2 88 9 11 9 14 57 14 250 l0 239 228 0 229 0 247 -250 247 -250 95 0 c74 0 96 3 100 15 4 10 -72 91 -231 247 l-238 233 106 7 c169 10 232 39 282 129 l30 54 3 212 c4 238 -4 290 -57 354 -17 20 -52 47 -78 60 l-48 24 -543 3 c-436 2 -543 0 -547 -10z m1004 -151 c78 -21 85 -40 89 -242 4 -197 -4 -231 -60 -262 -30 -16 -69 -18 -445 -21 l-413 -3 0 270 0 271 393 -1 c265 0 406 -4 436 -12z M11224 1326 c-3 -7 -4 -40 -2 -72 l3 -59 268 -3 267 -2 0 -589 c0 -528 2 -589 16 -595 28 -11 140 -6 152 6 9 9 12 155 12 595 l0 583 268 2 267 3 0 70 0 70 -623 3 c-520 2 -623 0 -628 -12z M12987 1329 c-87 -21 -137 -60 -178 -139 l-24 -45 0 -470 0 -470 30 -60 c36 -72 97 -118 179 -135 36 -7 193 -10 478 -8 l423 3 54 24 c65 30 105 81 121 154 7 33 10 138 8 282 l-3 230 -310 0 -310 0 0 -70 0 -70 228 -3 228 -2 -3 -159 c-3 -144 -5 -162 -24 -188 -38 -51 -65 -54 -459 -51 -407 3 -423 6 -450 72 -22 51 -22 840 -1 891 29 68 39 70 431 73 193 2 369 1 393 -3 27 -4 55 -17 75 -35 29 -25 32 -34 35 -101 2 -41 9 -80 14 -86 12 -15 125 -18 147 -4 11 7 13 31 9 112 -7 148 -33 195 -133 241 -49 23 -55 23 -485 25 -239 1 -452 -3 -473 -8z M14966 1318 c-8 -13 -155 -310 -326 -661 -200 -410 -309 -642 -303 -648 6 -6 45 -9 89 -7 90 3 71 -17 165 180 l60 128 427 -1 427 0 75 -152 75 -152 83 -3 c64 -2 84 0 88 11 5 15 -606 1277 -634 1310 -12 14 -32 17 -113 17 -91 0 -100 -2 -113 -22z m292 -498 l170 -355 -346 -3 c-190 -1 -347 0 -350 2 -2 3 74 167 169 365 96 198 177 357 181 353 3 -4 83 -167 176 -362z M16297 1329 c-87 -21 -137 -60 -178 -139 l-24 -45 0 -470 0 -470 30 -60 c36 -72 97 -118 179 -135 36 -7 193 -10 478 -8 l423 3 54 24 c65 30 105 81 121 154 7 33 10 138 8 282 l-3 230 -310 0 -310 0 0 -70 0 -70 228 -3 228 -2 -3 -159 c-3 -144 -5 -162 -24 -188 -38 -51 -65 -54 -459 -51 -407 3 -423 6 -450 72 -22 51 -22 840 -1 891 29 68 39 70 431 73 193 2 369 1 393 -3 27 -4 55 -17 75 -35 29 -25 32 -34 35 -101 2 -41 9 -80 14 -86 12 -15 125 -18 147 -4 11 7 13 31 9 112 -7 148 -33 195 -133 241 -49 23 -55 23 -485 25 -239 1 -452 -3 -473 -8z M17825 1328 c-3 -7 -4 -308 -3 -668 l3 -655 610 0 610 0 0 70 0 70 -522 3 -523 2 0 225 0 225 439 0 c366 0 440 2 450 14 7 9 11 38 9 73 l-3 58 -447 3 -448 2 0 220 0 220 523 2 522 3 0 70 0 70 -608 3 c-481 2 -609 0 -612 -10z"></path></g></svg><span>Pipeline</span></div><div class="r">Concept · sample data</div></div>
+<div id="bg"><i id="g1"></i><i id="g2"></i></div>
+<div id="chrome"><div class="l"><svg version="1.0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2068.000000 294.000000" role="img" preserveAspectRatio="xMidYMid meet"><g transform="translate(0.000000,294.000000) scale(0.100000,-0.100000)" fill="currentColor" stroke="none"><path d="M3400 1475 l0 -1465 703 0 c386 0 1009 -3 1385 -7 l682 -6 0 221 0 222 -1127 2 -1128 3 -3 413 -2 412 970 -2 970 -3 0 218 0 217 -638 0 c-351 0 -788 3 -970 7 l-332 6 0 394 0 393 1130 0 1130 0 0 213 0 214 -722 6 c-397 4 -1020 7 -1385 7 l-663 0 0 -1465z M6520 2936 c0 -4 1038 -1977 1043 -1982 1 -2 61 108 132 244 71 136 306 582 522 992 l393 745 -243 3 c-213 2 -243 0 -254 -14 -6 -9 -132 -247 -279 -530 -147 -283 -270 -512 -273 -508 -3 3 -128 240 -278 527 l-271 522 -246 3 c-135 1 -246 1 -246 -2z M9086 2913 c-7 -16 -228 -449 -491 -963 -262 -514 -484 -948 -492 -964 l-15 -28 -80 131 -81 131 -125 -237 c-69 -131 -125 -242 -125 -248 0 -9 338 -652 370 -704 15 -23 22 -11 217 375 111 219 440 849 730 1398 290 550 543 1030 562 1068 l34 68 -245 0 -244 0 -15 -27z M0 1465 l0 -1465 265 0 265 0 2 523 3 522 445 0 445 0 485 -522 485 -523 349 0 348 0 -289 298 c-159 163 -390 401 -513 527 l-223 230 164 7 c201 8 290 26 395 77 101 50 171 122 219 224 61 127 65 163 65 640 0 479 -4 514 -67 644 -61 125 -163 205 -325 255 l-73 23 -1222 3 -1223 3 0 -1466z m2109 1025 c200 -16 259 -65 283 -231 13 -98 5 -560 -12 -614 -26 -87 -86 -134 -195 -154 -39 -7 -323 -11 -857 -11 l-798 0 0 503 c0 277 3 507 7 510 10 11 1444 8 1572 -3z M7545 2880 l-17 -50 -56 0 -56 0 42 -31 c47 -34 48 -39 27 -98 -8 -22 -12 -41 -8 -41 3 0 23 14 45 31 l39 32 45 -32 c49 -36 51 -33 29 29 -8 24 -14 44 -13 45 2 1 23 16 47 34 l44 31 -56 0 -55 0 -17 50 c-9 28 -18 50 -20 50 -2 0 -11 -22 -20 -50z M10045 2068 c-3 -7 -4 -251 -3 -543 l3 -530 85 0 85 0 5 455 c5 427 6 453 21 420 9 -19 96 -222 194 -450 98 -228 183 -418 189 -422 6 -4 54 -8 106 -8 52 0 100 4 106 8 6 4 88 187 182 407 94 220 181 423 194 450 l23 50 5 -455 5 -455 90 0 90 0 0 540 0 540 -152 3 c-149 2 -152 2 -166 -20 -8 -13 -94 -215 -193 -450 -98 -235 -181 -424 -185 -420 -3 4 -79 182 -168 396 -90 214 -173 414 -186 443 l-24 53 -151 0 c-111 0 -152 -3 -155 -12z M11883 2070 c-75 -18 -132 -73 -153 -149 -14 -50 -13 -724 1 -776 15 -55 52 -101 102 -128 41 -21 51 -22 412 -25 417 -4 450 -1 513 54 69 58 72 82 72 489 0 406 -4 431 -71 488 -22 19 -60 40 -84 46 -50 13 -740 14 -792 1z m680 -161 c71 -19 72 -24 72 -374 0 -350 -1 -355 -72 -374 -50 -14 -526 -14 -576 0 -71 19 -72 24 -72 374 0 346 2 355 68 374 45 13 533 13 580 0z M13132 1538 l3 -543 90 0 90 0 3 193 2 192 164 0 163 0 183 -195 182 -195 109 0 c97 0 109 2 109 18 0 9 -79 96 -175 192 -96 96 -175 178 -175 182 0 5 35 8 78 8 116 1 181 37 217 122 12 29 15 78 15 223 0 202 -6 234 -58 288 -51 54 -84 57 -564 57 l-438 0 2 -542z m808 369 c19 -7 40 -23 47 -37 15 -30 18 -237 3 -275 -19 -50 -51 -55 -375 -55 l-295 0 0 190 0 190 293 -1 c199 0 303 -4 327 -12z M14372 2068 c-13 -13 -16 -116 -4 -135 6 -9 65 -13 217 -15 l210 -3 5 -460 5 -460 90 0 90 0 3 462 2 463 213 2 212 3 0 75 0 75 -515 3 c-393 2 -519 -1 -528 -10z M15793 2070 c-75 -18 -132 -73 -153 -149 -14 -50 -13 -724 1 -776 15 -55 52 -101 102 -128 41 -22 47 -22 442 -22 359 0 403 2 431 17 39 21 82 71 92 106 4 15 7 124 7 242 l0 215 -260 0 -260 0 0 -75 0 -75 168 -3 167 -2 0 -105 c0 -95 -2 -106 -24 -132 l-24 -28 -271 -3 c-297 -3 -340 2 -369 45 -15 24 -17 59 -17 338 0 350 1 355 72 374 51 15 540 14 581 0 36 -12 43 -26 51 -99 l6 -55 90 0 90 0 0 85 c0 105 -7 130 -46 175 -54 61 -85 65 -488 64 -196 -1 -370 -4 -388 -9z M17364 2072 c-19 -12 -505 -1065 -496 -1074 5 -5 49 -8 98 -6 l89 3 25 50 c14 28 38 78 53 113 l28 62 320 0 320 0 54 -115 54 -115 95 0 c52 0 97 4 101 9 6 11 -481 1062 -498 1073 -15 10 -229 10 -243 0z m122 -690 c-131 -1 -241 0 -244 2 -4 4 74 182 200 456 l39 85 123 -270 122 -270 -240 -3z M18433 2070 c-75 -18 -132 -73 -153 -149 -14 -50 -13 -724 1 -776 15 -55 52 -101 102 -128 41 -22 47 -22 442 -22 359 0 403 2 431 17 39 21 82 71 92 106 4 15 7 124 7 242 l0 215 -260 0 -260 0 0 -75 0 -75 168 -3 167 -2 0 -105 c0 -95 -2 -106 -24 -132 l-24 -28 -271 -3 c-297 -3 -340 2 -369 45 -15 24 -17 59 -17 338 0 350 1 355 72 374 51 15 540 14 581 0 36 -12 43 -26 51 -99 l6 -55 90 0 90 0 0 85 c0 105 -7 130 -46 175 -54 61 -85 65 -488 64 -196 -1 -370 -4 -388 -9z M19660 1535 l0 -545 508 2 507 3 0 75 0 75 -412 3 -413 2 0 155 0 155 353 2 352 3 0 75 0 75 -352 3 -353 2 0 150 0 150 413 2 412 3 0 75 0 75 -507 3 -508 2 0 -545z"></path></g></svg></div><div class="r">Pipeline · concept, sample data</div></div>
 
-<!-- S0 open -->
-<div class="scene" id="s0">
-  <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:54px">
-    <div id="s0logo" style="width:1040px;color:#fff"><svg version="1.0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1905.000000 134.000000" role="img" preserveAspectRatio="xMidYMid meet"><g transform="translate(0.000000,134.000000) scale(0.100000,-0.100000)" fill="currentColor" stroke="none"><path d="M12 1328 c-17 -17 -17 -1299 0 -1316 17 -17 349 -17 366 0 9 9 12 69 12 210 l0 198 134 0 134 0 176 -205 c102 -119 186 -207 199 -210 12 -3 114 -4 227 -3 173 3 205 5 207 18 2 8 -81 105 -183 215 l-186 200 64 8 c78 9 160 48 193 91 55 72 59 101 60 366 l0 245 -29 58 c-33 68 -88 109 -167 126 -74 16 -1191 15 -1207 -1z m1000 -328 c17 -21 19 -36 16 -127 -2 -82 -7 -106 -21 -120 -16 -16 -45 -18 -317 -21 l-300 -3 0 151 0 151 301 -3 301 -3 20 -25z M1752 1328 c-17 -17 -17 -1299 0 -1316 9 -9 169 -12 659 -12 356 0 654 3 663 6 24 9 24 289 0 298 -9 3 -225 6 -480 6 l-464 0 0 110 0 110 393 0 c215 0 398 4 405 8 9 7 12 42 10 143 l-3 134 -402 3 -403 2 0 105 0 105 464 0 c255 0 471 3 480 6 24 9 24 289 0 298 -9 3 -307 6 -663 6 -490 0 -650 -3 -659 -12z M3296 1325 c-6 -17 488 -1280 512 -1307 14 -16 40 -18 268 -18 252 0 254 0 268 22 29 45 515 1288 510 1303 -5 13 -34 15 -186 15 -99 0 -187 -4 -197 -9 -11 -7 -80 -181 -202 -515 -101 -277 -187 -499 -190 -493 -4 7 -84 226 -179 487 -178 492 -186 510 -204 522 -6 4 -97 8 -202 8 -161 0 -193 -2 -198 -15z M5825 1328 c-3 -7 -4 -308 -3 -668 l3 -655 80 0 80 0 5 587 5 588 264 -568 c145 -312 270 -577 277 -589 13 -21 22 -23 109 -23 84 0 95 2 108 21 8 11 134 275 278 586 l264 566 3 -573 c1 -413 5 -577 14 -587 8 -10 32 -13 87 -11 l76 3 0 665 0 665 -137 3 c-133 2 -138 2 -151 -20 -8 -13 -131 -278 -273 -591 -142 -312 -261 -567 -264 -567 -3 0 -122 255 -264 568 -142 312 -265 577 -273 590 -13 21 -19 22 -149 22 -98 0 -136 -3 -139 -12z M8117 1329 c-87 -21 -137 -60 -178 -139 l-24 -45 0 -475 0 -475 27 -50 c32 -62 59 -88 123 -117 50 -23 51 -23 510 -23 l460 0 53 24 c57 26 102 71 129 129 16 33 18 84 21 481 2 301 -1 461 -8 497 -16 76 -61 132 -135 169 l-60 30 -440 2 c-242 1 -457 -3 -478 -8z m881 -162 c61 -33 62 -42 62 -497 0 -455 -1 -464 -62 -497 -30 -17 -65 -18 -423 -18 -358 0 -393 1 -423 18 -61 33 -62 42 -62 497 0 442 2 464 52 491 45 24 96 27 458 26 332 -2 368 -4 398 -20z M9675 1328 c-3 -7 -4 -308 -3 -668 l3 -655 73 -3 c46 -2 79 2 88 9 11 9 14 57 14 250 l0 239 228 0 229 0 247 -250 247 -250 95 0 c74 0 96 3 100 15 4 10 -72 91 -231 247 l-238 233 106 7 c169 10 232 39 282 129 l30 54 3 212 c4 238 -4 290 -57 354 -17 20 -52 47 -78 60 l-48 24 -543 3 c-436 2 -543 0 -547 -10z m1004 -151 c78 -21 85 -40 89 -242 4 -197 -4 -231 -60 -262 -30 -16 -69 -18 -445 -21 l-413 -3 0 270 0 271 393 -1 c265 0 406 -4 436 -12z M11224 1326 c-3 -7 -4 -40 -2 -72 l3 -59 268 -3 267 -2 0 -589 c0 -528 2 -589 16 -595 28 -11 140 -6 152 6 9 9 12 155 12 595 l0 583 268 2 267 3 0 70 0 70 -623 3 c-520 2 -623 0 -628 -12z M12987 1329 c-87 -21 -137 -60 -178 -139 l-24 -45 0 -470 0 -470 30 -60 c36 -72 97 -118 179 -135 36 -7 193 -10 478 -8 l423 3 54 24 c65 30 105 81 121 154 7 33 10 138 8 282 l-3 230 -310 0 -310 0 0 -70 0 -70 228 -3 228 -2 -3 -159 c-3 -144 -5 -162 -24 -188 -38 -51 -65 -54 -459 -51 -407 3 -423 6 -450 72 -22 51 -22 840 -1 891 29 68 39 70 431 73 193 2 369 1 393 -3 27 -4 55 -17 75 -35 29 -25 32 -34 35 -101 2 -41 9 -80 14 -86 12 -15 125 -18 147 -4 11 7 13 31 9 112 -7 148 -33 195 -133 241 -49 23 -55 23 -485 25 -239 1 -452 -3 -473 -8z M14966 1318 c-8 -13 -155 -310 -326 -661 -200 -410 -309 -642 -303 -648 6 -6 45 -9 89 -7 90 3 71 -17 165 180 l60 128 427 -1 427 0 75 -152 75 -152 83 -3 c64 -2 84 0 88 11 5 15 -606 1277 -634 1310 -12 14 -32 17 -113 17 -91 0 -100 -2 -113 -22z m292 -498 l170 -355 -346 -3 c-190 -1 -347 0 -350 2 -2 3 74 167 169 365 96 198 177 357 181 353 3 -4 83 -167 176 -362z M16297 1329 c-87 -21 -137 -60 -178 -139 l-24 -45 0 -470 0 -470 30 -60 c36 -72 97 -118 179 -135 36 -7 193 -10 478 -8 l423 3 54 24 c65 30 105 81 121 154 7 33 10 138 8 282 l-3 230 -310 0 -310 0 0 -70 0 -70 228 -3 228 -2 -3 -159 c-3 -144 -5 -162 -24 -188 -38 -51 -65 -54 -459 -51 -407 3 -423 6 -450 72 -22 51 -22 840 -1 891 29 68 39 70 431 73 193 2 369 1 393 -3 27 -4 55 -17 75 -35 29 -25 32 -34 35 -101 2 -41 9 -80 14 -86 12 -15 125 -18 147 -4 11 7 13 31 9 112 -7 148 -33 195 -133 241 -49 23 -55 23 -485 25 -239 1 -452 -3 -473 -8z M17825 1328 c-3 -7 -4 -308 -3 -668 l3 -655 610 0 610 0 0 70 0 70 -522 3 -523 2 0 225 0 225 439 0 c366 0 440 2 450 14 7 9 11 38 9 73 l-3 58 -447 3 -448 2 0 220 0 220 523 2 522 3 0 70 0 70 -608 3 c-481 2 -609 0 -612 -10z"></path></g></svg></div>
-    <div class="hl" style="font-size:92px;text-align:center" data-words="1.15">Lead to close. <em>One pipeline.</em></div>
+<div class="scene" id="open"><div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:50px">
+  <div id="openlogo" style="width:600px;color:#fff"><svg version="1.0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1581.000000 663.000000" role="img" preserveAspectRatio="xMidYMid meet"><g transform="translate(0.000000,663.000000) scale(0.100000,-0.100000)" fill="currentColor" stroke="none"><path d="M5540 4243 l0 -2391 273 -6 c149 -3 1169 -9 2265 -12 l1992 -7 0 357 0 356 -1393 0 c-767 0 -1597 3 -1845 7 l-452 6 2 671 3 671 1578 -4 1577 -4 0 357 0 356 -627 1 c-346 1 -1055 5 -1578 8 l-950 6 0 645 0 645 1843 -4 1842 -4 0 355 0 355 -1212 7 c-667 3 -1687 9 -2265 12 l-1053 7 0 -2390z M10640 6617 c0 -2 296 -566 658 -1253 362 -687 745 -1414 851 -1616 106 -203 194 -368 196 -368 2 0 88 161 191 358 103 196 472 897 819 1557 645 1223 687 1304 693 1318 2 4 -177 6 -399 5 l-402 -3 -447 -858 c-246 -472 -451 -859 -455 -859 -4 0 -209 387 -455 859 l-447 858 -401 3 c-221 1 -402 1 -402 -1z M12317 6536 l-28 -85 -92 -3 -92 -3 73 -53 c39 -30 72 -54 72 -55 0 -1 -11 -38 -25 -81 -14 -44 -23 -82 -20 -84 2 -2 21 9 42 25 21 16 52 39 68 50 l31 22 68 -50 c37 -28 70 -49 72 -47 2 3 -7 40 -21 84 -14 43 -25 80 -25 81 0 1 33 25 73 55 l72 53 -92 3 -92 3 -28 85 -28 85 -28 -85z M14623 6172 c-906 -1780 -1419 -2779 -1424 -2776 -4 2 -62 94 -129 204 -68 110 -126 202 -129 204 -7 5 -417 -772 -414 -784 4 -13 615 -1164 623 -1173 4 -5 133 238 285 540 153 301 671 1293 1150 2203 1045 1983 1065 2020 1065 2026 0 2 -180 4 -399 4 l-400 0 -228 -448z M0 4220 l0 -2390 435 0 435 0 0 850 0 850 728 0 727 -1 789 -849 789 -850 565 0 566 0 -46 48 c-25 26 -402 414 -837 862 l-790 815 262 6 c348 8 486 33 657 119 241 121 379 313 447 622 16 76 18 143 18 793 0 655 -1 717 -19 795 -43 200 -116 342 -236 460 -89 88 -187 146 -315 189 -208 69 -50 64 -2217 68 l-1958 4 0 -2391z m3587 1657 c137 -30 220 -84 264 -169 50 -98 54 -141 54 -638 0 -410 -2 -473 -17 -533 -23 -86 -41 -122 -87 -170 -45 -48 -91 -72 -189 -100 l-77 -22 -1332 -3 -1333 -3 0 831 0 831 1323 -4 c1177 -3 1330 -5 1394 -20z M7 853 c-4 -3 -7 -197 -7 -430 l0 -423 70 0 70 0 0 357 c0 210 4 353 9 348 5 -6 73 -161 152 -345 78 -184 147 -341 152 -348 7 -9 35 -12 94 -10 l85 3 151 355 152 355 3 -358 2 -357 75 0 75 0 -2 428 -3 427 -110 3 c-78 2 -115 -1 -126 -10 -9 -7 -80 -167 -159 -356 -130 -311 -145 -341 -155 -320 -7 13 -72 167 -145 343 -73 176 -140 326 -148 333 -17 13 -223 18 -235 5z M2535 851 c-57 -10 -105 -40 -126 -81 -17 -32 -19 -61 -19 -346 0 -306 0 -312 23 -344 12 -18 35 -43 50 -54 27 -20 42 -21 345 -24 313 -3 318 -2 362 20 33 17 51 35 68 68 21 43 22 54 22 330 0 157 -4 300 -10 319 -11 40 -42 76 -85 99 -26 14 -72 17 -310 19 -154 1 -298 -2 -320 -6z m547 -149 c22 -22 23 -30 27 -223 4 -232 -3 -303 -30 -330 -18 -18 -36 -19 -254 -19 l-236 0 -24 25 -25 24 0 248 c0 267 3 286 53 296 12 3 122 4 244 3 217 -1 223 -2 245 -24z M4562 847 c-9 -11 -12 -120 -10 -428 l3 -414 75 0 75 0 3 148 3 147 128 0 129 0 142 -150 142 -150 89 0 c64 0 89 3 89 12 0 7 -64 77 -142 155 l-143 143 61 0 c76 0 140 31 169 80 18 31 20 53 20 195 0 183 -9 210 -80 248 -38 21 -54 22 -391 25 -295 3 -352 1 -362 -11z m657 -141 c19 -17 21 -30 21 -126 0 -153 18 -144 -286 -148 l-244 -3 0 151 0 151 244 -3 c223 -3 246 -5 265 -22z M6602 851 c-9 -5 -12 -25 -10 -62 l3 -54 167 -3 168 -2 2 -363 3 -362 75 0 75 0 3 363 2 362 166 0 165 0 -3 63 -3 62 -400 2 c-220 2 -406 -1 -413 -6z M8780 849 c-54 -11 -88 -35 -115 -80 -19 -32 -20 -52 -20 -344 0 -355 1 -360 85 -402 43 -22 53 -23 345 -23 429 1 420 -6 420 280 l0 175 -205 0 -205 0 0 -60 0 -60 134 -3 133 -3 -3 -85 c-3 -71 -7 -88 -23 -100 -16 -11 -67 -14 -253 -14 -217 0 -234 1 -252 19 -28 28 -33 83 -29 319 4 281 -23 256 278 260 l230 3 25 -25 c19 -19 25 -36 25 -66 l0 -41 73 3 72 3 -1 72 c-2 85 -22 127 -74 158 -33 19 -53 20 -315 22 -154 1 -300 -2 -325 -8z M11078 848 c-14 -12 -398 -823 -398 -842 0 -4 35 -6 78 -4 l77 3 42 88 42 87 251 0 251 0 41 -90 41 -90 79 0 c53 0 78 4 78 12 0 18 -382 832 -394 840 -19 13 -171 9 -188 -4z m191 -333 l90 -200 -186 -3 c-102 -1 -188 -1 -190 1 -2 3 38 97 89 210 51 113 96 202 100 199 3 -4 47 -97 97 -207z M12990 849 c-59 -12 -90 -35 -118 -90 -22 -43 -23 -48 -20 -344 3 -343 5 -351 88 -392 43 -22 53 -23 342 -23 338 0 360 4 400 69 22 34 23 46 23 211 l0 175 -205 0 -205 0 0 -60 0 -60 134 -3 133 -3 -3 -85 c-3 -71 -7 -88 -23 -100 -16 -11 -67 -14 -252 -14 -213 0 -234 2 -255 19 l-24 19 0 256 c0 252 0 256 23 278 22 22 29 23 250 26 265 4 270 3 279 -81 l6 -48 71 3 71 3 -2 73 c-3 89 -22 129 -78 157 -37 18 -62 20 -315 22 -151 1 -295 -3 -320 -8z M15007 853 c-4 -3 -7 -197 -7 -430 l0 -423 403 2 402 3 3 48 c2 27 -2 55 -9 63 -9 12 -67 14 -330 14 l-319 0 0 120 0 120 278 2 277 3 0 60 0 60 -277 3 -278 2 0 115 0 115 328 2 327 3 3 48 c2 27 -2 55 -9 63 -9 12 -76 14 -399 14 -212 0 -390 -3 -393 -7z"></path></g></svg></div>
+  <div class="hl" style="font-size:88px;text-align:center" data-words="0.55">Lead To Close. <em>One Pipeline.</em></div></div></div>
+
+<div class="scene" id="call">
+  <div class="left"><div class="eb" data-rise="2.0"><b>01</b>The call</div><h1 class="hl" data-words="2.1">An Agent <em>Calls.</em></h1><div class="sub" data-rise="2.7">It starts with a realtor who trusts you.</div></div>
+  <div class="right"><div class="glass" data-pop="2.15" data-sfx="none" style="padding:44px;display:flex;flex-direction:column;align-items:center;gap:22px;position:relative;overflow:hidden">
+    <div style="position:relative;width:150px;height:150px"><i class="ring" id="r1"></i><i class="ring" id="r2"></i><div class="av" style="position:absolute;inset:0;width:150px;height:150px;font-size:46px">TR</div></div>
+    <div class="num" style="font-size:60px;line-height:1">Tom Reyes</div>
+    <div class="lab" id="callstat">Incoming call</div>
+    <div id="callbtns" style="display:flex;gap:18px"><div class="pill" style="font-size:24px;padding:14px 34px">Decline</div><div class="btn" id="ans" style="font-size:24px">Answer</div></div>
+    <div id="quote" class="glass" style="padding:20px 28px;font:600 30px Chakra;opacity:0;background:rgba(37,162,206,.16);border-color:rgba(127,214,242,.5)">“I've got a buyer for you.”</div>
+  </div></div>
+</div>
+
+<div class="scene" id="intake">
+  <div class="left"><div class="eb" data-rise="5.3"><b>02</b>Intake</div><h1 class="hl" data-words="5.4">Take The <em>Lead.</em></h1><div class="sub" data-rise="6.0">While you are still on the phone. The follow-ups set themselves.</div></div>
+  <div class="right"><div class="glass" data-pop="5.45" style="padding:36px 42px;display:flex;flex-direction:column;gap:20px">
+    <div style="display:flex;justify-content:space-between;align-items:center"><div class="lab">New lead</div><div class="pill" style="font-size:17px;padding:6px 16px">From Tom's call</div></div>
+    <div class="num" id="f-name" style="font-size:64px;line-height:1;min-height:64px"></div>
+    <div style="display:flex;gap:44px;font-size:24px"><div><div class="lab" style="font-size:14px">Phone</div><span id="f-phone"></span>&nbsp;</div><div><div class="lab" style="font-size:14px">Looking in</div><span id="f-area"></span>&nbsp;</div></div>
+    <div style="display:flex;justify-content:flex-end"><div class="btn" id="savebtn">Save lead</div></div></div>
+    <div style="display:flex;gap:16px"><div class="pill" data-pop="7.45">Call · Day 1</div><div class="pill" data-pop="7.65">Text · Day 3</div><div class="pill" data-pop="7.85">Call · Day 7</div></div>
   </div>
 </div>
 
-<!-- S1 lead -->
-<div class="scene" id="s1">
-  <div class="left"><div class="eb" data-rise="3.4"><b>01</b>The lead</div><h1 class="hl" data-words="3.55">A lead <em>comes in.</em></h1><div class="sub" data-rise="4.5">Three fields, one tap. The follow-ups set themselves.</div></div>
-  <div class="right">
-    <div class="glass" data-pop="4.05" style="padding:38px 42px;display:flex;flex-direction:column;gap:24px">
-      <div class="lab">New lead</div>
-      <div class="num" style="font-size:66px;line-height:1">Dana Whitfield</div>
-      <div style="display:flex;gap:44px;font-size:24px"><div><div class="lab" style="font-size:14px">Phone</div>(949) 555-0142</div><div><div class="lab" style="font-size:14px">Came from</div>Tom Reyes · Harbor Realty</div></div>
-      <div style="display:flex;justify-content:flex-end"><div class="btn" id="s1btn">Save lead</div></div>
-    </div>
-    <div class="lab" data-rise="5.75" style="margin-top:10px">Follow-ups set automatically</div>
-    <div style="display:flex;gap:16px"><div class="pill" data-pop="6.05">Call · Day 1</div><div class="pill" data-pop="6.4">Text · Day 3</div><div class="pill" data-pop="6.75">Call · Day 7</div></div>
-  </div>
+<div class="scene" id="board">
+  <div id="track"><div id="tfill"></div><div id="nodes"></div><div id="rider"><div class="av">DW</div>Dana Whitfield</div></div>
+
+  <div class="sub2" id="b1"><div class="left"><div class="eb" data-rise="8.95"><b>03</b>Pre-approval</div><h1 class="hl" data-words="9.05">She's <em>Pre-Approved.</em></h1></div>
+    <div class="right"><div class="glass" data-pop="9.2" style="padding:36px 42px"><div class="lab">Approved for</div><div class="num" id="amt1" style="font-size:128px;line-height:1.05;color:var(--yel)">$0</div></div>
+    <div style="display:flex;gap:16px"><div class="pill" data-pop="9.95">Conventional</div><div class="pill" data-pop="10.15">Letter sent to Tom Reyes</div></div></div></div>
+
+  <div class="sub2" id="b2"><div class="left"><div class="eb" data-rise="11.05"><b>04</b>Home shopping</div><h1 class="hl" data-words="11.1">Home Shopping. <em>Stay Close.</em></h1></div>
+    <div class="right"><div class="glass row" data-pop="11.35"><div class="t"><b>Call Dana</b><span>How is the search going?</span></div><div class="pill b" style="font-size:18px">Every Wednesday</div></div>
+    <div class="glass row" data-pop="11.6"><div class="t"><b>Update Tom Reyes</b><span>Keep the realtor in the loop</span></div><div class="pill b" style="font-size:18px">Every Tuesday</div></div>
+    <div class="glass row" data-pop="11.85"><div class="t"><b>Refresh her letter</b><span>Before it expires</span></div><div class="pill" style="font-size:18px">Jan 28</div></div></div></div>
+
+  <div class="sub2" id="b3"><div class="left"><div class="eb" data-rise="13.35"><b>05</b>In contract</div><h1 class="hl" data-words="13.4">Offer Accepted. <em>In Contract.</em></h1></div>
+    <div class="right" style="flex-direction:row;align-items:center;gap:34px">
+      <div class="paper" data-pop="13.55"><h5>Residential Purchase Agreement</h5><div style="font:700 13px Poppins;color:#414042">14 Sample Ln, Irvine</div>
+        <div class="ln"></div><div class="ln" style="width:86%"></div><div class="ln"></div><div class="ln" style="width:70%"></div><div class="ln"></div><div class="ln" style="width:92%"></div><div class="ln" style="width:60%"></div>
+        <div class="sig"><svg viewBox="0 0 260 74" style="position:absolute;inset:0;width:100%;height:100%"><path id="sigp" d="M8 52 C 26 6, 44 78, 62 40 S 92 8, 112 46 S 150 70, 172 34 S 212 20, 250 44" fill="none" stroke="#000" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="330" stroke-dashoffset="330"/></svg><span>Buyer</span></div>
+        <div class="pill y" data-pop="14.95" data-sfx="chime" style="position:absolute;right:-30px;top:-20px;font-size:19px">Offer accepted</div></div>
+      <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:22px"><div class="glass" data-pop="13.8" style="padding:30px 32px;display:flex;flex-direction:column;gap:16px"><div class="lab">Under contract</div><div class="num" style="font-size:44px;line-height:1.05">14 Sample Ln, Irvine</div>
+        <div style="display:flex;gap:36px;font-size:23px"><div><div class="lab" style="font-size:13px">Closes</div>Dec 18</div><div><div class="lab" style="font-size:13px">Loan</div>$910,000</div></div></div>
+        <div style="display:flex;justify-content:flex-end"><div class="btn" id="handbtn">Hand off to Priya</div></div></div></div></div>
+
+  <div class="sub2" id="b4"><div class="left"><div class="eb" data-rise="16.45"><b>06</b>Processing</div><h1 class="hl" data-words="16.5">Your Processor <em>Grabs It.</em></h1></div>
+    <div class="right"><div class="glass" data-pop="16.6" style="position:relative;height:214px">
+      <div class="who" style="left:40px"><img src="kyle.jpg" alt=""><div class="wn">Kyle</div><div class="lab" style="font-size:12px">Loan officer</div></div>
+      <div class="who" style="right:40px"><div class="av" id="h4to" style="border-color:rgba(255,255,255,.3);box-shadow:none">PN</div><div class="wn">Priya</div><div class="lab" style="font-size:12px">Processor</div></div>
+      <div class="hl2"><div class="hfill" id="h4line"></div><div class="mini" id="h4doc"></div></div>
+      <div class="pill b hchip" id="h4chip">Picked up</div></div>
+    <div class="glass row" data-pop="17.85" id="t0"><div class="ck"></div><div class="t"><b>Set up the file</b><span>Kyle's notes: gift funds, condo, 21-day close</span></div></div>
+    <div class="glass row" data-pop="18.1" id="t1"><div class="ck"></div><div class="t"><b>Order appraisal and title</b><span>Both out the same day</span></div></div></div></div>
+
+  <div class="sub2" id="b5"><div class="left"><div class="eb" data-rise="19.45"><b>07</b>Underwriting</div><h1 class="hl" data-words="19.5">Into <em>Underwriting.</em></h1></div>
+    <div class="right"><div class="glass" data-pop="19.6" style="position:relative;height:214px">
+      <div class="who" style="left:40px"><div class="av">PN</div><div class="wn">Priya</div><div class="lab" style="font-size:12px">Processor</div></div>
+      <div class="who" style="right:40px"><div class="av" id="h5to" style="border-color:rgba(255,255,255,.3);box-shadow:none">UW</div><div class="wn">Underwriter</div><div class="lab" style="font-size:12px">Decision desk</div></div>
+      <div class="hl2"><div class="hfill" id="h5line"></div><div class="mini" id="h5doc"></div></div>
+      <div class="pill b hchip" id="h5chip">In the queue</div></div>
+    <div class="glass row" data-pop="20.5"><div class="stepn">1</div><div class="t"><b>Submitted</b></div></div>
+    <div class="glass row" data-pop="20.95"><div class="stepn">2</div><div class="t"><b>In review</b></div></div>
+    <div class="glass row" data-pop="21.4" data-sfx="chime"><div class="stepn y">3</div><div class="t"><b>Conditional approval</b></div><div class="pill y" style="font-size:17px;padding:7px 16px">Milestone</div></div></div></div>
+
+  <div class="sub2" id="b6"><div class="left"><div class="eb" data-rise="22.25"><b>08</b>Conditions</div><h1 class="hl" data-words="22.30">Conditions In <em>Plain Words.</em></h1></div>
+    <div class="right" style="gap:16px"><div class="glass" id="uw" data-pop="22.45" style="padding:20px 26px;font:400 16px/1.5 ui-monospace,Menlo,monospace;color:#C9CCD0"><div class="lab" style="font-size:12px;margin-bottom:6px">Pasted from the underwriter</div>1. PROVIDE FULLY EXECUTED GIFT LETTER AND EVIDENCE OF DONOR ABILITY AND TRANSFER OF FUNDS PER AGENCY GUIDELINES. 2. MOST RECENT BANK STMT, ALL PAGES…</div>
+    <div class="h3" style="font-size:26px"><span id="s5tally" style="margin-left:auto">0 of 3 in</span></div>
+    <div class="glass row" data-pop="23.20" id="k0" style="padding:18px 24px"><div class="ck"></div><div class="t"><b>Signed gift letter, proof the money moved</b></div><div class="pill b" style="font-size:17px;padding:7px 16px">Dana</div></div>
+    <div class="glass row" data-pop="23.45" id="k1" style="padding:18px 24px"><div class="ck"></div><div class="t"><b>Newest bank statement, every page</b></div><div class="pill b" style="font-size:17px;padding:7px 16px">Dana</div></div>
+    <div class="glass row" data-pop="23.70" id="k2" style="padding:18px 24px"><div class="ck"></div><div class="t"><b>A form about the building from the HOA</b></div><div class="pill" style="font-size:17px;padding:7px 16px">Priya</div></div></div></div>
+
+  <div class="sub2" id="b7"><div class="left"><div class="eb" data-rise="25.45"><b>09</b>Clear to close</div><h1 class="hl" data-words="25.50">Clear To <em>Close.</em></h1></div>
+    <div class="right"><div class="glass row" data-pop="25.65" data-sfx="chime" style="padding:34px 38px"><div class="ck on" style="width:72px;height:72px;font-size:38px">✓</div><div class="t"><b style="font-size:38px">All 7 conditions cleared</b><span style="font-size:24px">Docs are out to title</span></div></div></div></div>
+
+  <div class="sub2" id="b8"><div style="position:absolute;left:0;right:0;top:372px;text-align:center">
+    <div id="funded" class="num" style="font-size:250px;line-height:1;opacity:0">Funded!</div>
+    <div id="famt" class="num" style="font-size:104px;color:var(--yel);opacity:0">$0</div>
+    <div class="sub" id="fsub" style="margin:12px auto 0;max-width:none;opacity:0">Dana moves to your past clients. Her thank-you and anniversary are already on your list.</div></div></div>
 </div>
 
-<!-- S2 calls -->
-<div class="scene" id="s2">
-  <div class="left"><div class="eb" data-rise="9.4"><b>02</b>The day</div><h1 class="hl" data-words="9.55">Your day tells you <em>who to call.</em></h1><div class="sub" data-rise="10.7">Realtors, clients, past clients. One tap logs it.</div></div>
-  <div class="right">
-    <div class="h3" data-rise="10.0">Call next <span id="s2tally">0 of 3 done</span></div>
-    <div class="glass row" data-pop="10.35" id="c0"><div class="av">TR</div><div class="t"><b>Tom Reyes</b><span>Realtor · thank him for Dana</span></div><div class="btn">Call</div></div>
-    <div class="glass row" data-pop="10.7" id="c1"><div class="av">DW</div><div class="t"><b>Dana Whitfield</b><span>New lead · day 1</span></div><div class="btn">Call</div></div>
-    <div class="glass row" data-pop="11.05" id="c2"><div class="av">EW</div><div class="t"><b>Erin Walsh</b><span>Past client · one year in her home</span></div><div class="btn">Call</div></div>
-  </div>
-</div>
-
-<!-- S3 pipeline -->
-<div class="scene" id="s3">
-  <div class="left"><div class="eb" data-rise="15.6"><b>03</b>The pipeline</div><h1 class="hl" data-words="15.75">Pre-approved. <em>In contract.</em></h1><div class="sub" data-rise="16.9">Every buyer, every stage, every dollar on one board.</div></div>
-  <div class="right" style="gap:26px">
-    <div class="glass row" data-pop="16.2" style="height:150px"><div class="t"><div class="lab">Leads</div></div><div class="num" id="n0" style="font-size:64px;color:var(--mut)">4</div></div>
-    <div class="glass row" data-pop="16.45" style="height:150px"><div class="t"><div class="lab">Pre-approved</div></div><div class="num" id="n1" style="font-size:64px;color:var(--mut)">3</div></div>
-    <div class="glass row" data-pop="16.7" style="height:150px"><div class="t"><div class="lab">In contract</div></div><div class="num" id="n2" style="font-size:64px;color:var(--mut)">2</div></div>
-  </div>
-  <div id="chip" style="position:absolute;left:1240px;top:0;display:flex;align-items:center;gap:16px;padding:12px 26px 12px 12px;border-radius:999px;background:#0D1012;border:2.5px solid var(--blue);box-shadow:0 0 40px rgba(37,162,206,.7);opacity:0"><div class="av" style="width:58px;height:58px;font-size:19px;box-shadow:none">DW</div><div><div style="font:600 24px Poppins">Dana Whitfield</div><div class="num" id="chipamt" style="font-size:24px;color:var(--yel)">$0</div></div></div>
-</div>
-
-<!-- S4 handoff -->
-<div class="scene" id="s4">
-  <div class="left"><div class="eb" data-rise="21.8"><b>04</b>The handoff</div><h1 class="hl" data-words="21.95">Then your <em>processor</em> takes it.</h1><div class="sub" data-rise="23.2">Your notes go with the file. You still see where it stands.</div></div>
-  <div class="right">
-    <div class="glass" data-pop="22.4" style="padding:34px 44px;position:relative;height:230px">
-      <div style="position:absolute;left:44px;top:34px;text-align:center;width:150px"><div class="av" style="margin:0 auto 10px;width:92px;height:92px;font-size:28px">KM</div><div style="font:600 20px Poppins">Kyle</div><div class="lab" style="font-size:13px">Loan officer</div></div>
-      <div style="position:absolute;right:44px;top:34px;text-align:center;width:150px"><div class="av" id="pn" style="margin:0 auto 10px;width:92px;height:92px;font-size:28px;border-color:rgba(255,255,255,.3);box-shadow:none">PN</div><div style="font:600 20px Poppins">Priya</div><div class="lab" style="font-size:13px">Processor</div></div>
-      <div style="position:absolute;left:210px;right:210px;top:78px;height:5px;border-radius:5px;background:rgba(255,255,255,.1)"><div id="hline" style="height:100%;width:0;border-radius:5px;background:linear-gradient(90deg,var(--blue),var(--sky));box-shadow:0 0 18px var(--sky)"></div><div id="hdot" style="position:absolute;top:-22px;left:0;margin-left:-60px;opacity:0" class="pill b">Dana's file</div></div>
-    </div>
-    <div class="h3" data-rise="24.5" style="margin-top:12px">Priya's tasks <span id="s4tally">3 open</span></div>
-    <div class="glass row" data-pop="24.8" id="t0"><div class="ck"></div><div class="t"><b>Set up the file</b><span>Notes from Kyle: gift funds, condo, 21-day close</span></div></div>
-    <div class="glass row" data-pop="25.15" id="t1"><div class="ck"></div><div class="t"><b>Submit to underwriting</b><span>Income and assets are in</span></div></div>
-    <div class="glass row" data-pop="25.5" id="t2"><div class="ck"></div><div class="t"><b>Order the HOA certification</b><span>Due Thursday</span></div></div>
-  </div>
-</div>
-
-<!-- S5 conditions -->
-<div class="scene" id="s5">
-  <div class="left"><div class="eb" data-rise="28.8"><b>05</b>The conditions</div><h1 class="hl" data-words="28.95">Underwriter conditions, in <em>plain words.</em></h1><div class="sub" data-rise="30.4">Paste the approval. Everyone can read what is owed, and by whom.</div></div>
-  <div class="right">
-    <div class="glass" id="uw" data-pop="29.6" style="padding:26px 30px;font:400 17px/1.55 ui-monospace,Menlo,monospace;color:#C9CCD0"><div class="lab" style="font-size:13px;margin-bottom:10px">Pasted from the underwriter</div>1. PROVIDE FULLY EXECUTED GIFT LETTER AND EVIDENCE OF DONOR ABILITY AND TRANSFER OF FUNDS PER AGENCY GUIDELINES.<br>2. PROVIDE MOST RECENT BANK STMT, ALL PAGES, SOURCING ANY DEPOSIT EXCEEDING 50% OF QUALIFYING INCOME.<br>3. HOA CERT / CONDO QUESTIONNAIRE COMPLETED BY MGMT CO.</div>
-    <div class="h3" data-rise="31.2" style="margin-top:6px">What we need <span id="s5tally">0 of 3 in</span></div>
-    <div class="glass row" data-pop="31.5" id="k0"><div class="ck"></div><div class="t"><b>Signed gift letter and proof the money moved</b></div><div class="pill b" style="font-size:17px;padding:7px 16px">Dana</div></div>
-    <div class="glass row" data-pop="31.85" id="k1"><div class="ck"></div><div class="t"><b>Newest bank statement, every page</b></div><div class="pill b" style="font-size:17px;padding:7px 16px">Dana</div></div>
-    <div class="glass row" data-pop="32.2" id="k2"><div class="ck"></div><div class="t"><b>A form about the building from the HOA</b></div><div class="pill" style="font-size:17px;padding:7px 16px">Priya</div></div>
-  </div>
-</div>
-
-<!-- S6 funded -->
-<div class="scene" id="s6">
-  <div style="position:absolute;left:200px;right:200px;top:210px;text-align:center">
-    <div class="eb" data-rise="36.4"><b>06</b>The finish</div>
-    <div id="track" style="position:relative;height:10px;border-radius:10px;background:rgba(255,255,255,.1);margin:64px 0 22px"><div id="fill" style="position:absolute;left:0;top:0;bottom:0;width:42%;border-radius:10px;background:linear-gradient(90deg,var(--blue),var(--sky));box-shadow:0 0 26px var(--sky)"><i style="position:absolute;right:-16px;top:-11px;width:32px;height:32px;border-radius:50%;background:#fff;box-shadow:0 0 0 10px rgba(127,214,242,.25),0 0 40px var(--sky)"></i></div></div>
-    <div id="steps" style="display:flex;justify-content:space-between;font:600 20px Poppins;color:var(--mut)"><span>Setup</span><span>Underwriting</span><span>Conditions</span><span>Clear to close</span><span>Docs out</span><span>Funded</span></div>
-    <div id="funded" class="num" style="font-size:230px;line-height:1;margin-top:70px;opacity:0">Funded.</div>
-    <div id="famt" class="num" style="font-size:96px;color:var(--yel);opacity:0;margin-top:6px">$0</div>
-    <div class="sub" id="fsub" style="margin:14px auto 0;max-width:none;opacity:0">Dana Whitfield moves to your past clients. The thank-you and the anniversary are already on your list.</div>
-  </div>
-</div>
-
-<!-- S7 end -->
-<div class="scene" id="s7">
-  <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:50px">
-    <div data-rise="41.7" style="width:900px;color:#fff"><svg version="1.0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1905.000000 134.000000" role="img" preserveAspectRatio="xMidYMid meet"><g transform="translate(0.000000,134.000000) scale(0.100000,-0.100000)" fill="currentColor" stroke="none"><path d="M12 1328 c-17 -17 -17 -1299 0 -1316 17 -17 349 -17 366 0 9 9 12 69 12 210 l0 198 134 0 134 0 176 -205 c102 -119 186 -207 199 -210 12 -3 114 -4 227 -3 173 3 205 5 207 18 2 8 -81 105 -183 215 l-186 200 64 8 c78 9 160 48 193 91 55 72 59 101 60 366 l0 245 -29 58 c-33 68 -88 109 -167 126 -74 16 -1191 15 -1207 -1z m1000 -328 c17 -21 19 -36 16 -127 -2 -82 -7 -106 -21 -120 -16 -16 -45 -18 -317 -21 l-300 -3 0 151 0 151 301 -3 301 -3 20 -25z M1752 1328 c-17 -17 -17 -1299 0 -1316 9 -9 169 -12 659 -12 356 0 654 3 663 6 24 9 24 289 0 298 -9 3 -225 6 -480 6 l-464 0 0 110 0 110 393 0 c215 0 398 4 405 8 9 7 12 42 10 143 l-3 134 -402 3 -403 2 0 105 0 105 464 0 c255 0 471 3 480 6 24 9 24 289 0 298 -9 3 -307 6 -663 6 -490 0 -650 -3 -659 -12z M3296 1325 c-6 -17 488 -1280 512 -1307 14 -16 40 -18 268 -18 252 0 254 0 268 22 29 45 515 1288 510 1303 -5 13 -34 15 -186 15 -99 0 -187 -4 -197 -9 -11 -7 -80 -181 -202 -515 -101 -277 -187 -499 -190 -493 -4 7 -84 226 -179 487 -178 492 -186 510 -204 522 -6 4 -97 8 -202 8 -161 0 -193 -2 -198 -15z M5825 1328 c-3 -7 -4 -308 -3 -668 l3 -655 80 0 80 0 5 587 5 588 264 -568 c145 -312 270 -577 277 -589 13 -21 22 -23 109 -23 84 0 95 2 108 21 8 11 134 275 278 586 l264 566 3 -573 c1 -413 5 -577 14 -587 8 -10 32 -13 87 -11 l76 3 0 665 0 665 -137 3 c-133 2 -138 2 -151 -20 -8 -13 -131 -278 -273 -591 -142 -312 -261 -567 -264 -567 -3 0 -122 255 -264 568 -142 312 -265 577 -273 590 -13 21 -19 22 -149 22 -98 0 -136 -3 -139 -12z M8117 1329 c-87 -21 -137 -60 -178 -139 l-24 -45 0 -475 0 -475 27 -50 c32 -62 59 -88 123 -117 50 -23 51 -23 510 -23 l460 0 53 24 c57 26 102 71 129 129 16 33 18 84 21 481 2 301 -1 461 -8 497 -16 76 -61 132 -135 169 l-60 30 -440 2 c-242 1 -457 -3 -478 -8z m881 -162 c61 -33 62 -42 62 -497 0 -455 -1 -464 -62 -497 -30 -17 -65 -18 -423 -18 -358 0 -393 1 -423 18 -61 33 -62 42 -62 497 0 442 2 464 52 491 45 24 96 27 458 26 332 -2 368 -4 398 -20z M9675 1328 c-3 -7 -4 -308 -3 -668 l3 -655 73 -3 c46 -2 79 2 88 9 11 9 14 57 14 250 l0 239 228 0 229 0 247 -250 247 -250 95 0 c74 0 96 3 100 15 4 10 -72 91 -231 247 l-238 233 106 7 c169 10 232 39 282 129 l30 54 3 212 c4 238 -4 290 -57 354 -17 20 -52 47 -78 60 l-48 24 -543 3 c-436 2 -543 0 -547 -10z m1004 -151 c78 -21 85 -40 89 -242 4 -197 -4 -231 -60 -262 -30 -16 -69 -18 -445 -21 l-413 -3 0 270 0 271 393 -1 c265 0 406 -4 436 -12z M11224 1326 c-3 -7 -4 -40 -2 -72 l3 -59 268 -3 267 -2 0 -589 c0 -528 2 -589 16 -595 28 -11 140 -6 152 6 9 9 12 155 12 595 l0 583 268 2 267 3 0 70 0 70 -623 3 c-520 2 -623 0 -628 -12z M12987 1329 c-87 -21 -137 -60 -178 -139 l-24 -45 0 -470 0 -470 30 -60 c36 -72 97 -118 179 -135 36 -7 193 -10 478 -8 l423 3 54 24 c65 30 105 81 121 154 7 33 10 138 8 282 l-3 230 -310 0 -310 0 0 -70 0 -70 228 -3 228 -2 -3 -159 c-3 -144 -5 -162 -24 -188 -38 -51 -65 -54 -459 -51 -407 3 -423 6 -450 72 -22 51 -22 840 -1 891 29 68 39 70 431 73 193 2 369 1 393 -3 27 -4 55 -17 75 -35 29 -25 32 -34 35 -101 2 -41 9 -80 14 -86 12 -15 125 -18 147 -4 11 7 13 31 9 112 -7 148 -33 195 -133 241 -49 23 -55 23 -485 25 -239 1 -452 -3 -473 -8z M14966 1318 c-8 -13 -155 -310 -326 -661 -200 -410 -309 -642 -303 -648 6 -6 45 -9 89 -7 90 3 71 -17 165 180 l60 128 427 -1 427 0 75 -152 75 -152 83 -3 c64 -2 84 0 88 11 5 15 -606 1277 -634 1310 -12 14 -32 17 -113 17 -91 0 -100 -2 -113 -22z m292 -498 l170 -355 -346 -3 c-190 -1 -347 0 -350 2 -2 3 74 167 169 365 96 198 177 357 181 353 3 -4 83 -167 176 -362z M16297 1329 c-87 -21 -137 -60 -178 -139 l-24 -45 0 -470 0 -470 30 -60 c36 -72 97 -118 179 -135 36 -7 193 -10 478 -8 l423 3 54 24 c65 30 105 81 121 154 7 33 10 138 8 282 l-3 230 -310 0 -310 0 0 -70 0 -70 228 -3 228 -2 -3 -159 c-3 -144 -5 -162 -24 -188 -38 -51 -65 -54 -459 -51 -407 3 -423 6 -450 72 -22 51 -22 840 -1 891 29 68 39 70 431 73 193 2 369 1 393 -3 27 -4 55 -17 75 -35 29 -25 32 -34 35 -101 2 -41 9 -80 14 -86 12 -15 125 -18 147 -4 11 7 13 31 9 112 -7 148 -33 195 -133 241 -49 23 -55 23 -485 25 -239 1 -452 -3 -473 -8z M17825 1328 c-3 -7 -4 -308 -3 -668 l3 -655 610 0 610 0 0 70 0 70 -522 3 -523 2 0 225 0 225 439 0 c366 0 440 2 450 14 7 9 11 38 9 73 l-3 58 -447 3 -448 2 0 220 0 220 523 2 522 3 0 70 0 70 -608 3 c-481 2 -609 0 -612 -10z"></path></g></svg></div>
-    <div class="hl" style="font-size:112px;text-align:center" data-words="42.1">Sales and processing. <em>One pipeline.</em></div>
-    <div class="sub" data-rise="43.6" style="text-align:center;max-width:none">Built on Bird Dog · concept with sample data</div>
-  </div>
-</div>
+<div class="scene" id="end"><div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:46px">
+  <div data-rise="29.70" style="width:500px;color:#fff"><svg version="1.0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1581.000000 663.000000" role="img" preserveAspectRatio="xMidYMid meet"><g transform="translate(0.000000,663.000000) scale(0.100000,-0.100000)" fill="currentColor" stroke="none"><path d="M5540 4243 l0 -2391 273 -6 c149 -3 1169 -9 2265 -12 l1992 -7 0 357 0 356 -1393 0 c-767 0 -1597 3 -1845 7 l-452 6 2 671 3 671 1578 -4 1577 -4 0 357 0 356 -627 1 c-346 1 -1055 5 -1578 8 l-950 6 0 645 0 645 1843 -4 1842 -4 0 355 0 355 -1212 7 c-667 3 -1687 9 -2265 12 l-1053 7 0 -2390z M10640 6617 c0 -2 296 -566 658 -1253 362 -687 745 -1414 851 -1616 106 -203 194 -368 196 -368 2 0 88 161 191 358 103 196 472 897 819 1557 645 1223 687 1304 693 1318 2 4 -177 6 -399 5 l-402 -3 -447 -858 c-246 -472 -451 -859 -455 -859 -4 0 -209 387 -455 859 l-447 858 -401 3 c-221 1 -402 1 -402 -1z M12317 6536 l-28 -85 -92 -3 -92 -3 73 -53 c39 -30 72 -54 72 -55 0 -1 -11 -38 -25 -81 -14 -44 -23 -82 -20 -84 2 -2 21 9 42 25 21 16 52 39 68 50 l31 22 68 -50 c37 -28 70 -49 72 -47 2 3 -7 40 -21 84 -14 43 -25 80 -25 81 0 1 33 25 73 55 l72 53 -92 3 -92 3 -28 85 -28 85 -28 -85z M14623 6172 c-906 -1780 -1419 -2779 -1424 -2776 -4 2 -62 94 -129 204 -68 110 -126 202 -129 204 -7 5 -417 -772 -414 -784 4 -13 615 -1164 623 -1173 4 -5 133 238 285 540 153 301 671 1293 1150 2203 1045 1983 1065 2020 1065 2026 0 2 -180 4 -399 4 l-400 0 -228 -448z M0 4220 l0 -2390 435 0 435 0 0 850 0 850 728 0 727 -1 789 -849 789 -850 565 0 566 0 -46 48 c-25 26 -402 414 -837 862 l-790 815 262 6 c348 8 486 33 657 119 241 121 379 313 447 622 16 76 18 143 18 793 0 655 -1 717 -19 795 -43 200 -116 342 -236 460 -89 88 -187 146 -315 189 -208 69 -50 64 -2217 68 l-1958 4 0 -2391z m3587 1657 c137 -30 220 -84 264 -169 50 -98 54 -141 54 -638 0 -410 -2 -473 -17 -533 -23 -86 -41 -122 -87 -170 -45 -48 -91 -72 -189 -100 l-77 -22 -1332 -3 -1333 -3 0 831 0 831 1323 -4 c1177 -3 1330 -5 1394 -20z M7 853 c-4 -3 -7 -197 -7 -430 l0 -423 70 0 70 0 0 357 c0 210 4 353 9 348 5 -6 73 -161 152 -345 78 -184 147 -341 152 -348 7 -9 35 -12 94 -10 l85 3 151 355 152 355 3 -358 2 -357 75 0 75 0 -2 428 -3 427 -110 3 c-78 2 -115 -1 -126 -10 -9 -7 -80 -167 -159 -356 -130 -311 -145 -341 -155 -320 -7 13 -72 167 -145 343 -73 176 -140 326 -148 333 -17 13 -223 18 -235 5z M2535 851 c-57 -10 -105 -40 -126 -81 -17 -32 -19 -61 -19 -346 0 -306 0 -312 23 -344 12 -18 35 -43 50 -54 27 -20 42 -21 345 -24 313 -3 318 -2 362 20 33 17 51 35 68 68 21 43 22 54 22 330 0 157 -4 300 -10 319 -11 40 -42 76 -85 99 -26 14 -72 17 -310 19 -154 1 -298 -2 -320 -6z m547 -149 c22 -22 23 -30 27 -223 4 -232 -3 -303 -30 -330 -18 -18 -36 -19 -254 -19 l-236 0 -24 25 -25 24 0 248 c0 267 3 286 53 296 12 3 122 4 244 3 217 -1 223 -2 245 -24z M4562 847 c-9 -11 -12 -120 -10 -428 l3 -414 75 0 75 0 3 148 3 147 128 0 129 0 142 -150 142 -150 89 0 c64 0 89 3 89 12 0 7 -64 77 -142 155 l-143 143 61 0 c76 0 140 31 169 80 18 31 20 53 20 195 0 183 -9 210 -80 248 -38 21 -54 22 -391 25 -295 3 -352 1 -362 -11z m657 -141 c19 -17 21 -30 21 -126 0 -153 18 -144 -286 -148 l-244 -3 0 151 0 151 244 -3 c223 -3 246 -5 265 -22z M6602 851 c-9 -5 -12 -25 -10 -62 l3 -54 167 -3 168 -2 2 -363 3 -362 75 0 75 0 3 363 2 362 166 0 165 0 -3 63 -3 62 -400 2 c-220 2 -406 -1 -413 -6z M8780 849 c-54 -11 -88 -35 -115 -80 -19 -32 -20 -52 -20 -344 0 -355 1 -360 85 -402 43 -22 53 -23 345 -23 429 1 420 -6 420 280 l0 175 -205 0 -205 0 0 -60 0 -60 134 -3 133 -3 -3 -85 c-3 -71 -7 -88 -23 -100 -16 -11 -67 -14 -253 -14 -217 0 -234 1 -252 19 -28 28 -33 83 -29 319 4 281 -23 256 278 260 l230 3 25 -25 c19 -19 25 -36 25 -66 l0 -41 73 3 72 3 -1 72 c-2 85 -22 127 -74 158 -33 19 -53 20 -315 22 -154 1 -300 -2 -325 -8z M11078 848 c-14 -12 -398 -823 -398 -842 0 -4 35 -6 78 -4 l77 3 42 88 42 87 251 0 251 0 41 -90 41 -90 79 0 c53 0 78 4 78 12 0 18 -382 832 -394 840 -19 13 -171 9 -188 -4z m191 -333 l90 -200 -186 -3 c-102 -1 -188 -1 -190 1 -2 3 38 97 89 210 51 113 96 202 100 199 3 -4 47 -97 97 -207z M12990 849 c-59 -12 -90 -35 -118 -90 -22 -43 -23 -48 -20 -344 3 -343 5 -351 88 -392 43 -22 53 -23 342 -23 338 0 360 4 400 69 22 34 23 46 23 211 l0 175 -205 0 -205 0 0 -60 0 -60 134 -3 133 -3 -3 -85 c-3 -71 -7 -88 -23 -100 -16 -11 -67 -14 -252 -14 -213 0 -234 2 -255 19 l-24 19 0 256 c0 252 0 256 23 278 22 22 29 23 250 26 265 4 270 3 279 -81 l6 -48 71 3 71 3 -2 73 c-3 89 -22 129 -78 157 -37 18 -62 20 -315 22 -151 1 -295 -3 -320 -8z M15007 853 c-4 -3 -7 -197 -7 -430 l0 -423 403 2 402 3 3 48 c2 27 -2 55 -9 63 -9 12 -67 14 -330 14 l-319 0 0 120 0 120 278 2 277 3 0 60 0 60 -277 3 -278 2 0 115 0 115 328 2 327 3 3 48 c2 27 -2 55 -9 63 -9 12 -76 14 -399 14 -212 0 -390 -3 -393 -7z"></path></g></svg></div>
+  <div class="hl" style="font-size:100px;text-align:center" data-words="30.00">REV Family, Meet <em>Your Pipeline.</em></div>
+  <div class="sub" data-rise="31.10" style="text-align:center;max-width:none">Sales and processing on one screen. Built on Bird Dog.</div></div></div>
 <div id="sparks"></div>
 
 <script>
@@ -156,87 +182,101 @@ html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#0B0C0B
   const easeInOut = x => x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3)/2;
   const back = x => { const c = 1.70158, k = c + 1; return 1 + k*Math.pow(x-1,3) + c*Math.pow(x-1,2); };
   const money = v => '$' + Math.round(v).toLocaleString('en-US');
-  const S = { s0:[0,3.2], s1:[3.2,9.2], s2:[9.2,15.4], s3:[15.4,21.6], s4:[21.6,28.6], s5:[28.6,36.2], s6:[36.2,41.4], s7:[41.4,46.5] };
-  function sceneOpacity(t, [a, b]) { if (t < a || t > b) return 0; return Math.min(1, (t - a)/0.3, (b - t)/0.3); }
+  const DUR = 33.5;
+  const S = { open:[0,1.9], call:[1.9,5.2], intake:[5.2,8.6], board:[8.6,29.5], end:[29.5,DUR+1] };
+  const MOVES = [[8.9,1],[11.0,2],[13.3,3],[16.4,4],[19.4,5],[22.2,6],[25.4,7],[26.9,8]];
+  const SUBS = { b1:[8.9,11.0], b2:[11.0,13.3], b3:[13.3,16.4], b4:[16.4,19.4], b5:[19.4,22.2], b6:[22.2,25.4], b7:[25.4,26.9], b8:[26.9,29.5] };
+  const STAGES = ['Lead','Pre-Approved','Home Shopping','In Contract','Processing','Underwriting','Conditions','Clear To Close','Funded'];
+  const N = STAGES.length - 1, TW = 1620;
+  function win(t, [a, b], f) { if (t < a || t > b) return 0; return Math.min(1, (t - a)/f, (b - t)/f); }
+  $('nodes').innerHTML = STAGES.map((s, i) => `<i class="node" style="left:${i/N*TW}px"></i><span class="nlab" style="left:${i/N*TW}px">${s}</span>`).join('');
+  const nodes = [...document.querySelectorAll('.node')], nlabs = [...document.querySelectorAll('.nlab')];
 
-  // split headlines into words, keeping <em> colouring
   const wordEls = [];
   document.querySelectorAll('[data-words]').forEach(el => {
     const start = +el.dataset.words; let i = 0;
     const walk = (node, into) => { [...node.childNodes].forEach(n => {
       if (n.nodeType === 3) { n.textContent.split(/(\s+)/).forEach(tok => { if (!tok) return;
           if (/^\s+$/.test(tok)) { into.appendChild(document.createTextNode(' ')); return; }
-          const s = document.createElement('span'); s.className = 'w'; s.textContent = tok; into.appendChild(s); wordEls.push([s, start + (i++)*0.09]); }); }
+          const s = document.createElement('span'); s.className = 'w'; s.textContent = tok; into.appendChild(s); wordEls.push([s, start + (i++)*0.06]); }); }
       else { const c = n.cloneNode(false); into.appendChild(c); walk(n, c); } }); };
     const frag = document.createElement('div'); walk(el, frag); el.innerHTML = ''; while (frag.firstChild) el.appendChild(frag.firstChild);
   });
   const rises = [...document.querySelectorAll('[data-rise]')].map(e => [e, +e.dataset.rise]);
-  const pops = [...document.querySelectorAll('[data-pop]')].map(e => [e, +e.dataset.pop]);
+  const pops = [...document.querySelectorAll('[data-pop]')].map(e => [e, +e.dataset.pop, e.dataset.sfx || 'pop']);
 
-  // sound cues: [time, name, gain]
-  window.CUES = pops.map(([e, at]) => [at, 'pop', 0.55]).concat([
-    [0.15,'whoosh-cinematic',0.5],[1.1,'impact-bass-1',0.55],
-    [5.2,'click',0.9],[5.3,'chime',0.35],
-    [12.3,'click',0.9],[12.38,'sparkle',0.5],[13.5,'click',0.9],[14.3,'click',0.9],[14.4,'chime',0.4],
-    [17.5,'whoosh-short',0.7],[19.0,'whoosh-short',0.7],[19.5,'ping',0.5],
-    [23.3,'whoosh',0.7],[24.2,'notification',0.4],[26.4,'click',0.9],[27.2,'click',0.9],
-    [30.9,'whoosh-short',0.6],[33.3,'click',0.9],[34.0,'click',0.9],[34.7,'click',0.9],[34.8,'chime',0.45],
-    [38.75,'impact-bass-2',0.75],[38.8,'sparkle',0.6],[41.6,'whoosh-cinematic',0.4],[42.2,'chime',0.3]
+  // sound cues [time, name, gain]: every data-pop, every stage move, then the hand-placed ones
+  window.CUES = pops.filter(x => x[2] !== 'none').map(([e, at, n]) => [at, n, n === 'pop' ? 0.6 : 0.5]).concat(
+    MOVES.map(([at]) => [at, 'whoosh-short', 0.55]), MOVES.slice(0, N - 1).map(([at]) => [at + 0.38, 'pop', 0.75]), [
+    [0.1,'whoosh-cinematic',0.45],[0.5,'impact-bass-1',0.5],
+    [2.2,'ring',0.8],[2.85,'ring',0.8],[3.5,'click',1.0],[3.9,'pop',0.7],
+    [5.7,'typing',0.6],[7.2,'click',1.0],[7.28,'chime',0.35],
+    [15.85,'click',1.0],
+    [16.8,'whoosh',0.6],[17.5,'pop',0.95],[17.52,'ping',0.5],[18.55,'click',0.9],[18.95,'click',0.9],
+    [19.8,'whoosh',0.6],[20.4,'pop',0.85],
+    [23.05,'whoosh-short',0.5],[24.2,'click',0.9],[24.5,'click',0.9],[24.8,'click',0.9],[24.9,'chime',0.4],
+    [27.0,'impact-bass-2',0.85],[27.05,'sparkle',0.65],[29.6,'whoosh-cinematic',0.4]
   ]);
 
-  // sparks for bursts
   const SP = []; const cols = ['#25A2CE','#7FD6F2','#E5BD13','#FFFFFF'];
-  for (let i = 0; i < 28; i++) { const s = document.createElement('i'); s.className = 'spark'; s.style.background = cols[i % 4]; $('sparks').appendChild(s); SP.push(s); }
-  function burst(t, at, x, y, n, off, reach) {
-    for (let i = 0; i < n; i++) { const s = SP[off + i], q = p(t, at, 0.8); if (q <= 0 || q >= 1) { if (q >= 1 || t < at) s.style.opacity = 0; continue; }
-      const a = Math.PI*2*i/n + 0.3, d = reach*(0.55 + 0.45*((i*37)%10)/10)*easeOut(q);
-      s.style.opacity = 1 - q; s.style.left = (x + Math.cos(a)*d) + 'px'; s.style.top = (y + Math.sin(a)*d) + 'px'; s.style.transform = `scale(${1.4 - q})`; }
+  for (let i = 0; i < 30; i++) { const s = document.createElement('i'); s.className = 'spark'; s.style.background = cols[i % 4]; $('sparks').appendChild(s); SP.push(s); }
+  function burst(t, at, x, y, n, reach) {
+    for (let i = 0; i < n; i++) { const s = SP[i], q = p(t, at, 0.9); if (q <= 0 || q >= 1) { s.style.opacity = 0; continue; }
+      const a = Math.PI*2*i/n + 0.3, d = reach*(0.5 + 0.5*((i*37)%10)/10)*easeOut(q);
+      s.style.opacity = 1 - q; s.style.left = (x + Math.cos(a)*d) + 'px'; s.style.top = (y + Math.sin(a)*d) + 'px'; s.style.transform = `scale(${1.6 - q})`; }
   }
-  function logged(id, t, at) { const row = $(id), b = row.querySelector('.btn'), on = t >= at; const dip = 1 - 0.1*Math.sin(Math.PI*p(t, at - 0.18, 0.3));
-    b.textContent = on ? '✓ Logged' : 'Call'; b.className = 'btn' + (on ? ' done' : ''); b.style.transform = `scale(${on ? 0.6 + 0.4*back(p(t, at, 0.35)) : dip})`;
-    row.style.borderColor = on ? 'rgba(127,214,242,.6)' : ''; row.style.background = on ? 'rgba(37,162,206,.12)' : ''; return on; }
   function tick(id, t, at) { const row = $(id), c = row.querySelector('.ck'), on = t >= at; c.className = 'ck' + (on ? ' on' : ''); c.textContent = on ? '✓' : '';
-    c.style.transform = `scale(${on ? 0.5 + 0.5*back(p(t, at, 0.35)) : 1})`; row.querySelector('.t').style.opacity = on ? .55 : 1; return on; }
+    c.style.transform = `scale(${on ? 0.5 + 0.5*back(p(t, at, 0.3)) : 1})`; row.querySelector('.t').style.opacity = on ? .55 : 1; return on; }
+  function press(el, t, at, before, after) { const on = t >= at; el.style.transform = `scale(${1 - 0.12*Math.sin(Math.PI*p(t, at - 0.12, 0.3))})`; el.textContent = on ? after : before; el.className = 'btn' + (on ? ' done' : ''); return on; }
+  const type = (el, text, t, a, d) => { el.textContent = text.slice(0, Math.round(text.length*p(t, a, d))); };
+  // a file flies along the line from one person to the next, who lights up and gets a chip
+  function fly(k, t, at, d) { const q = easeInOut(p(t, at, d)); $(k + 'line').style.width = (q*100) + '%'; const doc = $(k + 'doc'), gone = p(t, at + d, 0.18);
+    doc.style.opacity = Math.min(p(t, at - 0.15, 0.15), 1 - gone); doc.style.left = (q*100) + '%';
+    doc.style.transform = `translateY(${-50*Math.sin(Math.PI*q)}px) rotate(${-10 + 20*q}deg) scale(${1 - 0.6*gone})`;
+    const got = t >= at + d, to = $(k + 'to'); to.style.borderColor = got ? 'var(--blue)' : 'rgba(255,255,255,.3)'; to.style.boxShadow = got ? '0 0 30px rgba(37,162,206,.7)' : 'none';
+    to.style.transform = `scale(${1 + 0.24*Math.sin(Math.PI*p(t, at + d, 0.35))})`;
+    const c = $(k + 'chip'), cq = p(t, at + d + 0.05, 0.35); c.style.opacity = Math.min(1, cq*3); c.style.transform = `scale(${0.7 + 0.3*back(cq)})`; }
 
   window.seek = function (t) {
-    for (const k in S) $(k).style.opacity = sceneOpacity(t, S[k]);
-    // background drift
-    $('g1').style.transform = `translate(${40*Math.sin(t*0.21)}px,${30*Math.cos(t*0.17)}px)`;
-    $('g2').style.transform = `translate(${-50*Math.sin(t*0.16)}px,${36*Math.sin(t*0.23)}px)`;
-    $('g3').style.transform = `translate(${60*Math.cos(t*0.13)}px,${-30*Math.sin(t*0.19)}px) scale(${1 + 0.1*Math.sin(t*0.3)})`;
-    $('chrome').style.opacity = Math.min(p(t, 3.3, 0.5), 1 - p(t, 41.2, 0.3));
-    wordEls.forEach(([w, at]) => { const q = easeOut(p(t, at, 0.5)); w.style.opacity = q; w.style.transform = `translateY(${44*(1-q)}px)`; });
-    rises.forEach(([e, at]) => { const q = easeOut(p(t, at, 0.55)); e.style.opacity = q; e.style.transform = `translateY(${28*(1-q)}px)`; });
-    pops.forEach(([e, at]) => { const q = p(t, at, 0.5); e.style.opacity = Math.min(1, q*3); e.style.transform = `scale(${0.82 + 0.18*back(q)}) translateY(${18*(1-easeOut(q))}px)`; });
+    for (const k in S) $(k).style.opacity = win(t, S[k], 0.2);
+    for (const k in SUBS) $(k).style.opacity = win(t, SUBS[k], 0.16);
+    $('g1').style.transform = `translate(${60*Math.sin(t*0.4)}px,${40*Math.cos(t*0.33)}px)`;
+    $('g2').style.transform = `translate(${-70*Math.sin(t*0.3)}px,${50*Math.sin(t*0.45)}px)`;
+    $('chrome').style.opacity = Math.min(p(t, 1.95, 0.3), 1 - p(t, 29.35, 0.2));
+    wordEls.forEach(([w, at]) => { const q = easeOut(p(t, at, 0.36)); w.style.opacity = q; w.style.transform = `translateY(${44*(1-q)}px)`; });
+    rises.forEach(([e, at]) => { const q = easeOut(p(t, at, 0.4)); e.style.opacity = q; e.style.transform = `translateY(${26*(1-q)}px)`; });
+    pops.forEach(([e, at]) => { const q = p(t, at, 0.36); e.style.opacity = Math.min(1, q*3); e.style.transform = `scale(${0.8 + 0.2*back(q)}) translateY(${16*(1-easeOut(q))}px)`; });
 
-    // S0
-    { const q = easeOut(p(t, 0.2, 0.9)); $('s0logo').style.opacity = q; $('s0logo').style.transform = `scale(${1.12 - 0.12*q})`; }
-    // S1: button press
-    { const press = Math.sin(Math.PI*p(t, 5.05, 0.35)); const b = $('s1btn'); const saved = t >= 5.25;
-      b.style.transform = `scale(${1 - 0.1*press})`; b.textContent = saved ? '✓ Saved' : 'Save lead'; b.className = 'btn' + (saved ? ' done' : ''); }
-    // S2: calls get logged
-    { const n = [logged('c0', t, 12.3), logged('c1', t, 13.5), logged('c2', t, 14.3)].filter(Boolean).length; $('s2tally').textContent = n + ' of 3 done';
-      burst(t, 12.3, 1730, 418, 14, 0, 130); }
-    // S3: Dana moves down the board
-    { const y0 = 318, y1 = 494, y2 = 670; const a = easeInOut(p(t, 17.5, 0.6)), b = easeInOut(p(t, 19.0, 0.6));
-      const c = $('chip'); c.style.opacity = easeOut(p(t, 17.0, 0.4)); c.style.top = (y0 + (y1 - y0)*a + (y2 - y1)*b) + 'px';
-      const sc = 1 + 0.06*Math.sin(Math.PI*p(t, 17.5, 0.6)) + 0.06*Math.sin(Math.PI*p(t, 19.0, 0.6)); c.style.transform = `scale(${sc})`;
-      $('n0').textContent = t >= 17.8 ? 3 : 4; $('n1').textContent = t >= 19.3 ? 3 : (t >= 17.8 ? 4 : 3); $('n2').textContent = t >= 19.3 ? 3 : 2;
-      $('n2').style.color = t >= 19.3 ? '#fff' : ''; $('chipamt').textContent = money(910000*easeOut(p(t, 19.4, 1.1))); $('chipamt').style.opacity = p(t, 17.9, 0.3); }
-    // S4: handoff
-    { const q = easeInOut(p(t, 23.3, 0.9)); $('hline').style.width = (q*100) + '%'; const d = $('hdot'); d.style.opacity = Math.min(p(t, 23.1, 0.2), 1 - p(t, 24.25, 0.25)); d.style.left = (q*100) + '%';
-      const got = t >= 24.2; const pn = $('pn'); pn.style.borderColor = got ? 'var(--blue)' : 'rgba(255,255,255,.3)'; pn.style.boxShadow = got ? '0 0 28px rgba(37,162,206,.6)' : 'none'; pn.style.transform = `scale(${got ? 1 + 0.18*Math.sin(Math.PI*p(t, 24.2, 0.4)) : 1})`;
-      const n = [tick('t0', t, 26.4), tick('t1', t, 27.2)].filter(Boolean).length; tick('t2', t, 999); $('s4tally').textContent = (3 - n) + ' open'; }
-    // S5: conditions
-    { $('uw').style.filter = `brightness(${1 - 0.5*p(t, 30.9, 0.5)})`;
-      const n = [tick('k0', t, 33.3), tick('k1', t, 34.0), tick('k2', t, 34.7)].filter(Boolean).length; $('s5tally').textContent = n + ' of 3 in'; $('s5tally').style.color = n === 3 ? 'var(--yel)' : ''; }
-    // S6: finish
-    { const q = easeInOut(p(t, 36.9, 1.8)); $('fill').style.width = (42 + 58*q) + '%';
-      [...$('steps').children].forEach((s, i) => { s.style.color = (42 + 58*q) >= i*20 - 1 ? '#fff' : ''; });
-      const f = p(t, 38.75, 0.55); $('funded').style.opacity = Math.min(1, f*3); $('funded').style.transform = `scale(${0.7 + 0.3*back(f)})`;
-      const a = easeOut(p(t, 39.15, 0.5)); $('famt').style.opacity = a; $('famt').textContent = money(910000*easeOut(p(t, 39.15, 1.0)));
-      const s = easeOut(p(t, 39.9, 0.5)); $('fsub').style.opacity = s; $('fsub').style.transform = `translateY(${20*(1-s)}px)`;
-      burst(t, 38.75, 960, 590, 28, 0, 420); }
+    { const q = easeOut(p(t, 0.1, 0.6)); $('openlogo').style.opacity = q; $('openlogo').style.transform = `scale(${1.14 - 0.14*q})`; }
+    // the call: rings pulse until answered at 3.5
+    { const ans = t >= 3.5; ['r1','r2'].forEach((id, i) => { const ph = (((t - 2.2 - i*0.33) % 0.65) + 0.65) % 0.65 / 0.65, live = t > 2.2 && !ans; const e = $(id), sz = 150 + 150*ph;
+        e.style.width = e.style.height = sz + 'px'; e.style.margin = `${-sz/2}px 0 0 ${-sz/2}px`; e.style.opacity = live ? 0.7*(1 - ph) : 0; });
+      $('ans').style.transform = `scale(${1 - 0.12*Math.sin(Math.PI*p(t, 3.38, 0.3))})`;
+      $('callbtns').style.display = t >= 3.75 ? 'none' : 'flex'; const secs = Math.max(0, Math.floor((t - 3.5)*2.2));
+      $('callstat').textContent = ans ? 'On call · 0:0' + Math.min(9, secs) : 'Incoming call'; $('callstat').style.color = ans ? 'var(--sky)' : '';
+      const q = p(t, 3.9, 0.36); $('quote').style.display = t >= 3.75 ? 'block' : 'none'; $('quote').style.opacity = Math.min(1, q*3); $('quote').style.transform = `scale(${0.8 + 0.2*back(q)})`; }
+    // intake: fields type themselves, then save
+    { type($('f-name'), 'Dana Whitfield', t, 5.7, 0.5); type($('f-phone'), '(949) 555-0142', t, 6.2, 0.4); type($('f-area'), 'Irvine · up to $950K', t, 6.6, 0.45);
+      press($('savebtn'), t, 7.2, 'Save lead', '✓ Saved'); }
+    // the board: Dana rides the track
+    { let pos = 0; MOVES.forEach(([at]) => pos += easeInOut(p(t, at, 0.4)));
+      const x = pos/N*TW; $('tfill').style.width = x + 'px'; const r = $('rider'); const w = 300; r.style.left = Math.min(TW - w + 40, Math.max(-40, x - w/2)) + 'px';
+      const hop = MOVES.reduce((a, [at]) => a + Math.sin(Math.PI*p(t, at, 0.4)), 0); r.style.transform = `translateY(${-16*hop}px) scale(${1 + 0.08*hop})`;
+      r.style.opacity = easeOut(p(t, 8.65, 0.25)); r.style.borderColor = pos >= N ? 'var(--yel)' : ''; r.style.boxShadow = pos >= N ? '0 0 40px rgba(229,189,19,.8)' : '';
+      nodes.forEach((n, i) => { const on = pos >= i - 0.02; n.className = 'node' + (on ? ' on' : ''); nlabs[i].className = 'nlab' + (Math.round(pos) === i ? ' on' : '');
+        const arr = i ? MOVES[i-1][0] + 0.38 : 0; n.style.transform = `scale(${1 + 0.7*Math.sin(Math.PI*p(t, arr, 0.35))})`; }); }
+    $('amt1').textContent = money(910000*easeOut(p(t, 9.3, 0.8)));
+    // the contract gets signed, then handed off
+    $('sigp').setAttribute('stroke-dashoffset', 330*(1 - easeInOut(p(t, 14.05, 0.8))));
+    press($('handbtn'), t, 15.85, 'Hand off to Priya', '✓ Sent to Priya');
+    fly('h4', t, 16.8, 0.7); tick('t0', t, 18.55); tick('t1', t, 18.95);
+    fly('h5', t, 19.8, 0.6);
+    { $('uw').style.filter = `brightness(${1 - 0.5*p(t, 23.05, 0.3)})`;
+      const n = [tick('k0', t, 24.2), tick('k1', t, 24.5), tick('k2', t, 24.8)].filter(Boolean).length; $('s5tally').textContent = n + ' of 3 in'; $('s5tally').style.color = n === 3 ? 'var(--yel)' : ''; }
+    { const f = p(t, 27.0, 0.45); $('funded').style.opacity = Math.min(1, f*3); $('funded').style.transform = `scale(${0.6 + 0.4*back(f)})`;
+      const a = easeOut(p(t, 27.3, 0.4)); $('famt').style.opacity = a; $('famt').textContent = money(910000*easeOut(p(t, 27.3, 0.9)));
+      const u = easeOut(p(t, 28.2, 0.4)); $('fsub').style.opacity = u; $('fsub').style.transform = `translateY(${20*(1-u)}px)`;
+      burst(t, 27.0, 960, 520, 30, 520); }
   };
   window.seek(0);
 </script></body></html>
