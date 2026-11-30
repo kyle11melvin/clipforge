@@ -246,12 +246,21 @@ function storyView(f){const sv=f.story||{},can=st.role==="lo";
   return panel("Loan story","Written by the loan officer for the handoff",can&&!st.editStory?`<button class="btn q" data-a="editstory">${sfilled(f)?"Edit":"Write it"}</button>`:"",
    st.editStory?`<form id="story" class="pb" style="display:flex;flex-direction:column;gap:12px">${SPARTS.map(([k,l])=>`<label class="f">${l}<textarea id="st-${k}" style="font:inherit;min-height:76px" placeholder="${l}: the short version the processor needs">${esc(sv[k]||"")}</textarea></label>`).join("")}<div class="formrow"><button class="btn" type="submit">Save loan story</button><button class="btn q" type="button" data-a="editstory">Cancel</button></div></form>`
    :`<div class="rows">${SPARTS.map(([k,l])=>`<div class="row" style="align-items:flex-start"><span class="by" style="flex:0 0 110px;padding-top:3px">${l}</span><span class="m note" style="flex:1 1 260px">${sv[k]?esc(sv[k]):'<span class="sub">Not written yet.</span>'}</span></div>`).join("")}</div>`,1)}
+F.ew.story={income:"RN at the VA hospital, 6 years. Base plus night differential, two-year history on both. Buying with her sister, who is not on the loan.",credit:"Mid score 748. No lates. One authorized-user card to leave alone.",liabilities:"Car lease $389 a month. Student loans on an income-based plan, $212 a month documented.",assets:"$71,000 in savings for 10% down and closing costs. $15,000 gift from her sister, letter still needed.",other:"Works nights, call after 3 pm. Seller wants a 30-day close. Condo, HOA is $410 a month."};
+F.cj.story={income:"Retired Navy chief. Pension plus VA disability, award letter in the file. Part-time contractor income is not being used.",credit:"Mid score 701. Paid collection from 2021 with a letter of explanation.",liabilities:"One car loan, $455 a month. No other debt.",assets:"$42,000 in savings. $0 down. Funding fee exempt per the award letter.",other:"Second use of VA entitlement, prior loan paid off, restoration is in process. Referred by Noah Fields."};
+F.mt.story={income:"Teacher, salaried on a 10-month contract. Husband is self-employed, two years of returns, income averaged.",credit:"Mid scores 664 and 690, the lower one is used. One medical collection, not required to pay.",liabilities:"Two car loans, $780 a month combined. Daycare disclosed.",assets:"3.5% down from their own savings. Down payment assistance second for closing costs.",other:"FHA. Tight on ratios, approved through automated underwriting with reserves. Appraisal already back at value."};
+F.ba.story={income:"Army veteran, now a federal employee, GS-11. Four years on the job.",credit:"Mid score 735. Clean.",liabilities:"Student loan $260 a month. One card paid monthly.",assets:"$28,000 in savings and a retirement account. $0 down.",other:"All conditions cleared. Waiting on title to release the final settlement statement. Closing is in 3 days."};
+const ORDER=["Before submission","Before docs","Before funding"];
+const mc=(plain,who,done)=>({raw:"Added by the team, not from the underwriter.",plain,who,short:plain.replace(/\.$/,"").toLowerCase(),when:"Before submission",done:!!done,manual:true});
+const sortConds=f=>f.conds.sort((a,b)=>ORDER.indexOf(a.when)-ORDER.indexOf(b.when));
+F.ew.conds=[mc("Signed gift letter from her sister.","Borrower"),mc("Fully signed purchase contract with all addenda.","Loan officer",true),mc("HOA contact for the condo questionnaire.","Loan officer")];
+F.cj.conds=[mc("Proof the prior VA loan was paid off.","Borrower"),mc("VA disability award letter, current year.","Borrower",true)];
 F.mh.conds[0].done=true;F.mh.conds[2].done=true;
 let leads=[{id:"rc",n:"Renee Castillo",sub:"VA · agent referral",chip:"New today",k:"r"},{id:"op",n:"Owen Park",sub:"Conventional · open house",chip:"Day 3",k:""}];
 const pre=[{id:"ps",n:"Priti Shah",amt:850000,sub:"Conventional",chip:"Wed call",k:"b"},{id:"lb",n:"Luke Brennan",amt:640000,sub:"VA Home Loan",chip:"Wed call",k:"b"}];
 const shop=[{id:"hk",n:"Hana Kim",amt:515000,sub:"FHA · offer out",chip:"Tue update",k:""}];
 const calls=[["TR","Tom Reyes","Realtor · sent you Marcus. <span class='late'>21 days since you talked</span>"],["PS","Priti Shah","Pre-approved $850K · offer went in Saturday"],["MH","Marcus Hale","In contract · one bank statement from clear to close"]];
-const st={role:"lo",view:"today",file:"mh",modal:null,fil:"All",bell:false,newTask:false,lead:false,pasteLead:false,draft:null,ftab:"details",editStory:false,signed:false,editNotes:false,lo:null,intake:false,paste:false,raw:false,called:{}};
+const st={role:"lo",view:"today",file:"mh",modal:null,fil:"All",bell:false,newTask:false,lead:false,pasteLead:false,draft:null,ftab:"details",editStory:false,addCond:false,signed:false,editNotes:false,lo:null,intake:false,paste:false,raw:false,called:{}};
 const cnt=f=>[f.conds.filter(c=>c.done).length,f.conds.length];
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),2200)}
 function text(f){const first=f.n.split(" ")[0],mine=f.conds.filter(c=>!c.done&&c.who==="Borrower"),ours=f.conds.filter(c=>!c.done).length-mine.length;
@@ -282,7 +291,7 @@ function loPipe(){const col=(t,xs,sum)=>`<div class="glass col in"><div class="c
 function fileView(){const f=F[st.file],[got,tot]=cnt(f),me=st.role==="lo"?"Kyle":"Priya";let shown="";
   const list=f.conds.length?`<div class="rows">${f.conds.map((c,i)=>{const g=c.when!==shown?`<div class="pb by" style="padding-block:8px;background:rgba(0,0,0,.25)">${c.when}</div>`:"";shown=c.when;
      return g+`<label class="cond ${c.done?"done":""}"><input type="checkbox" data-cond="${i}" ${c.done?"checked":""}><span class="m ${st.raw?"raw":""}">${esc(st.raw?c.raw:c.plain)}</span><span class="pill ${c.who==="Borrower"&&!c.done?"b":""}">${c.who==="Borrower"?f.n.split(" ")[0]:c.who}</span></label>`}).join("")}</div>`
-   :`<div class="pb sub">No conditional approval yet. When the underwriter sends it, paste it here and the checklist builds itself.</div>`;
+   :`<div class="pb sub">Nothing outstanding yet. Add a condition yourself, or paste the underwriter's approval when it arrives and the checklist builds itself.</div>`;
   return`<section class="glass in"><div class="hero" style="padding-bottom:8px"><div><span class="eb">${STAGES[f.st]} · ${f.prod}</span><h1 style="font-size:clamp(28px,4.4vw,44px)">${f.n}</h1>
      <div class="facts"><div><span>Loan</span><b style="color:var(--blue)">${money(f.amt)}</b></div><div><span>Property</span><b>${f.addr?esc(f.addr):"Not yet"}</b></div><div><span>Closes</span><b>${f.coe}</b></div><div><span>Agent</span><b>${f.agent}</b></div></div>${P[st.file]?`<button class="btn q" data-person="${st.file}" style="margin-top:14px">Open client card</button>`:""}${f.addr?"":`<form id="addr" class="formrow" style="margin-top:12px;max-width:460px"><label class="f">Property address<input type="text" id="ad-t" placeholder="Street, city" required></label><button class="btn" type="submit">Add</button></form>`}</div>
      <div class="clock"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="6"/><circle cx="32" cy="32" r="26" fill="none" stroke="#48C8D0" stroke-width="6" stroke-linecap="round" stroke-dasharray="163.4" stroke-dashoffset="${163.4*(1-f.days/21)}" transform="rotate(-90 32 32)"/></svg><div><b>${f.days}</b><span>days to close</span></div></div></div>
@@ -290,8 +299,8 @@ function fileView(){const f=F[st.file],[got,tot]=cnt(f),me=st.role==="lo"?"Kyle"
      <div class="ph" style="border-top:1px solid var(--line);border-bottom:0"><span class="sub">Ball is with <b style="color:#fff">${f.ball}</b></span>${f.st<LAST?`<button class="btn" data-a="adv">Move to ${STAGES[f.st+1]} →</button>`:`<span class="pill y">Funded</span>`}</div></section>
   ${ftabs(f)}
   ${st.ftab==="story"?storyView(f):`<div class="grid2"><div class="stack">
-   ${panel("Conditions",tot?`${got} of ${tot} in`:"",`<div style="display:flex;gap:8px;flex-wrap:wrap">${tot?`<div class="seg"><button data-a="plain" aria-pressed="${!st.raw}">Plain words</button><button data-a="raw" aria-pressed="${st.raw}">Underwriter's</button></div>`:""}<button class="btn q" data-a="paste">Paste approval</button></div>`,
-     (st.paste?`<div class="pb"><textarea id="ta" aria-label="Underwriter approval">${esc(APPROVAL)}</textarea><div class="formrow" style="margin-top:10px"><button class="btn" data-a="convert">Turn into plain words</button><button class="btn q" data-a="paste">Cancel</button></div></div>`:"")+list,1)}
+   ${panel("Conditions",tot?`${got} of ${tot} in`:"",`<div style="display:flex;gap:8px;flex-wrap:wrap">${tot?`<div class="seg"><button data-a="plain" aria-pressed="${!st.raw}">Plain words</button><button data-a="raw" aria-pressed="${st.raw}">Underwriter's</button></div>`:""}<button class="btn q" data-a="addcond">+ Add condition</button><button class="btn q" data-a="paste">Paste approval</button></div>`,
+     (st.addCond?`<form id="condf" class="pb formrow" style="border-bottom:1px solid var(--line)"><label class="f" style="flex:3 1 260px">What is needed<input type="text" id="cd-t" placeholder="Signed purchase contract with all addenda" required></label><label class="f">Owed by<select id="cd-w"><option value="Borrower">${f.n.split(" ")[0]} (borrower)</option><option>Loan officer</option><option>Processor</option><option>Title</option><option>Insurance agent</option></select></label><label class="f">Needed<select id="cd-n">${ORDER.map(o=>`<option>${o}</option>`).join("")}</select></label><button class="btn" type="submit">Add</button></form>`:"")+(st.paste?`<div class="pb"><textarea id="ta" aria-label="Underwriter approval">${esc(APPROVAL)}</textarea><div class="formrow" style="margin-top:10px"><button class="btn" data-a="convert">Turn into plain words</button><button class="btn q" data-a="paste">Cancel</button></div></div>`:"")+list,1)}
    ${tot?panel("Text to "+f.n.split(" ")[0],"Writes itself from what's still owed",`<button class="btn" data-a="copy">Copy</button>`,`<div class="pb msgs"><div class="bub" id="txt">${esc(text(f))}</div></div>`,2):""}
    ${panel("Update for the agent","Writes itself from where the file stands",`<button class="btn" data-a="copyagent">Copy</button>`,`<div class="pb msgs"><div class="bub">${esc(agentText(f))}</div></div>`,3)}
   </div><div class="stack">
@@ -478,7 +487,7 @@ document.addEventListener("click",e=>{const t=e.target;
   const cv=t.closest("[data-copyv]");if(cv){try{navigator.clipboard.writeText(cv.dataset.copyv).then(()=>toast("Copied"),()=>toast("Copy is blocked here"))}catch(err){toast("Copy is blocked here")}return}
   const r=t.closest("[data-r]");if(r){st.role=r.dataset.r;st.view=st.role==="mg"?"branch":"today";st.intake=false;step=st.role==="pr"?6:st.role==="mg"?8:0;st.newTask=false;render();return}
   const c=t.closest("[data-call]");if(c){st.called[c.dataset.call]=1;render();toast("Call logged");return}
-  const fl=t.closest("[data-file]");if(fl){st.modal=null;st.ftab="details";st.editStory=false;st.file=fl.dataset.file;st.view="file";st.paste=false;st.raw=false;step=st.role==="pr"?6:st.role==="mg"?8:3;render();window.scrollTo(0,0);return}
+  const fl=t.closest("[data-file]");if(fl){st.modal=null;st.ftab="details";st.editStory=false;st.addCond=false;st.file=fl.dataset.file;st.view="file";st.paste=false;st.raw=false;step=st.role==="pr"?6:st.role==="mg"?8:3;render();window.scrollTo(0,0);return}
   const a=t.closest("[data-a]");if(!a)return;const k=a.dataset.a,f=F[st.file];
   if(k==="intake"||k==="intake2"){st.lead=true;st.modal=null;st.draft=null;st.pasteLead=false;step=1;render();const n=$("l-n");if(n)n.focus();return}
   if(k==="pastelead"){st.pasteLead=!st.pasteLead;render();return}
@@ -488,9 +497,10 @@ document.addEventListener("click",e=>{const t=e.target;
   if(k==="backbranch"){st.view="branch";render();return}
   if(k==="editnotes"){st.editNotes=!st.editNotes;render();return}
   if(k==="editstory"){st.editStory=!st.editStory;render();return}
+  if(k==="addcond"){st.addCond=!st.addCond;st.paste=false;render();const i=$("cd-t");if(i)i.focus();return}
   if(k==="copyagent"){const x=agentText(f);try{navigator.clipboard.writeText(x).then(()=>toast("Agent update copied"),()=>toast("Copy is blocked here"))}catch(err){toast("Copy is blocked here")}return}
   if(k==="paste")st.paste=!st.paste;
-  else if(k==="convert"){const p=parse($("ta").value);if(!p.length){toast("No numbered conditions found");return}f.conds=p;f.st=Math.max(f.st,6);f.ball=f.n.split(" ")[0];st.paste=false;st.raw=false;toast(p.length+" conditions, in plain words")}
+  else if(k==="convert"){const p=parse($("ta").value);if(!p.length){toast("No numbered conditions found");return}f.conds=f.conds.filter(c=>c.manual).concat(p);sortConds(f);f.st=Math.max(f.st,6);f.ball=f.n.split(" ")[0];st.paste=false;st.raw=false;toast(p.length+" conditions, in plain words")}
   else if(k==="plain")st.raw=false;else if(k==="raw")st.raw=true;
   else if(k==="adv"){f.st++;f.ball=["","","","Kyle","Priya","Underwriter",f.n.split(" ")[0],"Underwriter","Title","Done"][f.st]||f.ball;toast("Moved to "+STAGES[f.st])}
   else if(k==="handoff"){handoff(st.file);toast("Handed off to Priya")}
@@ -502,6 +512,8 @@ document.addEventListener("change",e=>{const du=e.target.closest("[data-due]");i
   const c=e.target.closest("[data-cond]");if(c){F[st.file].conds[+c.dataset.cond].done=c.checked;render()}});
 document.addEventListener("submit",e=>{e.preventDefault();
   if(e.target.id==="signin"){st.signed=true;st.role="lo";st.view="today";step=0;render();toast("Signed in as Kyle");return}
+  if(e.target.id==="condf"){const f=F[st.file],me=st.role==="lo"?"Kyle":"Priya",tx=$("cd-t").value.trim(),who=$("cd-w").value,c=mc(tx,who);c.when=$("cd-n").value;c.raw="Added by "+me+", not from the underwriter.";f.conds.push(c);sortConds(f);st.addCond=false;
+    const to=who==="Loan officer"?"lo":who==="Processor"?"pr":null;if(to&&to!==st.role)notify(to,me+" added a condition on "+f.n,tx,{file:st.file});render();toast("Condition added");return}
   if(e.target.id==="story"){const f=F[st.file];f.story={};SPARTS.forEach(([k])=>f.story[k]=$("st-"+k).value.trim());st.editStory=false;render();toast("Loan story saved");return}
   if(e.target.id==="addr"){const f=F[st.file];f.addr=$("ad-t").value.trim();render();toast("Property address added");return}
   if(e.target.id==="notesf"){P[st.modal].notes=$("n-t").value.trim();st.editNotes=false;render();toast("Notes saved");return}
