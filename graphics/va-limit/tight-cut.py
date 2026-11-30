@@ -24,6 +24,12 @@ KEEP = [("a", 5.00, 12.05, 1),      # FACE A   (the Thanksgiving greeting, 1.2-5
         ("c", 69.90, 74.58, 1),     # cutaway  With the 2027 county loan limits, he's only gonna have to do $65,000 down.
         ("c", 74.78, 81.08, 1),     # cutaway  Same veteran, same property, $30,000 less out of pocket. That's why these numbers matter.
         ("d", 1.04, 6.30, 1.06)]    # FACE D   Veterans, did you know you could use your VA loan twice? Message me for more details.
+# SHORT=1 (2026-11-29, his question: "what if we cut out the 95, 65, $30,000 difference?"): the three money lines go,
+# the multi-unit line runs on through "using his VA benefit", and the ending follows it. 41.6 s. Writes cut-short.mp4.
+import os
+SHORT = bool(os.environ.get("SHORT"))
+if SHORT: KEEP = KEEP[:5] + [("c", 55.52, 64.00, 1), KEEP[-1]]
+OUT = "videos/va-limit2/cut-short.mp4" if SHORT else "videos/va-limit2/cut.mp4"
 DROP = {"um", "uh", "uf"}
 clips = sorted({k[0] for k in KEEP})
 KEEP = [(c, round(a * FPS) / FPS, round(b * FPS) / FPS, z) for c, a, b, z in KEEP]     # every edge on a source frame
@@ -40,13 +46,13 @@ fc.append("".join(labels) + f"concat=n={len(KEEP)}:v=1:a=1[v][a]")
 ins = [x for c in clips for x in ("-i", f"videos/va-limit2/{c}.mp4")]
 subprocess.run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", ";".join(fc), "-map", "[v]", "-map", "[a]",
                 "-c:v", "libx264", "-crf", "15", "-preset", "fast", "-g", "30", "-r", str(FPS), "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
-                "videos/va-limit2/cut.mp4"], check=True)
+                OUT], check=True)
 words = []
 for (c, a, b, z), s in zip(KEEP, starts):
     for w in json.load(open(f"{sys.argv[1]}/{c}/transcript.json")):
         mid = (w["start"] + w["end"]) / 2
         if a - .03 <= mid <= b + .03 and w["text"].lower().strip(".,?") not in DROP:
             words.append({"text": w["text"], "start": round(s + max(w["start"], a) - a, 2), "end": round(s + min(w["end"], b) - a, 2), "id": f"w{len(words)}"})
-json.dump(words, open("videos/va-limit2/transcript.json", "w"), indent=2)
+json.dump(words, open(OUT.replace("cut", "transcript").replace(".mp4", ".json"), "w"), indent=2)
 print("length", round(t, 2), "cuts at", [round(s, 2) for s in starts])
 print(" | ".join(f"{w['start']:.2f} {w['text']}" for w in words))
