@@ -241,19 +241,18 @@ html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#131413
   const pops = [...document.querySelectorAll('[data-pop]')].map(e => [e, +e.dataset.pop, e.dataset.sfx || 'pop']);
 
   // sound cues [time, name, gain]: every data-pop, every stage move, then the hand-placed ones
-  window.CUES = pops.filter(x => x[2] !== 'none').map(([e, at, n]) => [at, n, n === 'pop' ? 0.6 : (n === 'yes' || n === 'ctc') ? 1.0 : 0.5]).concat(
-    MOVES.map(([at]) => [at, 'whoosh-short', 0.55]), MOVES.slice(0, N - 2).map(([at]) => [at + 0.38, 'pop', 0.75]), [
-    [2.3,'ring',0.85],[2.7,'ring',0.85],[3.1,'ring',0.85],[3.5,'click',1.0],[3.9,'pop',0.7],
-    [5.7,'typing',0.6],[7.2,'click',1.0],[7.28,'chime',0.35],
+  // Kyle, 2026-11-30: "stop doing all the sound effects, the same things". Only sounds that tell the story:
+  // the phone rings, a ding at pre-approved, a "yes" at the accepted offer, the clock ticking through the 21 days,
+  // the climb at clear to close, the fanfare and a cheer at funded. No pops, whooshes, clicks or typing.
+  const TICKS = []; for (let x = 17.0; x < 30.45; x += 0.5) TICKS.push([x, 'click-soft', x < 18 ? 0.9 : 0.45]);
+  window.CUES = [
+    [2.3,'ring',0.9],[2.7,'ring',0.9],[3.1,'ring',0.9],
     [10.1,'ding',1.0],
-    [16.0,'click-soft',1.0],[16.3,'click-soft',1.0],[16.6,'click-soft',1.0],[17.15,'click',1.0],
-    [18.1,'whoosh',0.6],[18.8,'pop',0.95],[18.82,'ping',0.5],[19.85,'click',0.9],[20.25,'click',0.9],
-    [21.1,'whoosh',0.6],[21.7,'pop',0.85],
-    [25.45,'whoosh',0.75],[26.15,'sparkle',0.5],[29.0,'click',0.9],[29.4,'click',0.9],[29.6,'chime',0.4],
-    [30.65,'ctc',1.0],[30.7,'sparkle',0.6],[30.75,'cheer',0.45],
-    [32.7,'impact-bass-2',0.4],[32.72,'fanfare',1.0],[32.9,'cheer',0.8],
-    [35.2,'whoosh-short',0.5],[35.5,'sparkle',0.6],[35.6,'yes',0.8],[39.1,'whoosh-short',0.4],[39.5,'ding',0.7]
-  ]);
+    [16.25,'yes',1.0],
+    [30.65,'ctc',1.0],
+    [32.72,'fanfare',1.0],[32.9,'cheer',0.8]
+  ].concat(TICKS);
+
 
   const SP = []; const cols = ['#25A2CE','#7FD6F2','#E5BD13','#FFFFFF'];
   for (let i = 0; i < 30; i++) { const s = document.createElement('i'); s.className = 'spark'; s.style.background = cols[i % 4]; $('sparks').appendChild(s); SP.push(s); }

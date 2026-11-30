@@ -87,3 +87,11 @@ clipforge videos do.
 - "Clear To Close!" is now a full-width hit with a burst, the climb sting and a short cheer, then "Funded!" lands
   with a synthesised fanfare and the cheer again (Runway crowd cheer, 5 credits, 285 left).
 - About 35.5 s.
+
+## Cut 6 sound pass
+
+Before cut 6 went out Kyle added: "stop doing all the sound effects, the same things". He named the beats that should
+make noise: the phone rings, pre-approved, the contract is accepted ("yes"), the clock starts, 21 days later we close.
+`window.CUES` is now a hand list only: three rings, a ding, the "yes" sting, a soft tick every half second from
+contract to clear to close, the climb, then fanfare and cheer at funded. No pops, whooshes, clicks, typing or chimes;
+`data-pop` no longer makes sound. Standing rule for this project: one sound per story beat, nothing decorative.
