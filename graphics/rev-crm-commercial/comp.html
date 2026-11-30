@@ -242,7 +242,7 @@ html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#131413
   // sound cues [time, name, gain]: every data-pop, every stage move, then the hand-placed ones
   window.CUES = pops.filter(x => x[2] !== 'none').map(([e, at, n]) => [at, n, n === 'pop' ? 0.6 : (n === 'yes' || n === 'ctc') ? 1.0 : 0.5]).concat(
     MOVES.map(([at]) => [at, 'whoosh-short', 0.55]), MOVES.slice(0, N - 1).map(([at]) => [at + 0.38, 'pop', 0.75]), [
-    [0.1,'whoosh-cinematic',0.45],[0.5,'impact-bass-1',0.5],
+    [0.1,'whoosh-cinematic',0.3],[0.5,'impact-bass-1',0.5],
     [2.1,'ring',0.85],[2.55,'ring',0.85],[3.0,'ring',0.85],[3.5,'click',1.0],[3.9,'pop',0.7],
     [5.7,'typing',0.6],[7.2,'click',1.0],[7.28,'chime',0.35],
     [10.1,'ding',1.0],
@@ -250,8 +250,8 @@ html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#131413
     [18.1,'whoosh',0.6],[18.8,'pop',0.95],[18.82,'ping',0.5],[19.85,'click',0.9],[20.25,'click',0.9],
     [21.1,'whoosh',0.6],[21.7,'pop',0.85],
     [25.45,'whoosh',0.75],[26.15,'sparkle',0.5],[29.0,'click',0.9],[29.4,'click',0.9],[29.6,'chime',0.4],
-    [32.1,'impact-bass-2',0.85],[32.15,'sparkle',0.65],
-    [34.6,'whoosh-cinematic',0.5],[34.95,'sparkle',0.6],[35.05,'chime',0.5],[38.5,'whoosh-cinematic',0.4]
+    [32.1,'impact-bass-2',0.4],[32.15,'sparkle',0.5],
+    [34.6,'whoosh-short',0.5],[34.95,'sparkle',0.6],[35.05,'chime',0.5],[38.5,'whoosh-short',0.4]
   ]);
 
   const SP = []; const cols = ['#25A2CE','#7FD6F2','#E5BD13','#FFFFFF'];
