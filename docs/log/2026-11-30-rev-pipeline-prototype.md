@@ -1,0 +1,68 @@
+# 2026-11-30 — REV Pipeline clickable prototype
+
+Not an Instagram post. After the commercial (see `2026-11-30-rev-pipeline-commercial.md`) Kyle said "I like the
+promotional video but what are the actual markups of the CRM? I need some actual UI design and see how it flows."
+This session built that: a clickable prototype of a team CRM for his company, for him to text to the owners and
+managers. All data is made up. Nothing from his real book, his Bird Dog, or the production Morning Report is in it.
+
+- `rev-pipeline/index.html` — the whole prototype, one self-contained file, no build step, no saved state.
+- `rev-pipeline/DESIGN.md` — the look, the rules, and what he approved and rejected. Read it before changing anything.
+- Live copy: https://claude.ai/artifact/TzTLmqXgctK4ocdF8fxUJK (shared "anyone with the link"). The artifact is the
+  same file without the `<!doctype>` / `<head>` / `<body>` wrapper; to republish, strip the wrapper so the file starts
+  at `<title>` and publish to that URL.
+- `.claude/skills/impeccable/` — the Impeccable design skill, installed at his request. Its hook is limited to
+  `rev-pipeline/` by `.claude/hooks/impeccable-crm-only.sh`, so it stays out of the video work.
+
+## What is in it
+
+Three roles behind a demo switch: loan officer (Today, Pipeline, People), processor (Today, Board), manager (Branch,
+Morning Report). Reports, Settings and Sign out are in the menu.
+
+- Pipeline board from Lead to Clear To Close. Cards show name, amount, loan type and one pill. Drag a card with a
+  mouse, or tap it. A forward move asks for a follow-up; moving to In Contract asks for the address, appraisal
+  contingency, loan contingency and close of escrow, and fires confetti (so does Funded: REV shoots confetti guns at
+  office signings).
+- Loan file: paste the underwriter's approval and get a "Borrower version" of the conditions, an "Email to client"
+  that opens his mail app with the borrower's address and the needs list, a thread between loan officer and processor
+  with tagging, the loan story, key dates, and a text and an agent update that write themselves.
+- Client card pop-up from any name: next step, log a touch, follow-up, mark lost with a reason and reopen.
+- Today: call list, tasks with a jot line, and a five-week closing calendar.
+- Manager: branch numbers, a drill-down per loan officer, and the Morning Report with flags and an email export.
+
+## What Kyle said, in order, and what it changed
+
+- "Is there anything else you'd use for just a demo or prototype?" He wanted additions to the prototype, not another
+  video. Asking that twice was the signal.
+- Colours and fonts "a little off": the design system artifact disagreed with gorevmortgage.com. The live site won.
+  Then "a little less neon or green... more black".
+- Reminders as a top tab, the numbered 1 to 9 demo strip, the client card as its own tab: all removed.
+- "I don't wanna overload anyone... too many features and too many tabs, and people stop using them." This became the
+  main rule. Five tabs went to three, settings and reports were cut back, two loan-file panels merged.
+- "Imagine someone that's never used it before": every card and loan file now opens with a Next step box, and every
+  stage move has a Back button.
+- "Ball is with Marcus" became "Owner: Marcus". "Plain words" became "Borrower version" (he picked it from five).
+- From Bird Dog he asked for: the + New menu, creating an agent from the referring-agent box, the jot line, mark
+  lost, drag and drop with a follow-up prompt, a date box that opens the calendar anywhere you click.
+- He tested a real underwriter PDF paste and most conditions came back as a placeholder. The reader was rebuilt
+  (wrapped lines, numbered and headed formats, about forty condition types, a labelled fallback). It is still pattern
+  matching; in a real build a model reads the approval.
+- Post-it notes for jotted tasks: mocked, he agreed to leave them out. Contingency dates on the calendar: left off.
+- "It worked. It popped up on my Outlook": the mailto hand-off for the client email. He then asked for the signature
+  line to be dropped because Outlook adds his.
+
+## Audits
+
+Impeccable's audit, critique and optimize passes drove the phone work: a slim header, stacked cards instead of
+tables, 44 px tap targets, focus handling in pop-ups. The last full pass covered 28 screens at phone and desktop size
+with no script errors, contrast failures, small tap targets or overflow. Tested in headless Chromium and a simulated
+phone only; not on a real iPhone.
+
+## Still open
+
+- GitHub Pages for a link without the Claude bar needs Kyle to switch Pages on in the repo settings; never confirmed.
+- This repo is public, so the prototype and the commercial are public. He has not asked to move them.
+- `PRODUCT.md` for Impeccable (`/impeccable init`) was never written.
+- Bird Dog's "+ New" menu shows one item labelled "undefined" (the paste-a-lead entry). Seen in his screenshot,
+  reported, not fixed; that is the other repo.
+- Feasibility, as told to him: this would be a new app, not Bird Dog extended. A pilot is four to six weeks of
+  evening sessions; the hard parts are ownership, company IT and compliance, and adoption, not the size of the team.

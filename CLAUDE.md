@@ -101,6 +101,10 @@ anything he caught to the checklist in `clipforge-review`. This file only holds 
 
 Parlay Derby (the pool's weekly recap) is a different repo; its notes are in `docs/parlay-derby.md`.
 
+The REV Pipeline prototype (a clickable team CRM demo for his company, 2026-11-30) is not a video job. It lives in
+`rev-pipeline/`; read `rev-pipeline/DESIGN.md` and `docs/log/2026-11-30-rev-pipeline-prototype.md` before touching it.
+Made-up data only, and the `impeccable` skill is the review tool for it.
+
 ## How to work with him
 
 - He reviews on his phone. Deliver video through a private artifact page with a Save MP4 button
