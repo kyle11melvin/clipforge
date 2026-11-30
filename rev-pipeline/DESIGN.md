@@ -188,6 +188,18 @@ focus moves into it and the page behind is inert; when it closes, focus returns 
 - Say "Owner", never "ball" ("Owner: Marcus"). Say "2 of 5 received", not "2 of 5 in".
 - Before adding a feature or a tab, find something to remove.
 
+### Borrowed from Bird Dog (Kyle, 2026-11-30)
+
+- "+ New" is a menu: Lead, Pre-approved buyer, Realtor, Past client, Paste a lead email. The form follows the type.
+- Typing a referring agent who is not on file offers "Create <name>" in the dropdown and adds them as a realtor.
+- The Tasks panel starts with a jot line ("Jot it down so you don't forget"). It adds a task for today and links it
+  to a person when a first name in the text matches exactly one.
+- A lead, buyer or in-contract file can be marked lost with a reason; the record is kept and can be reopened.
+- On the loan officer's pipeline, a card can be dragged to another stage with a mouse. A forward move opens a
+  follow-up prompt (what's next, when, or "No follow-up needed"). Stages past In Contract belong to the processor.
+- Confetti fires from both bottom corners, in brand colours, when a buyer goes In Contract and when a loan is Funded.
+  REV fires confetti guns at office signings. It is skipped for people who ask for reduced motion.
+
 ### Don't:
 
 - Flat mockups, static option sheets, step-by-step walkthrough screens.
