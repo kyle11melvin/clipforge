@@ -200,6 +200,14 @@ focus moves into it and the page behind is inert; when it closes, focus returns 
 - Confetti fires from both bottom corners, in brand colours, when a buyer goes In Contract and when a loan is Funded.
   REV fires confetti guns at office signings. It is skipped for people who ask for reduced motion.
 
+### Pipeline cards and contract dates (Kyle, 2026-11-30)
+
+- A loan officer's pipeline card shows only: name, loan amount, loan type, and one pill. Before contract the pill is
+  the next follow-up; from contract on it is the close of escrow date and days left. Conditions counts stay in the file.
+- Moving a buyer to In Contract opens a "In contract" sheet for the property address, appraisal contingency, loan
+  contingency and close of escrow. Those dates drive the closing clock and Key dates, and "Edit dates" reopens it.
+- The follow-up prompt offers five quick choices or a picked date.
+
 ### Don't:
 
 - Flat mockups, static option sheets, step-by-step walkthrough screens.
