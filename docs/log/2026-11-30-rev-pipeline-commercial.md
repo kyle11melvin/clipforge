@@ -63,3 +63,14 @@ they are in contract, "get your keys on time", and a fun celebration at the end.
   "Get Your Keys On Time." and "Then we celebrate, REV Family style."
 - He asked me to look up REV's own celebrations. Two web searches found nothing about them, so the ending shows a
   generic keys-and-confetti moment and claims nothing specific. Ask him what the real ones look like.
+
+## Cut 5, same day
+
+Kyle on cut 4: "not bad", speed it up a little, and "I hate the continuous music": mix it up by stage, with a sound
+for pre-approval, for contract, for clear to close, and for the finish.
+
+- The 42 s timeline plays in 37 s (`RATE` wrapper at the end of the comp).
+- No bed under the story. `stings.py` synthesises three bell stings (ding, a rising "yes", a four-note climb) for
+  pre-approved, in contract and clear to close; effects carry the rest.
+- Music enters just before "Funded!" (`window.MUSIC_AT`) and `assemble.mjs` cuts the track so its own ending lands on
+  the last frame. Bed gain 0.7 since nothing sits under it now.

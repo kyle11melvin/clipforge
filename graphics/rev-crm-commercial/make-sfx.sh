@@ -7,3 +7,5 @@ cd "$(dirname "$0")"; mkdir -p sfx
 ffmpeg -v error -y -f lavfi -i "sine=frequency=440:duration=0.5" -f lavfi -i "sine=frequency=480:duration=0.5" \
   -filter_complex "[0][1]amix=inputs=2,tremolo=f=22:d=0.7,afade=in:d=0.02,afade=out:st=0.42:d=0.08,volume=2.2" sfx/ring.mp3
 ffmpeg -v error -y -i ../../.agents/skills/media-use/audio/assets/sfx/typing.mp3 -t 1.4 -af "afade=out:st=1.2:d=0.2" sfx/typing.mp3
+# milestone stings (pre-approved, in contract, clear to close)
+python3 -I stings.py sfx && for n in ding yes ctc; do ffmpeg -v error -y -i sfx/$n.wav sfx/$n.mp3 && rm sfx/$n.wav; done
