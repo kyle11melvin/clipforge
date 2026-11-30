@@ -154,7 +154,9 @@ where it returns to, and an X.
 
 ### Pop-ups
 
-Tap any person's name anywhere and their card pops up. Close with the X, a tap outside, or Escape. When one opens,
+Tap any person's name anywhere and their card pops up. The one exception is the pipeline: a buyer who already
+has a loan file (in contract or later) opens the loan file, and the file has an "Open client card" button. On the
+card, "Open loan file" is the first button and the Loans panel comes first. Close with the X, a tap outside, or Escape. When one opens,
 focus moves into it and the page behind is inert; when it closes, focus returns to what opened it.
 
 ## Do's and Don'ts
