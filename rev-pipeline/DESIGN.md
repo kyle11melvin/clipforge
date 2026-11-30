@@ -218,6 +218,12 @@ focus moves into it and the page behind is inert; when it closes, focus returns 
 - In the real build this step is done by an AI model reading the approval, not by patterns. Say so when asked.
 - Never paste text from a real approval into this repo. Test with made-up conditions in the same format.
 
+### Closing calendar on Today (Kyle, 2026-11-30)
+
+- Today's right column ends with a "Closings" mini calendar: five weeks from this week, today outlined, closing days
+  filled teal and tappable, a count badge when two close the same day. The same closings are listed under it with
+  date, name and days left. It replaced the one-line "Closing next" row; it is not an extra panel.
+
 ### Don't:
 
 - Flat mockups, static option sheets, step-by-step walkthrough screens.
