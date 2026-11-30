@@ -119,3 +119,17 @@ Mortgage", "act like you're a marketing genius", and mid-build: "the pictures ar
   credits: the agent on the phone, intake, the approved couple, signing, the processor, the underwriter), with the
   panels as frosted glass on top (`backdrop-filter`).
 - Sound on top of the track: ringtone, ding, "yes", the climb. Credits left: 247 of 320.
+
+## Cut 8: the veteran version
+
+Kyle on cut 7: "Not bad", but it missed the audience: the owners he is pitching are veterans, the company mostly does
+VA home loans, REV should read as "Reach Every Veteran", and it needs Texas.
+
+- Hook is now "Reach / Every / Veteran." on three beats with R, E and V in blue.
+- The buyer is Marcus Hale, a veteran on a VA Home Loan with $0 down, $485,000, in San Antonio. Conditions name the
+  DD-214 and the Certificate of Eligibility; the underwriter sheet uses VA shorthand (COE, NOV, MPR, residual income).
+- Six photos regenerated with one consistent veteran couple, Texas brick ranch homes, live oaks and a flag on the
+  porch (26 credits, 221 of 320 left). "Funded!" sits left so it clears their faces.
+- Keys scene says "Serving those who served." (from the REV voice guide). End card: "Reach Every Veteran. Built by a
+  REV loan officer."
+- Kyle is not a veteran; nothing in the film says he is. One phrase in his note did not transcribe ("and say dammit").
