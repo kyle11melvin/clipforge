@@ -289,8 +289,62 @@ const APPROVAL=`CONDITIONAL APPROVAL - SAMPLE, NOT A REAL LOAN
 003 PTD - MOST RECENT LES REQ'D; BAH/BAS TO BE DOCUMENTED.
 004 PTD - VA NOV / APPRAISAL TO SUPPORT VALUE; MPR REPAIRS, IF ANY, TO BE COMPLETED PRIOR TO CLOSE.
 005 PTF - EOI / HAZARD DEC PAGE W/ MORTGAGEE CLAUSE ISAOA/ATIMA, PREMIUM PAID IN FULL.`;
-const RULES=[[/statement of service/i,"A Statement of Service letter from your command.","Borrower","the Statement of Service"],[/bank stm/i,"Your newest bank statement, every page. A note on any large deposit.","Borrower","the bank statement"],[/\bLES\b/,"Your latest LES (military pay statement).","Borrower","the latest LES"],[/NOV|apprais/i,"The VA appraisal. We order it.","Processor","the VA appraisal"],[/EOI|hazard|insurance/i,"Homeowner's insurance with our lender listed, first year paid.","Insurance agent","homeowner's insurance"],[/gift/i,"A signed gift letter and proof the money moved.","Borrower","the gift letter"],[/title|prelim/i,"Updated title paperwork.","Title","updated title work"]];
-function parse(t){return t.split("\n").map(l=>l.trim().match(/^\d+\s*(PT[DF])?\s*-?\s*(.+)/)).filter(Boolean).map(m=>{const r=RULES.find(x=>x[0].test(m[2]));return{raw:m[2],plain:r?r[1]:"Plain-words version is written here in the real build.",who:r?r[2]:"Processor",short:r?r[3]:"one more item",when:m[1]==="PTF"?"Before funding":"Before docs",done:false}})}
+const RULES=[
+[/statement of service/i,"A Statement of Service letter from your command.","Borrower","the Statement of Service"],
+[/\bLES\b/,"Your latest LES (military pay statement).","Borrower","the latest LES"],
+[/DD-?214/i,"Your DD-214 (discharge papers).","Borrower","the DD-214"],
+[/certificate of eligibility/i,"Your VA Certificate of Eligibility. We pull it.","Processor","the Certificate of Eligibility"],
+[/seller (concession|credit|contribution)|interested party/i,"A worksheet showing the seller's credits. We prepare it.","Processor","the seller credit worksheet"],
+[/right to receive.{0,40}apprais|\(AIR\)|apprais\w*.{0,30}(waiver|acknowledg|delivery)/i,"Your signed notice about receiving a copy of the appraisal.","Borrower","the signed appraisal notice"],
+[/final inspection|1004-?D|completion (cert|report)/i,"A final inspection showing the work is finished. We order it.","Processor","the final inspection"],
+[/\bNOV\b|VA apprais/i,"The VA appraisal. We order it.","Processor","the VA appraisal"],
+[/apprais|\bSSRs?\b/i,"The appraisal and its review reports. We order them.","Processor","the appraisal"],
+[/earnest money|\bEMD\b|\bEM (check|deposit)/i,"Proof your earnest money deposit cleared: a copy of the check or wire, and the bank statement showing it leave your account.","Borrower","proof of the earnest money deposit"],
+[/gift.{0,60}(wire|cashier|transfer)|(wire|cashier).{0,60}gift/i,"Proof the gift money was sent: a copy of the wire or cashier's check.","Borrower","proof of the gift transfer"],
+[/gift letter.{0,60}(original|relationship)|original gift/i,"The original gift letter, signed by the person giving the gift and stating how they are related to you.","Borrower","the original gift letter"],
+[/gift/i,"A gift letter signed by you and the person giving the gift.","Borrower","the signed gift letter"],
+[/liquidat|401\s?\(?k\)?.{0,40}(withdraw|terms)|mutual fund/i,"Proof you cashed out the investment or 401(k): the account statement, and proof the money landed in your bank.","Borrower","proof the funds were cashed out"],
+[/retirement|investment acc|\bIRA\b|401\s?\(?k/i,"Your most recent retirement or investment account statements, every page.","Borrower","the retirement account statements"],
+[/bank st\w*.{0,80}(2|two) mo|(2|two) mo\w*.{0,40}bank st/i,"Your two most recent bank statements, every page.","Borrower","two months of bank statements"],
+[/bank st/i,"Your newest bank statement, every page. A note on any large deposit.","Borrower","the bank statement"],
+[/proof of deposit|source (of|the|any).{0,30}deposit|large deposit/i,"Proof of where a deposit came from, and that it landed in your account.","Borrower","proof of the deposit"],
+[/reserves/i,"Proof of the savings you will have left after closing: recent statements for those accounts.","Borrower","proof of reserves"],
+[/HRAP|DELRAP|FHA approved/i,"The condo has to be on FHA's approved list. We check it.","Processor","the FHA condo approval"],
+[/condo|project approval|HRAP|DELRAP|HOA (cert|quest)/i,"The condo project review. We send the HOA's documents to the underwriter.","Processor","the condo review"],
+[/pay\s?stub/i,"Your most recent pay stubs, covering 30 days.","Borrower","recent pay stubs"],
+[/\bW-?2s?\b/i,"Your W-2s for the last two years.","Borrower","the W-2s"],
+[/4506|transcript/i,"A signed form that lets us pull your tax transcripts.","Borrower","the signed transcript form"],
+[/tax return|\b1040/i,"Your last two years of tax returns, every page.","Borrower","the tax returns"],
+[/\bVOE\b|verification of employ|verbal verif/i,"We confirm your job with your employer. Nothing needed from you unless they do not answer.","Processor","the employment check"],
+[/inquir/i,"A signed letter about recent credit inquiries, saying whether you opened any new debt.","Borrower","the credit inquiry letter"],
+[/\bLOE\b|letter of explanation|explanation/i,"A short signed letter explaining an item the underwriter asked about.","Borrower","a letter of explanation"],
+[/divorce|child support|separation agree/i,"Your divorce decree or support order, every page.","Borrower","the divorce or support papers"],
+[/\bVOR\b|verification of rent|rental history|landlord/i,"Proof of your last 12 months of rent payments.","Borrower","proof of rent payments"],
+[/photo id|driver'?s? licen|identification|social security card/i,"A clear copy of your photo ID.","Borrower","a copy of your ID"],
+[/purchase (contract|agreement)|addend|counter ?offer/i,"The fully signed purchase contract with every addendum and counter.","Loan officer","the full purchase contract"],
+[/termite|pest|\bWDO\b/i,"The termite inspection report and clearance.","Agent","the termite report"],
+[/flood/i,"Flood zone check, and flood insurance if the home is in one. We order the check.","Processor","the flood check"],
+[/EOI|hazard|insurance/i,"Homeowner's insurance with our lender listed, first year paid.","Insurance agent","homeowner's insurance"],
+[/title|prelim|closing protection|\bCPL\b/i,"Updated title paperwork.","Title","updated title work"],
+[/escrow instr|settlement statement|closing disclosure/i,"Escrow instructions and the estimated settlement statement.","Escrow","the escrow paperwork"],
+[/credit (report|supplement)|payoff/i,"An updated credit report or payoff. We order it.","Processor","the credit update"],
+[/rate lock|lock (confirm|exten)/i,"The rate lock confirmed through closing.","Loan officer","the rate lock"]
+];
+const KEEP=/^(VA|FHA|FNMA|FHLMC|USDA|AUS|DU|LP|HOA|EM|EMD|SSRS?|LOE|VOE|VOR|CD|COE|LES|IRA|HUD|NOV|MPR|ID|PTD|PTF|CPL|W-?2S?|401K|1003|1004D)$/i;
+function tidy(r){let s=r.replace(/\s*-\s*-\s*/g," - ").replace(/\s+/g," ").trim().toLowerCase().split(" ").map(w=>{const core=w.replace(/[^a-z0-9-]/gi,"");return KEEP.test(core)?w.toUpperCase():w}).join(" ");
+  s=s.replace(/(^|[.:]\s+|\s-\s)([a-z])/g,(m,a,b)=>a+b.toUpperCase());return /[.!?)]$/.test(s)?s:s+"."}
+function parse(t){const lines=t.replace(/\r/g,"").split("\n").map(l=>l.trim()).filter(Boolean),items=[];let when="Before docs",cur=null;
+  const dotted=lines.filter(l=>/^\d{1,3}\.\s+\S/.test(l)).length>=2,start=dotted?/^\d{1,3}\.\s+(.+)$/:/^\d{1,4}\s*(?:(PT[DF])\b\s*[-–:]?|[-–:.])\s*(.+)$/;
+  for(const l of lines){const m=l.match(start);
+    if(m){const body=dotted?m[1]:m[2],tag=dotted?null:m[1];cur={raw:body,when:tag==="PTF"?"Before funding":tag==="PTD"?"Before docs":when};items.push(cur);continue}
+    if(/^(conditions? )?(prior to|at) (doc|clos)/i.test(l)){when="Before docs";cur=null;continue}
+    if(/^(conditions? )?prior to fund/i.test(l)){when="Before funding";cur=null;continue}
+    if(/^(conditions? )?prior to (approval|submission|underwrit)/i.test(l)){when="Before submission";cur=null;continue}
+    if(/^page \d+|^\d+ of \d+$/i.test(l))continue;
+    if(cur)cur.raw+=" "+l}
+  if(!items.length)lines.filter(l=>l.length>12&&!/conditional approval|^loan (number|#)|^borrower/i.test(l)).forEach(l=>items.push({raw:l.replace(/^[•*\-\s]+/,""),when}));
+  return items.map(x=>{const raw=x.raw.replace(/^[.\-–\s]+/,"").replace(/\s+/g," ").trim(),r=RULES.find(z=>z[0].test(raw));
+    return{raw,plain:r?r[1]:tidy(raw),who:r?r[2]:/\b(borrower|provide|signed by|executed by)\b/i.test(raw)?"Borrower":"Processor",short:r?r[3]:"one more item",when:/prior to fund|\bPTF\b/i.test(raw)?"Before funding":x.when,review:!r,done:false}})}
 const F={
  mh:{n:"Marcus Hale",ini:"MH",lo:"Kyle Melvin",st:6,amt:760000,prod:"VA Home Loan · $0 down",addr:"14 Sample Ln, San Diego",coe:"Dec 9",days:9,dates:[["VA appraisal due","Dec 2",2],["Contingency removal","Dec 4",4],["Closing","Dec 9",9],["Rate lock expires","Dec 12",12]],agent:"Tom Reyes",ball:"Marcus",conds:parse(APPROVAL),
    thread:[["Kyle","<span class='tag'>@Priya</span> conditional approval is in. I'll get the Statement of Service from Marcus.","Mon 9:12 am"],["Priya","Got it. VA appraisal is ordered, should be back Wednesday.","Mon 9:40 am"],["Kyle","Statement of Service and LES are both in the file now.","Mon 2:05 pm"],["Priya","Thanks. Still need his bank statement before I can resubmit. <span class='tag'>@Kyle</span> can you nudge him?","Today 8:15 am"]]},
@@ -358,7 +412,7 @@ const BACKL={today:"your day",pipe:"the pipeline",board:"the board",clients:"cli
 /* ---------- shared loan file ---------- */
 function fileView(){const f=F[st.file],[got,tot]=cnt(f),me=st.role==="lo"?"Kyle":"Priya";let shown="";
   const list=f.conds.length?`<div class="rows">${f.conds.map((c,i)=>{const g=c.when!==shown?`<div class="pb by" style="padding-block:8px;background:rgba(0,0,0,.25)">${c.when}</div>`:"";shown=c.when;
-     return g+`<label class="cond ${c.done?"done":""}"><input type="checkbox" data-cond="${i}" ${c.done?"checked":""}><span class="m ${st.raw?"raw":""}">${esc(st.raw?c.raw:c.plain)}</span><span class="pill ${c.who==="Borrower"&&!c.done?"b":""}">${c.who==="Borrower"?f.n.split(" ")[0]:c.who}</span></label>`}).join("")}</div>`
+     return g+`<label class="cond ${c.done?"done":""}"><input type="checkbox" data-cond="${i}" ${c.done?"checked":""}><span class="m ${st.raw&&!c.manual?"raw":""}">${esc(st.raw&&!c.manual?c.raw:c.plain)}${c.manual&&st.raw?`<span class="by" style="display:block;margin-top:4px">Added by the team, not from the underwriter</span>`:c.review&&!st.raw?`<span class="by" style="display:block;margin-top:4px">Underwriter's wording, tidied. Check it before sending.</span>`:""}</span><span class="pill ${c.who==="Borrower"&&!c.done?"b":""}">${c.who==="Borrower"?f.n.split(" ")[0]:c.who}</span></label>`}).join("")}</div>`
    :`<div class="pb sub">Nothing outstanding yet. Add a condition yourself, or paste the underwriter's approval when it arrives and the checklist builds itself.</div>`;
   return`<div class="in" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><button class="btn q" data-a="backfile">← Back to ${BACKL[st.back]||(st.back==="lob"?st.lo:"your day")}</button><button class="x" style="position:static" data-a="backfile" aria-label="Close this loan file">×</button></div>
   <section class="glass in"><div class="hero" style="padding-bottom:8px"><div><span class="eb">${STAGES[f.st]} · ${f.prod}</span><h1 style="font-size:clamp(28px,4.4vw,44px)">${f.n}</h1>

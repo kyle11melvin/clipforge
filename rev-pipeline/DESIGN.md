@@ -208,6 +208,15 @@ focus moves into it and the page behind is inert; when it closes, focus returns 
   contingency and close of escrow. Those dates drive the closing clock and Key dates, and "Edit dates" reopens it.
 - The follow-up prompt offers five quick choices or a picked date.
 
+### The approval reader (Kyle tested a real PDF paste, 2026-11-30)
+
+- The prototype reads a pasted approval with a fixed list of about 40 patterns. It handles numbered lists ("1. ..."),
+  the "001 PTD - ..." style, wrapped PDF lines, and "Prior to docs / funding" headings.
+- A condition with no matching pattern is never shown as a placeholder. It shows the underwriter's wording in
+  sentence case with the note "Underwriter's wording, tidied. Check it before sending."
+- In the real build this step is done by an AI model reading the approval, not by patterns. Say so when asked.
+- Never paste text from a real approval into this repo. Test with made-up conditions in the same format.
+
 ### Don't:
 
 - Flat mockups, static option sheets, step-by-step walkthrough screens.
