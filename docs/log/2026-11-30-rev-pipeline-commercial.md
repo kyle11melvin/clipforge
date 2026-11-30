@@ -1,0 +1,20 @@
+# 2026-11-30 — REV pipeline concept commercial
+
+Not an Instagram post. Kyle is exploring a team CRM for his company (Bird Dog's function, a new face) and asked for
+"a commercial": the best-case deal from lead to funded, with pop sounds, in the REV palette and the glass look he
+approved the same day ("not bad... I like the glass look", then "do more of the Rev Mortgage brand").
+
+- `graphics/rev-crm-commercial/comp.html` — 1920x1080, 46.5 s, eight scenes: open, lead in, the day's calls, the
+  pipeline, processor handoff and tasks, underwriter conditions in plain words, funded, close. REV wordmark from his
+  REV Mortgage Design System; Outfit / Chakra Petch / Poppins as local woff2 in `fonts/`. Electric Blue for action
+  with black type on it, Builder Yellow only for money, glow and glass on deep grey (the brand guide says flat colour
+  only; the glass is his call).
+- Generic `data-rise`, `data-pop` and `data-words` attributes drive entrances; every `data-pop` is also a "pop" sound
+  cue. `window.CUES` in the comp is the one list of sounds; `assemble.mjs` reads it through Chromium and mixes the
+  bundled HyperFrames SFX (Pixabay licence) over `src/music/warm.py` (`--dur 46.5 --swell 38.75`).
+- Render: `--size 1920x1080 --duration 46.5 --workers 3`. Final mix lowered 2 dB after the first pass peaked at 0 dB:
+  mean -17.6 dB, max -1.8 dB.
+
+What led here, for the next session: four flat mockups in a row were rejected ("garbage") before he said what he
+wanted was the polish of the clipforge videos on a CRM. Numbered look options did not land either. What landed was
+motion, glass, oversized numerals, then REV colours on top. All sample data; nothing from his real book.
