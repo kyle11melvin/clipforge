@@ -224,6 +224,13 @@ focus moves into it and the page behind is inert; when it closes, focus returns 
   filled teal and tappable, a count badge when two close the same day. The same closings are listed under it with
   date, name and days left. It replaced the one-line "Closing next" row; it is not an extra panel.
 
+### Tasks (Kyle, 2026-12-01)
+
+- A task assigned to someone appears on their list at once, with its due label and a bell notification, and stays on
+  the assigner's list marked "With <name>". Nothing is hidden until its due date.
+- The list is grouped Today, Upcoming (soonest first), Done. The prototype's clock never moves, so a "Tomorrow" task
+  never rolls over; in a real build it would, and would turn red when late.
+
 ### Don't:
 
 - Flat mockups, static option sheets, step-by-step walkthrough screens.

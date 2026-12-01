@@ -57,6 +57,12 @@ tables, 44 px tap targets, focus handling in pop-ups. The last full pass covered
 with no script errors, contrast failures, small tap targets or overflow. Tested in headless Chromium and a simulated
 phone only; not on a real iPhone.
 
+## 2026-12-01
+
+Kyle asked whether a task assigned to the processor shows up on its due date. It shows up at once on both lists, with
+a due label; he agreed that is right and asked for grouping. Tasks are now grouped Today, Upcoming and Done. The
+runway branch (two VA-limit commits) was merged into main at his request.
+
 ## Still open
 
 - GitHub Pages for a link without the Claude bar needs Kyle to switch Pages on in the repo settings; never confirmed.
