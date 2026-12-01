@@ -75,6 +75,10 @@ afternoon by then. The prototype now uses the viewer's real date and time of day
 The same morning he asked for more tasks on Today and more deals in the pipeline so it would not look empty, and for
 the paste-approval box to open empty so he could paste a real approval in front of the room.
 
+He then sent the real approval he planned to paste live (text and PDF). It parsed into all 48 conditions but about
+twenty got a generic or wrong match, so rules were added for condo insurance, credit letters, closing limits, title,
+escrow and compliance items. The document was used from a private scratch folder only and is not in the repo.
+
 ## Still open
 
 - GitHub Pages for a link without the Claude bar needs Kyle to switch Pages on in the repo settings; never confirmed.

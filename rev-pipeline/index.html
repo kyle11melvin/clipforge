@@ -308,6 +308,38 @@ const APPROVAL=`CONDITIONAL APPROVAL - SAMPLE, NOT A REAL LOAN
 004 PTD - VA NOV / APPRAISAL TO SUPPORT VALUE; MPR REPAIRS, IF ANY, TO BE COMPLETED PRIOR TO CLOSE.
 005 PTF - EOI / HAZARD DEC PAGE W/ MORTGAGEE CLAUSE ISAOA/ATIMA, PREMIUM PAID IN FULL.`;
 const RULES=[
+[/fidelity bond/i,"Proof the HOA carries fidelity bond coverage. We get it from the HOA.","Processor","the HOA's fidelity bond"],
+[/HO-?6|walls-in/i,"Your own condo policy (HO-6, walls-in coverage), unless the HOA's master policy already covers the inside of your unit.","Borrower","your condo (HO-6) policy"],
+[/condo.{0,40}insurance requirements/i,"The HOA's master and liability insurance, in the file before closing. We get them from the HOA.","Processor","the HOA's insurance"],
+[/liability insurance/i,"Proof of the HOA's $1 million liability insurance. We get it from the HOA.","Processor","the HOA's liability insurance"],
+[/master (hazard|insurance|policy)/i,"The HOA's master insurance policy, showing full replacement cost. We get it from the HOA.","Processor","the HOA's master policy"],
+[/\bAKA\b|name variation/i,"Every version of your name in the file gets recorded on our side. Nothing needed from you.","Processor","the name check"],
+[/\bUDM\b|undisclosed debt/i,"A final check for any new debt. We run it; if something new shows up we will ask you for a short letter.","Processor","the new-debt check"],
+[/LOE.{0,40}address|address.{0,40}LOE/i,"A short signed letter explaining the other addresses that show on your credit report.","Borrower","the address letter"],
+[/other propert\w*.{0,60}HOA|HOA statement/i,"The most recent HOA statement for the other property you own.","Borrower","the HOA statement for your other property"],
+[/tax returns?.{0,30}sign|sign.{0,20}tax returns/i,"Your tax returns, signed and dated. You can do this at closing.","Borrower","signed tax returns"],
+[/transcript/i,"Your IRS tax transcripts. We order them and the underwriter reviews them.","Processor","the tax transcripts"],
+[/third party validation|validation.{0,40}employer/i,"We confirm your employer's address and phone number ourselves. Nothing needed from you.","Processor","the employer check"],
+[/tax certs?\b|tax information sheet/i,"The property tax certificate and tax figures. Title and our team handle it.","Title","the property tax certificate"],
+[/taxes are paid|proof.{0,20}taxes/i,"Proof the current property taxes are paid.","Title","proof of paid property taxes"],
+[/mavent|compliance (report|review|fail)/i,"A compliance review that has to pass before closing. We handle it.","Processor","the compliance review"],
+[/\bSS card|social security card/i,"A copy of your Social Security card.","Borrower","your Social Security card"],
+[/contract closing date/i,"If we will not close by the date in the contract, we need a signed extension. Your agent prepares it.","Agent","a contract extension, if needed"],
+[/(contract|sales).{0,30}(amendment|extension)|extend (the )?(COE|closing|contract)/i,"A signed amendment extending the closing date. Your agent prepares it.","Agent","the contract extension"],
+[/apprais.{0,220}3 business days/i,"Your signed appraisal notice. You need the appraisal in hand at least 3 business days before closing.","Borrower","the signed appraisal notice"],
+[/gift.{0,60}at close|donor name.{0,60}must match/i,"Escrow keeps a copy of the gift wire. The donor's name has to match the gift letter.","Escrow","the gift wire copy"],
+[/gift.{0,80}(UW to clear|donor'?s? name.{0,40}bank)/i,"The gift has to arrive by wire or cashier's check showing the donor's name and bank. Escrow confirms it.","Escrow","the gift wire details"],
+[/gift doc/i,"Gift paperwork: the signed gift letter, proof the money left the donor's account, and your statement showing it arrive.","Borrower","the gift paperwork"],
+[/cash back/i,"Any cash back at closing cannot be more than the earnest money you put down.","Escrow","the cash-back limit"],
+[/cash to close/i,"Your cash to close cannot go above the approved amount. If it needs to, the file goes back to the underwriter.","Escrow","the cash-to-close limit"],
+[/final PITI|PITI.{0,30}not exceed/i,"Your final monthly payment has to stay at or under the approved amount.","Processor","the final payment check"],
+[/final 1003|1003 signed/i,"The final loan application, signed and dated by you at closing.","Borrower","the signed final application"],
+[/AUS findings/i,"Final automated underwriting findings. We run them.","Processor","the final findings"],
+[/underwritten per lock|per lock\b/i,"The loan has to close at the locked rate and terms. Any change goes back to the underwriter.","Loan officer","the rate lock terms"],
+[/seller concessions?.{0,80}(cannot|exceed)/i,"Seller and agent credits cannot go over the approved limit.","Escrow","the seller credit limit"],
+[/survey/i,"A survey, only if the title company requires one.","Title","a survey, if required"],
+[/closing-?\s*title|owner of record|\bliens\b/i,"Title work: the policy has to match the price and loan amount, the seller must be the owner of record, and any liens get cleared.","Title","final title work"],
+[/terms of withdrawal/i,"Your most recent retirement or investment account statements, every page, plus the account's terms of withdrawal.","Borrower","the retirement statements and withdrawal terms"],
 [/statement of service/i,"A Statement of Service letter from your command.","Borrower","the Statement of Service"],
 [/\bLES\b/,"Your latest LES (military pay statement).","Borrower","the latest LES"],
 [/DD-?214/i,"Your DD-214 (discharge papers).","Borrower","the DD-214"],
@@ -318,7 +350,7 @@ const RULES=[
 [/\bNOV\b|VA apprais/i,"The VA appraisal. We order it.","Processor","the VA appraisal"],
 [/apprais|\bSSRs?\b/i,"The appraisal and its review reports. We order them.","Processor","the appraisal"],
 [/earnest money|\bEMD\b|\bEM (check|deposit)/i,"Proof your earnest money deposit cleared: a copy of the check or wire, and the bank statement showing it leave your account.","Borrower","proof of the earnest money deposit"],
-[/gift.{0,60}(wire|cashier|transfer)|(wire|cashier).{0,60}gift/i,"Proof the gift money was sent: a copy of the wire or cashier's check.","Borrower","proof of the gift transfer"],
+[/gift.{0,60}(wire|cashier|transfer)|(wire|cashier).{0,60}gift/i,"Proof the gift money was sent: a copy of the wire or cashier's check, plus a note from escrow confirming they received it.","Borrower","proof of the gift transfer"],
 [/gift letter.{0,60}(original|relationship)|original gift/i,"The original gift letter, signed by the person giving the gift and stating how they are related to you.","Borrower","the original gift letter"],
 [/gift/i,"A gift letter signed by you and the person giving the gift.","Borrower","the signed gift letter"],
 [/liquidat|401\s?\(?k\)?.{0,40}(withdraw|terms)|mutual fund/i,"Proof you cashed out the investment or 401(k): the account statement, and proof the money landed in your bank.","Borrower","proof the funds were cashed out"],
@@ -332,7 +364,7 @@ const RULES=[
 [/pay\s?stub/i,"Your most recent pay stubs, covering 30 days.","Borrower","recent pay stubs"],
 [/\bW-?2s?\b/i,"Your W-2s for the last two years.","Borrower","the W-2s"],
 [/4506|transcript/i,"A signed form that lets us pull your tax transcripts.","Borrower","the signed transcript form"],
-[/tax return|\b1040/i,"Your last two years of tax returns, every page.","Borrower","the tax returns"],
+[/tax return|\b1040/i,"Your personal tax returns for the years requested, every page and schedule.","Borrower","the tax returns"],
 [/\bVOE\b|verification of employ|verbal verif/i,"We confirm your job with your employer. Nothing needed from you unless they do not answer.","Processor","the employment check"],
 [/inquir/i,"A signed letter about recent credit inquiries, saying whether you opened any new debt.","Borrower","the credit inquiry letter"],
 [/\bLOE\b|letter of explanation|explanation/i,"A short signed letter explaining an item the underwriter asked about.","Borrower","a letter of explanation"],
@@ -358,7 +390,7 @@ function parse(t){const lines=t.replace(/\r/g,"").split("\n").map(l=>l.trim()).f
     if(/^(conditions? )?(prior to|at) (doc|clos)/i.test(l)){when="Before docs";cur=null;continue}
     if(/^(conditions? )?prior to fund/i.test(l)){when="Before funding";cur=null;continue}
     if(/^(conditions? )?prior to (approval|submission|underwrit)/i.test(l)){when="Before submission";cur=null;continue}
-    if(/^page \d+|^\d+ of \d+$/i.test(l))continue;
+    if(/^page \d+|^\d+ of \d+$|^\*/i.test(l))continue;
     if(cur)cur.raw+=" "+l}
   if(!items.length)lines.filter(l=>l.length>12&&!/conditional approval|^loan (number|#)|^borrower/i.test(l)).forEach(l=>items.push({raw:l.replace(/^[•*\-\s]+/,""),when}));
   return items.map(x=>{const raw=x.raw.replace(/^[.\-–\s]+/,"").replace(/\s+/g," ").trim(),r=RULES.find(z=>z[0].test(raw));
@@ -518,8 +550,8 @@ function confetti(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)ret
   const ps=Array.from({length:170},(_,i)=>{const left=i%2===0,a=(left?-58:-122)*Math.PI/180+(Math.random()-.5)*.9,v=(H*.019+6)*(.55+Math.random()*.7);return{x:left?-10:W+10,y:H*.92,vx:Math.cos(a)*v*(W<600?.55:1),vy:Math.sin(a)*v,w:6+Math.random()*7,h:9+Math.random()*9,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[i%cols.length]}});
   const t0=performance.now();let last=t0;(function tick(t){const el=t-t0,k=Math.min(3,(t-last)/16.7);last=t;g.clearRect(0,0,W,H);g.globalAlpha=el>2300?Math.max(0,1-(el-2300)/700):1;ps.forEach(p=>{p.vy+=.34*k;p.vx*=Math.pow(.992,k);p.x+=p.vx*k;p.y+=p.vy*k;p.r+=p.vr*k;g.save();g.translate(p.x,p.y);g.rotate(p.r);g.fillStyle=p.c;g.fillRect(-p.w/2,-p.h/2*Math.abs(Math.cos(p.r*1.7)),p.w,p.h*Math.abs(Math.cos(p.r*1.7)));g.restore()});if(el<3000)requestAnimationFrame(tick);else c.remove()})(t0)}
 const cEmail=id=>P[id]&&/@/.test(P[id].em)?P[id].em:F[id].n.toLowerCase().replace(/[^a-z ]/g,"").trim().replace(/\s+/g,".")+"@example.com";
-function cmBody(f){const first=f.n.split(" ")[0],mine=f.conds.filter(c=>!c.done&&c.who==="Borrower"),ours=f.conds.filter(c=>!c.done&&c.who!=="Borrower").length;
-  return`Hi ${first},\n\n${f.st>=6?"Good news: your loan is conditionally approved. ":""}${mine.length?`To keep things moving, here is what we still need from you:\n\n${mine.map((c,i)=>(i+1)+". "+c.plain).join("\n")}\n\nYou can reply to this email with them, or text me photos if that is easier.`:"We have everything we need from you right now. Thank you for getting it all in."}${ours?`\n\nWe are taking care of ${ours} other ${ours===1?"item":"items"} on our side, so there is nothing you need to do for ${ours===1?"that one":"those"}.`:""}\n\nClosing is set for ${f.coe}. Call or text me any time with questions.\n\nThank you,`}
+function cmBody(f){const first=f.n.split(" ")[0],mine=f.conds.filter(c=>!c.done&&c.who==="Borrower"),ours=f.conds.filter(c=>!c.done&&c.who!=="Borrower").length,cap=v=>v.charAt(0).toUpperCase()+v.slice(1),lines=mine.length>8?[...new Set(mine.map(c=>cap(c.short==="one more item"?c.plain:c.short)))]:mine.map(c=>c.plain);
+  return`Hi ${first},\n\n${f.st>=6?"Good news: your loan is conditionally approved. ":""}${mine.length?`To keep things moving, here is what we still need from you:\n\n${lines.map((v,i)=>(i+1)+". "+v).join("\n")}\n\n${mine.length>8?"I know that is a long list. Call me and I will walk you through each one. ":""}You can reply to this email with them, or text me photos if that is easier.`:"We have everything we need from you right now. Thank you for getting it all in."}${ours?`\n\nWe are taking care of ${ours} other ${ours===1?"item":"items"} on our side, so there is nothing you need to do for ${ours===1?"that one":"those"}.`:""}\n\nClosing is set for ${f.coe}. Call or text me any time with questions.\n\nThank you,`}
 function cmView(){const id=st.cmail,f=F[id],first=f.n.split(" ")[0];return`<section class="glass in"><div class="ph"><h2>Email to ${esc(first)}<small>needs list</small></h2></div><div class="pb" style="display:flex;flex-direction:column;gap:12px"><label class="f">To<input type="email" id="cm-to" value="${esc(cEmail(id))}"></label><label class="f">Subject<input type="text" id="cm-s" value="What we still need for your home loan${f.addr?" · "+esc(f.addr.split(",")[0]):""}"></label><label class="f">Message<textarea id="cm-b" style="font:inherit;min-height:300px">${esc(cmBody(f))}</textarea></label></div>
   <div class="ph" style="border-top:1px solid var(--line);border-bottom:0;justify-content:flex-end"><span class="sub" style="margin-right:auto">Written from the borrower version. Edit anything before it goes.</span><button class="btn q" data-a="close">Cancel</button><button class="btn q" data-a="cmcopy">Copy email</button><button class="btn" data-a="cmopen">Open in my email</button></div></section>`}
 function backLabel(id){if(!P[id])return null;if(pre.some(x=>x.id===id))return"Lead";if(shop.some(x=>x.id===id))return"Pre-Approved";if(F[id]&&F[id].st===3&&F[id].lo==="Kyle Melvin")return"Home Shopping";return null}
@@ -782,7 +814,9 @@ document.addEventListener("click",e=>{const t=e.target;
   if(k==="lose"){st.lost=!st.lost;st.lostWhy="";render();return}
   if(k==="cmail"){st.cmail=st.file;render();return}
   if(k==="cmcopy"||k==="cmopen"){const to=$("cm-to").value.trim(),su=$("cm-s").value,bo=$("cm-b").value;
-    if(k==="cmopen"){const a=document.createElement("a");a.href="mailto:"+encodeURIComponent(to)+"?subject="+encodeURIComponent(su)+"&body="+encodeURIComponent(bo);a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();toast("Opening your email, addressed to "+to)}
+    if(k==="cmopen"){const href="mailto:"+encodeURIComponent(to)+"?subject="+encodeURIComponent(su)+"&body="+encodeURIComponent(bo);
+      if(href.length>1900){try{navigator.clipboard.writeText(bo).then(()=>toast("Too long to hand to your email app. The message is copied: paste it into a new email to "+to),()=>toast("Too long for a link. Use Copy email."))}catch(err){toast("Too long for a link. Use Copy email.")}return}
+      const a=document.createElement("a");a.href=href;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();toast("Opening your email, addressed to "+to)}
     else{try{navigator.clipboard.writeText("To: "+to+"\nSubject: "+su+"\n\n"+bo).then(()=>toast("Email copied"),()=>toast("Copy is blocked here"))}catch(err){toast("Copy is blocked here")}}return}
   if(k==="editdates"){st.contract=st.file;render();return}
   if(k==="home"){if(!st.signed)return;st.view=st.role==="mg"?"branch":"today";st.modal=null;render();window.scrollTo(0,0);return}

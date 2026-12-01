@@ -215,11 +215,15 @@ focus moves into it and the page behind is inert; when it closes, focus returns 
 
 ### The approval reader (Kyle tested a real PDF paste, 2026-11-30)
 
-- The prototype reads a pasted approval with a fixed list of about 40 patterns. It handles numbered lists ("1. ..."),
+- The prototype reads a pasted approval with a fixed list of about 70 patterns. On 2026-12-01 Kyle supplied a real
+  48-condition approval and the list was tuned until every condition got its own wording and the right owner
+  (Borrower, Processor, Title, Escrow, Agent, Insurance agent, Loan officer). None of that document is in this repo. It handles numbered lists ("1. ..."),
   the "001 PTD - ..." style, wrapped PDF lines, and "Prior to docs / funding" headings.
 - A condition with no matching pattern is never shown as a placeholder. It shows the underwriter's wording in
   sentence case with the note "Underwriter's wording, tidied. Check it before sending."
 - In the real build this step is done by an AI model reading the approval, not by patterns. Say so when asked.
+- The client email switches to each item's short name when the borrower owes more than eight things, because a long
+  email will not open from a link on Windows. If it is still too long, the message is copied to the clipboard.
 - Never paste text from a real approval into this repo. Test with made-up conditions in the same format.
 
 ### Closing calendar on Today (Kyle, 2026-11-30)
