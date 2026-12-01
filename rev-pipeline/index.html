@@ -465,7 +465,9 @@ function loPipe(){let ci=0;const names=[];const col=(t,xs,sum)=>{names.push([t,x
 const BACKL={today:"your day",pipe:"the pipeline",board:"the board",clients:"clients",realtors:"realtors",rep:"reports",branch:"the branch",mr:"the morning report",settings:"settings"};
 /* ---------- shared loan file ---------- */
 function fileView(){const f=F[st.file],[got,tot]=cnt(f),me=st.role==="lo"?"Kyle":"Priya";let shown="";
-  const list=f.conds.length?`<div class="rows">${f.conds.map((c,i)=>{const g=c.when!==shown?`<div class="pb by" style="padding-block:8px;background:rgba(0,0,0,.25)">${c.when}</div>`:"";shown=c.when;
+  const first1=f.n.split(" ")[0],cgrp=c=>c.who==="Borrower"?"b":c.who==="Processor"||c.who==="Loan officer"?"t":c.who==="Title"||c.who==="Escrow"?"e":"o",cf=f.conds.length>8?(st.cfil||"all"):"all",cn=k=>f.conds.filter(c=>cgrp(c)===k).length,
+    chips=f.conds.length>8?`<div class="pb fil" role="group" aria-label="Show conditions owned by" style="border-bottom:1px solid var(--line)">${[["all","Everything",f.conds.length],["b",first1,cn("b")],["t","Our team",cn("t")],["e","Title and escrow",cn("e")],["o","Agent and insurance",cn("o")]].filter(x=>x[2]).map(x=>`<button data-cfil="${x[0]}" aria-pressed="${cf===x[0]}">${x[1]} · ${x[2]}</button>`).join("")}</div>`:"";
+  const list=f.conds.length?chips+`<div class="rows">${f.conds.map((c,i)=>{if(cf!=="all"&&cgrp(c)!==cf)return"";const g=c.when!==shown?`<div class="pb by" style="padding-block:8px;background:rgba(0,0,0,.25)">${c.when}</div>`:"";shown=c.when;
      return g+`<label class="cond ${c.done?"done":""}"><input type="checkbox" data-cond="${i}" ${c.done?"checked":""}><span class="m ${st.raw&&!c.manual?"raw":""}">${esc(st.raw&&!c.manual?c.raw:c.plain)}${c.manual&&st.raw?`<span class="by" style="display:block;margin-top:4px">Added by the team, not from the underwriter</span>`:c.review&&!st.raw?`<span class="by" style="display:block;margin-top:4px">Underwriter's wording, tidied. Check it before sending.</span>`:""}</span><span class="pill ${c.who==="Borrower"&&!c.done?"b":""}">${c.who==="Borrower"?f.n.split(" ")[0]:c.who}</span></label>`}).join("")}</div>`
    :`<div class="pb sub">Nothing outstanding yet. Add a condition yourself, or paste the underwriter's approval when it arrives and the checklist builds itself.</div>`;
   return`<div class="in" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><button class="btn q" data-a="backfile">←&nbsp;Back to ${BACKL[st.back]||(st.back==="lob"?st.lo:"your day")}</button><button class="x" style="position:static" data-a="backfile" aria-label="Close this loan file">×</button></div>
@@ -773,6 +775,7 @@ document.addEventListener("click",e=>{const t=e.target;
   const fw=t.closest("[data-fw]");if(fw&&st.fup){st.fup.w=fw.dataset.fw;st.fup.d="";$("fup-d").value="";st.fup.t=$("fup-t").value;document.querySelectorAll("[data-fw]").forEach(b=>b.setAttribute("aria-pressed",b===fw));return}
   const cdy=t.closest("[data-calday]");if(cdy){const n=+cdy.dataset.calday;st.calDay=st.calDay===n?null:n;render();return}
   if(st.calDay!=null&&!t.closest(".calw")){st.calDay=null;const m=document.querySelector(".calw .newmenu");if(m)m.remove();document.querySelectorAll("[data-calday]").forEach(b=>b.setAttribute("aria-expanded","false"))}
+  const cfb=t.closest("[data-cfil]");if(cfb){st.cfil=cfb.dataset.cfil;render();return}
   const wy=t.closest("[data-why]");if(wy){st.lostWhy=wy.dataset.why;document.querySelectorAll("[data-why]").forEach(b=>b.setAttribute("aria-pressed",b===wy));return}
   const ro=t.closest("[data-reopen]");if(ro){reopen(ro.dataset.reopen);render();return}
   const nm=t.closest("[data-newm]");if(nm){st.newMenu=st.newMenu===nm.dataset.newm?null:nm.dataset.newm;render();return}
@@ -808,7 +811,7 @@ document.addEventListener("click",e=>{const t=e.target;
   const cv=t.closest("[data-copyv]");if(cv){try{navigator.clipboard.writeText(cv.dataset.copyv).then(()=>toast("Copied"),()=>toast("Copy is blocked here"))}catch(err){toast("Copy is blocked here")}return}
   const r=t.closest("[data-r]");if(r){st.role=r.dataset.r;st.view=st.role==="mg"?"branch":"today";st.intake=false;step=st.role==="pr"?6:st.role==="mg"?8:0;st.newTask=false;render();return}
   const c=t.closest("[data-call]");if(c){st.called[c.dataset.call]=1;render();toast("Call logged");return}
-  const fl=t.closest("[data-file]");if(fl){st.modal=null;st.ftab="details";st.editStory=false;st.addCond=false;if(st.view!=="file")st.back=st.view;st.file=fl.dataset.file;st.view="file";st.paste=false;st.raw=false;step=st.role==="pr"?6:st.role==="mg"?8:3;render();window.scrollTo(0,0);return}
+  const fl=t.closest("[data-file]");if(fl){st.cfil="all";st.modal=null;st.ftab="details";st.editStory=false;st.addCond=false;if(st.view!=="file")st.back=st.view;st.file=fl.dataset.file;st.view="file";st.paste=false;st.raw=false;step=st.role==="pr"?6:st.role==="mg"?8:3;render();window.scrollTo(0,0);return}
   const a=t.closest("[data-a]");if(!a)return;const k=a.dataset.a,f=F[st.file];
   if(k==="intake"||k==="intake2"){st.lead=true;st.modal=null;st.draft=null;st.pasteLead=false;step=1;render();const n=$("l-n");if(n)n.focus();return}
   if(k==="lose"){st.lost=!st.lost;st.lostWhy="";render();return}

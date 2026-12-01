@@ -224,6 +224,10 @@ focus moves into it and the page behind is inert; when it closes, focus returns 
 - In the real build this step is done by an AI model reading the approval, not by patterns. Say so when asked.
 - The client email switches to each item's short name when the borrower owes more than eight things, because a long
   email will not open from a link on Windows. If it is still too long, the message is copied to the clipboard.
+- Every condition stays on the loan file, because the processor clears all of them. A list longer than eight gets
+  owner filters (Everything, the borrower by first name, Our team, Title and escrow, Agent and insurance) so a loan
+  officer can see only what the borrower owes. Short lists show no filters.
+- The client email and the borrower text only ever list conditions the borrower owns and has not sent.
 - Never paste text from a real approval into this repo. Test with made-up conditions in the same format.
 
 ### Closing calendar on Today (Kyle, 2026-11-30)
