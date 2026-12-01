@@ -272,6 +272,15 @@ focus moves into it and the page behind is inert; when it closes, focus returns 
 - "Paste approval" opens an empty box with the cursor in it, because he pastes a real approval live. A small "Use a
   sample instead" link fills the made-up one. Nothing pasted leaves the browser.
 
+### What a new lead keeps (Kyle entered a test lead and checked the card, 2026-12-01)
+
+- Everything typed into the new-lead form shows on the card. Purpose, product, loan amount and area appear under
+  Loans ("VA purchase · $650,000 · Not yet pre-approved · looking in Texas") with the deal notes beneath. Deal notes
+  never go into Relationship notes, which are for personal details.
+- Marking a lead pre-approved keeps the amount and product that were entered; it does not reset them.
+- Contact has an Edit button on every card: name, phone, email, plus the deal fields for a buyer not yet in contract,
+  or brokerage and tier for a realtor. A missing phone or email shows "Add", never a Copy button.
+
 ### Don't:
 
 - Flat mockups, static option sheets, step-by-step walkthrough screens.
