@@ -186,7 +186,10 @@ focus moves into it and the page behind is inert; when it closes, focus returns 
 - Settings show only what that person can change. Branch-wide reminders appear for the manager only.
 - The loan file has one "Updates to send" panel (text to the borrower, update for the agent) and no Team panel; the
   team is one line under the owner.
-- The client card has one "Log a touch" button, then Call / Text / Email.
+- The client card has one "Log a touch" button. It opens Call / Text / Email, an optional note and "Log it"; the note
+  becomes the history line. Enter in the note logs it.
+- A buyer's card shows who referred them at the top of Contact, as in Bird Dog: the agent's name (opens their card),
+  phone and a Copy button. A past client who referred them is labelled "Referred by".
 - The conditions toggle reads "Borrower version" and "Underwriter's". Kyle dislikes "plain words"; do not use it in the UI.
 - Say "Owner", never "ball" ("Owner: Marcus"). Say "2 of 5 received", not "2 of 5 in".
 - Before adding a feature or a tab, find something to remove.
