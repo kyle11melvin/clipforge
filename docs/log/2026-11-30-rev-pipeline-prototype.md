@@ -69,6 +69,9 @@ DESIGN.md). He also wanted Back on the left and the forward move on the right on
 the calendar date beside the days left. He had taken the prototype for a working multi-user CRM; it is not, and
 delivery messages should say so each time.
 
+Before a 1 PM demo on 2026-12-01 he asked for the day to read Tuesday, December 1 and for the greeting to say good
+afternoon by then. The prototype now uses the viewer's real date and time of day, and shifts all sample dates to match.
+
 ## Still open
 
 - GitHub Pages for a link without the Claude bar needs Kyle to switch Pages on in the repo settings; never confirmed.

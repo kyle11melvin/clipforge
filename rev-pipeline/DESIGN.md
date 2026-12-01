@@ -242,6 +242,14 @@ focus moves into it and the page behind is inert; when it closes, focus returns 
   On a phone the two share the row equally. Arrows never wrap onto a line of their own.
 - The tag on a client card and the pill in People show the real stage ("Home Shopping"), not the stored type.
 
+### The demo's clock (Kyle, 2026-12-01, before a 1 PM demo)
+
+- "Today" is the viewer's real date. The sample data was written against Monday, November 30, 2026 and every date in
+  it shifts by the difference, so Marcus always closes nine days out. New history lines are dated today.
+- The greeting follows the viewer's clock: Good Morning before noon, Good Afternoon until 5 PM, then Good Evening.
+- Write new sample dates as an offset from today (`md(n)`), or as a "Mon D" label inside the sample data, which the
+  load-time pass shifts. Do not hardcode a weekday or a date into a heading.
+
 ### Don't:
 
 - Flat mockups, static option sheets, step-by-step walkthrough screens.
