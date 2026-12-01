@@ -274,6 +274,10 @@ focus moves into it and the page behind is inert; when it closes, focus returns 
 
 ### What a new lead keeps (Kyle entered a test lead and checked the card, 2026-12-01)
 
+- The lead form's "More details" copies Bird Dog field for field (Kyle: "I just want to copy Bird Dog exactly"):
+  Target price / budget, Looking to buy by (date), Est. loan amount, Quoted rate, Purpose, Loan product, Their agent,
+  Their brokerage, Their office, Deal / file notes. There is no free-text "Looking in" field. The card's Edit form
+  uses the same set.
 - Everything typed into the new-lead form shows on the card. Purpose, product, loan amount and area appear under
   Loans ("VA purchase · $650,000 · Not yet pre-approved · looking in Texas") with the deal notes beneath. Deal notes
   never go into Relationship notes, which are for personal details.
