@@ -63,6 +63,12 @@ Kyle asked whether a task assigned to the processor shows up on its due date. It
 a due label; he agreed that is right and asked for grouping. Tasks are now grouped Today, Upcoming and Done. The
 runway branch (two VA-limit commits) was merged into main at his request.
 
+Later on 2026-12-01, from his iPhone: tapping the referring agent box zoomed the page, and "Create Jack" only
+dropped the name in. He sent a screen recording of Bird Dog doing it properly, and that is what was copied (see
+DESIGN.md). He also wanted Back on the left and the forward move on the right on the client card. Key dates now show
+the calendar date beside the days left. He had taken the prototype for a working multi-user CRM; it is not, and
+delivery messages should say so each time.
+
 ## Still open
 
 - GitHub Pages for a link without the Claude bar needs Kyle to switch Pages on in the repo settings; never confirmed.

@@ -192,7 +192,11 @@ focus moves into it and the page behind is inert; when it closes, focus returns 
 ### Borrowed from Bird Dog (Kyle, 2026-11-30)
 
 - "+ New" is a menu: Lead, Pre-approved buyer, Realtor, Past client, Paste a lead email. The form follows the type.
-- Typing a referring agent who is not on file offers "Create <name>" in the dropdown and adds them as a realtor.
+- The referring agent box follows Bird Dog (Kyle sent a screen recording, 2026-12-01). It only shows when the channel
+  or lead source is "Agent referral", or when it already holds a name. Picking the lead source sets the channel.
+- Typing an agent who is not on file offers "Create <name> · Add as a new contact". Tapping it opens a small form in
+  place: Name, Type (Realtor or Past client), Tier, Phone, Email, Brokerage / company, then "Create & select". Enter
+  in that form creates the contact; it never submits the lead behind it.
 - The Tasks panel starts with a jot line ("Jot it down so you don't forget"). It adds a task for today and links it
   to a person when a first name in the text matches exactly one.
 - A lead, buyer or in-contract file can be marked lost with a reason; the record is kept and can be reopened.
@@ -230,6 +234,13 @@ focus moves into it and the page behind is inert; when it closes, focus returns 
   the assigner's list marked "With <name>". Nothing is hidden until its due date.
 - The list is grouped Today, Upcoming (soonest first), Done. The prototype's clock never moves, so a "Tomorrow" task
   never rolls over; in a real build it would, and would turn red when late.
+
+### Phone details (Kyle on his iPhone, 2026-12-01)
+
+- Every input, select and textarea is 16px on a phone. Anything smaller makes iPhone Safari zoom in on focus.
+- Stage moves come as a pair: Back on the left, the forward move on the right, on the client card and the loan file.
+  On a phone the two share the row equally. Arrows never wrap onto a line of their own.
+- The tag on a client card and the pill in People show the real stage ("Home Shopping"), not the stored type.
 
 ### Don't:
 
