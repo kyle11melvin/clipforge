@@ -119,6 +119,8 @@ Sans, uppercase, tracked.
 ## Layout
 
 - Desktop: top bar with logo, tabs, search, bell and the demo role switch; then panels in a two-column grid.
+  The page is up to 1520 px wide (Kyle on a wide monitor, 2026-12-01: "can we make these cards bigger?"). From
+  1400 px up, board cards use larger type and padding; smaller laptops keep the compact card.
 - Phone (700 px and under): one slim row (logo, search, bell, menu), then the tabs. The role switch, Settings and
   Sign out live in the menu. Every tab must fit the row without scrolling.
 - Phone tables that matter become stacked cards (processor files, turn times, processors, Morning Report).
