@@ -250,6 +250,15 @@ focus moves into it and the page behind is inert; when it closes, focus returns 
 - Write new sample dates as an offset from today (`md(n)`), or as a "Mon D" label inside the sample data, which the
   load-time pass shifts. Do not hardcode a weekday or a date into a heading.
 
+### Demo data and the paste box (Kyle, 2026-12-01, the morning of his demo)
+
+- The sample book is deliberately full: five calls, about a dozen tasks, and two to five people in every pipeline
+  stage, so no screen looks empty. Every sample person has a card and every sample loan opens. All names are made up.
+- On desktop, Today is two balanced columns: calls and the closing calendar on the left, tasks on the right. On a
+  phone the order is calls, tasks, calendar.
+- "Paste approval" opens an empty box with the cursor in it, because he pastes a real approval live. A small "Use a
+  sample instead" link fills the made-up one. Nothing pasted leaves the browser.
+
 ### Don't:
 
 - Flat mockups, static option sheets, step-by-step walkthrough screens.

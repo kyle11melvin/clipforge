@@ -72,6 +72,9 @@ delivery messages should say so each time.
 Before a 1 PM demo on 2026-12-01 he asked for the day to read Tuesday, December 1 and for the greeting to say good
 afternoon by then. The prototype now uses the viewer's real date and time of day, and shifts all sample dates to match.
 
+The same morning he asked for more tasks on Today and more deals in the pipeline so it would not look empty, and for
+the paste-approval box to open empty so he could paste a real approval in front of the room.
+
 ## Still open
 
 - GitHub Pages for a link without the Claude bar needs Kyle to switch Pages on in the repo settings; never confirmed.
