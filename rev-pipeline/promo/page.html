@@ -11,6 +11,12 @@ h1{font-family:"Anton","Arial Narrow",Impact,sans-serif;font-weight:400;text-tra
 h1 em{font-style:normal;color:var(--teal)}
 .lead{color:var(--muted);font-size:17px;font-weight:600;margin:10px 0 0;max-width:60ch}
 video{width:100%;aspect-ratio:16/9;border-radius:18px;border:1px solid var(--line);background:#000;display:block}
+.vid{position:relative}
+#big{position:absolute;inset:0;width:100%;min-height:0;padding:0;border:0;border-radius:18px;background:rgba(0,0,0,.45);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-size:clamp(16px,2.6vw,22px)}
+#big[hidden]{display:none}
+#big .disc{width:clamp(76px,14vw,128px);aspect-ratio:1;border-radius:50%;background:var(--teal);display:grid;place-items:center}
+#big svg{width:42%;height:42%;margin-left:8%;fill:#000}
+#big:hover .disc{background:var(--sky)}
 .acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 button,.link{font:inherit;font-weight:800;border-radius:999px;padding:0 22px;min-height:46px;display:inline-flex;align-items:center;cursor:pointer;text-decoration:none}
 #save{background:var(--teal);color:#000;border:0}
@@ -29,7 +35,7 @@ li b{font-weight:800;color:var(--teal);font-variant-numeric:tabular-nums}
 </style>
 <div class="wrap">
   <div><h1>REV <em>Pipeline</em></h1><p class="lead">A 75-second walkthrough of a CRM idea for REV Mortgage: one place for the loan officer, the processor and the manager.</p></div>
-  <video id="v" controls playsinline preload="metadata" poster="/_blob/5c05752368b3416b3175b348d1dc3122" src="/_blob/05a18924c3717c2d62a73635b1183247"></video>
+  <div class="vid"><video id="v" controls playsinline preload="metadata" poster="/_blob/5c05752368b3416b3175b348d1dc3122" src="/_blob/05a18924c3717c2d62a73635b1183247"></video><button id="big" type="button" aria-label="Play the video"><span class="disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z"/></svg></span><span>Play the walkthrough · 1:14</span></button></div>
   <div class="acts"><a class="link go" href="https://claude.ai/artifact/TzTLmqXgctK4ocdF8fxUJK" target="_blank" rel="noopener">Try the prototype yourself</a><button id="save" hidden>Save video</button><a class="link" href="/_blob/05a18924c3717c2d62a73635b1183247" target="_blank" rel="noopener">Open video in a new tab</a><span id="msg" role="status"></span></div>
   <section><h2>What you are seeing</h2>
   <ol>
@@ -47,6 +53,7 @@ li b{font-weight:800;color:var(--teal);font-variant-numeric:tabular-nums}
 </div>
 <script>
 const SRC="/_blob/05a18924c3717c2d62a73635b1183247";
+{const v=document.getElementById("v"),g=document.getElementById("big");g.addEventListener("click",()=>{g.hidden=true;v.play().catch(()=>{});});v.addEventListener("play",()=>{g.hidden=true;});}
 (async()=>{
   const d=await (window.claude&&window.claude.use?window.claude.use("downloads"):null);
   if(!d)return;
