@@ -77,6 +77,7 @@ h2 small{font-family:var(--body);font-size:11px;font-weight:700;letter-spacing:.
 .rows>*{border-top:1px solid var(--line)}.rows>*:first-child{border-top:0}
 .row{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;padding:12px 18px;width:100%;text-align:left}
 button.row:hover{background:var(--sunk)}
+button.row.kbd{background:rgba(72,200,208,.16);box-shadow:inset 0 0 0 2px var(--blue)}
 .row .m{flex:1 1 180px;min-width:0}
 .row .m b{display:block;font-family:var(--head);font-weight:800;font-size:16px}
 .row .m span{display:block;font-size:12.5px;color:var(--muted)}
@@ -779,7 +780,7 @@ function render(){
 function fkey(el){if(el.id)return"#"+CSS.escape(el.id);const d=Object.keys(el.dataset);if(!d.length)return null;return el.tagName.toLowerCase()+d.map(k=>`[data-${k.replace(/[A-Z]/g,c=>"-"+c.toLowerCase())}="${CSS.escape(el.dataset[k])}"]`).join("")}
 function go(i){step=i;const f=FLOW[i];st.role=f[1];st.view=f[2];st.intake=false;st.lead=i===1;st.draft=null;st.pasteLead=false;st.paste=false;if(i===3)st.file="mh";st.modal=i===4?"mh":null;render();window.scrollTo(0,0)}
 function find(q){q=q.trim().toLowerCase();if(!q){$("qres").innerHTML="";return}
-  const ps=Object.keys(P).filter(k=>(P[k].n+" "+P[k].src+" "+P[k].type).toLowerCase().includes(q)).slice(0,6),fs=Object.keys(F).filter(k=>(F[k].n+" "+F[k].addr).toLowerCase().includes(q)).slice(0,4);
+  const rk=k=>{const n=P[k].n.toLowerCase();return n.startsWith(q)?0:n.split(" ").some(w=>w.startsWith(q))?1:n.includes(q)?2:3},ps=Object.keys(P).filter(k=>(P[k].n+" "+P[k].src+" "+P[k].type).toLowerCase().includes(q)).sort((a,b)=>rk(a)-rk(b)).slice(0,6),fs=Object.keys(F).filter(k=>(F[k].n+" "+F[k].addr).toLowerCase().includes(q)).slice(0,4);
   $("qres").innerHTML=`<div class="rows">${ps.map(k=>`<button class="row" data-person="${k}"><span class="av">${P[k].ini}</span><span class="m"><b>${P[k].n}</b><span>${P[k].type} · ${P[k].src}</span></span></button>`).join("")}${fs.map(k=>`<button class="row" data-file="${k}"><span class="m"><b>${F[k].n} · loan file</b><span>${STAGES[F[k].st]} · ${F[k].addr}</span></span><span class="pill b">File</span></button>`).join("")}${ps.length+fs.length?"":'<div class="pb sub">No one by that name.</div>'}</div>`}
 const SRC2CH={"Agent referral":"Agent referral","Past client referral":"Past-client referral","Internet lead":"Online (REV)","Friend / family":"Personal network"};
 function syncAg(from){const ch=$("l-ch"),src=$("l-src"),w=$("agwrap");if(!ch||!src||!w)return;
@@ -889,6 +890,13 @@ document.addEventListener("dragover",e=>{if(!dragId)return;const col=e.target.cl
 document.addEventListener("drop",e=>{if(!dragId)return;const col=e.target.closest&&e.target.closest("#view .col");if(!col)return;e.preventDefault();const id=dragId;dragId=null;dropOn(id,+col.id.replace("col-",""))});
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing&&e.target.id==="say-t"){e.preventDefault();if(e.target.value.trim())e.target.form.requestSubmit()}});
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="lt-n"){e.preventDefault();const b=document.querySelector('[data-a="logsave"]');if(b)b.click()}});
+document.addEventListener("keydown",e=>{const id=e.target.id;if(id!=="q"&&id!=="l-ag")return;const box=$(id==="q"?"qres":"agres");if(!box||box.classList.contains("qc"))return;const items=[...box.querySelectorAll("button.row")];
+  if(e.key==="Escape"&&items.length){e.preventDefault();e.stopPropagation();box.innerHTML="";return}
+  if(e.key==="Enter"&&id==="l-ag"&&!items.length)return;
+  if(!["ArrowDown","ArrowUp","Enter"].includes(e.key)||!items.length)return;e.preventDefault();
+  let i=items.findIndex(x=>x.classList.contains("kbd"));
+  if(e.key==="Enter"){items[i>=0?i:0].click();return}
+  i=e.key==="ArrowDown"?(i+1)%items.length:(i<=0?items.length-1:i-1);items.forEach((x,j)=>{x.classList.toggle("kbd",j===i);x.setAttribute("aria-selected",j===i)});items[i].scrollIntoView({block:"nearest"})},true);
 document.addEventListener("change",e=>{if(e.target.id==="l-ch"||e.target.id==="l-src"){syncAg(e.target.id==="l-ch"?"ch":"src");return}
   if(e.target.id==="qc-ty"){const t=$("qc-t");if(t)t.disabled=e.target.value!=="Realtor";return}
   if(e.target.id==="fup-d"&&st.fup&&e.target.value){st.fup.d=e.target.value;st.fup.w=mon(e.target.value);document.querySelectorAll("[data-fw]").forEach(b=>b.setAttribute("aria-pressed","false"));return}

@@ -175,6 +175,9 @@ focus moves into it and the page behind is inert; when it closes, focus returns 
 - Use the company's own milestone names: Processing, Underwriting, Conditional Approval, Resubmittal, Clear To
   Close, Docs Sent, Sent To Closing, Funded.
 - Keep table rows that open something reachable by keyboard (tabindex, Enter).
+- Any box that suggests names as you type (search, referring agent) takes the arrow keys: Down and Up move a teal
+  highlight, Enter picks it (or the first result if nothing is highlighted), Escape closes the list. A person whose
+  name matches ranks above people who only mention that name.
 
 ### Keep it small (Kyle, 2026-11-30: "there's too many features and too many tabs, and people stop using them")
 
