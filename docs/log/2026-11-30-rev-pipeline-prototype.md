@@ -79,10 +79,11 @@ He then sent the real approval he planned to paste live (text and PDF). It parse
 twenty got a generic or wrong match, so rules were added for condo insurance, credit letters, closing limits, title,
 escrow and compliance items. The document was used from a private scratch folder only and is not in the repo.
 
-## After the demo, 2026-12-01 and 12-02
+## More refinements, 2026-12-01 and 12-02
 
-He demoed at 1 PM on 2026-12-01 and kept refining afterwards. Nothing was said here about how the room reacted. The
-pattern in these requests: wherever the prototype and Bird Dog differ on how something is entered, he wants Bird
+The demo planned for 1 PM on 2026-12-01 did not happen; as of 2026-12-02 Kyle is still trying to get a time with
+the owners and is considering sending them the link first. He kept refining in the meantime. The pattern in these
+requests: wherever the prototype and Bird Dog differ on how something is entered, he wants Bird
 Dog's way. The rules are in `DESIGN.md`; this is what he asked for and why.
 
 - "Can we make these cards bigger?" on a wide monitor: the page was a narrow strip. It now runs to 1520 px with
