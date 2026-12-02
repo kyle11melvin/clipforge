@@ -1,0 +1,61 @@
+<title>REV Pipeline Walkthrough</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap">
+<style>
+/* Layout: one dark column in the prototype's own look. The video first, the actions under it, then what each part shows and a plain statement of what the prototype is and is not. One committed dark theme, matching the product. */
+:root{--bg:#0A0B0B;--ink:#FFFFFF;--muted:#A9ABAE;--line:rgba(255,255,255,.16);--glass:rgba(255,255,255,.055);--teal:#48C8D0;--sky:#9BE6EA;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Nunito Sans",system-ui,sans-serif;font-size:16px;line-height:1.5}
+.wrap{max-width:980px;margin:0 auto;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:22px}
+h1{font-family:"Anton","Arial Narrow",Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(36px,7vw,64px);line-height:1.02;letter-spacing:.01em;margin:0;text-wrap:balance}
+h1 em{font-style:normal;color:var(--teal)}
+.lead{color:var(--muted);font-size:17px;font-weight:600;margin:10px 0 0;max-width:60ch}
+video{width:100%;aspect-ratio:16/9;border-radius:18px;border:1px solid var(--line);background:#000;display:block}
+.acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button,.link{font:inherit;font-weight:800;border-radius:999px;padding:0 22px;min-height:46px;display:inline-flex;align-items:center;cursor:pointer;text-decoration:none}
+#save{background:var(--teal);color:#000;border:0}
+.link{color:var(--ink);border:1px solid var(--line);background:var(--glass)}
+.link.go{background:var(--teal);color:#000;border-color:var(--teal)}
+button:focus-visible,.link:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+#msg{font-size:14px;color:var(--muted)}
+h2{font-family:"Anton","Arial Narrow",Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.03em;font-size:22px;margin:0 0 10px}
+ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;background:var(--glass);overflow:hidden}
+li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;padding:13px 18px;border-top:1px solid var(--line)}
+li:first-child{border-top:0}
+li b{font-weight:800;color:var(--teal);font-variant-numeric:tabular-nums}
+.box{border:1px solid var(--line);border-radius:18px;background:var(--glass);padding:18px}
+.box p{margin:0 0 10px;color:#D9DBDD}.box p:last-child{margin:0}
+.box strong{color:#fff}
+</style>
+<div class="wrap">
+  <div><h1>REV <em>Pipeline</em></h1><p class="lead">A 75-second walkthrough of a CRM idea for REV Mortgage: one place for the loan officer, the processor and the manager.</p></div>
+  <video id="v" controls playsinline preload="metadata" poster="/_blob/5c05752368b3416b3175b348d1dc3122" src="/_blob/05a18924c3717c2d62a73635b1183247"></video>
+  <div class="acts"><a class="link go" href="https://claude.ai/artifact/TzTLmqXgctK4ocdF8fxUJK" target="_blank" rel="noopener">Try the prototype yourself</a><button id="save" hidden>Save video</button><a class="link" href="/_blob/05a18924c3717c2d62a73635b1183247" target="_blank" rel="noopener">Open video in a new tab</a><span id="msg" role="status"></span></div>
+  <section><h2>What you are seeing</h2>
+  <ol>
+    <li><b>0:03</b><span>The loan officer's day: calls to make, tasks, closings. A quick note jotted onto today's list.</span></li>
+    <li><b>0:10</b><span>The pipeline. An accepted offer is dragged to In Contract, and the contract dates, title company and builder are entered once.</span></li>
+    <li><b>0:21</b><span>The loan story for the processor, then one button to hand the file off.</span></li>
+    <li><b>0:29</b><span>The processor's side. The underwriter's approval is pasted in and becomes a list the borrower can read, with an email to the client already written.</span></li>
+    <li><b>0:50</b><span>A question on the file, with a teammate tagged. It shows up in their notifications.</span></li>
+    <li><b>1:02</b><span>The manager's view, and a Morning Report built from the same files.</span></li>
+  </ol></section>
+  <section class="box">
+    <p><strong>What this is.</strong> A clickable prototype. Every screen in the video is the prototype itself being used, not an animation of what it might do.</p>
+    <p><strong>What it is not yet.</strong> It is not a live system. Nothing is saved, there are no real logins, and one person is playing all three roles. Every borrower, agent and loan in it is made up.</p>
+  </section>
+</div>
+<script>
+const SRC="/_blob/05a18924c3717c2d62a73635b1183247";
+(async()=>{
+  const d=await (window.claude&&window.claude.use?window.claude.use("downloads"):null);
+  if(!d)return;
+  const b=document.getElementById("save"),m=document.getElementById("msg");b.hidden=false;
+  b.addEventListener("click",async()=>{
+    b.disabled=true;m.textContent="Getting the file…";
+    try{const blob=await (await fetch(SRC)).blob();await d.save({filename:"rev-pipeline-walkthrough.mp4",data:blob});m.textContent="Saved.";}
+    catch(e){m.textContent=e&&e.code==="declined"?"Save cancelled.":"Could not save here. Use Open video in a new tab, then save from there.";}
+    b.disabled=false;
+  });
+})();
+</script>
