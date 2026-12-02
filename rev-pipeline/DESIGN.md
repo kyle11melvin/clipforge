@@ -298,6 +298,15 @@ focus moves into it and the page behind is inert; when it closes, focus returns 
   Updates to send is under Conditions. The panel is called "Threads", plural.
 - On a phone the order stays Conditions, Threads, Updates to send, Key dates, and key dates are a panel at the bottom.
 
+### Who is on the deal, and builders (Kyle, 2026-12-02)
+
+- The loan file header shows Buyer's agent, Listing agent and Title company. Builder shows only when one is picked.
+- All four are set on the "In contract" sheet under "Who is on the deal", and changed later through "Edit details".
+- The Builder dropdown lists the company's builder partners by market, taken from its own published Builder Partners
+  flyer that Kyle supplied (San Antonio, Houston, El Paso + Las Cruces, Rio Grande Valley). These are company names,
+  not people. Sample borrowers, agents and title companies stay made up.
+- A builder deal carries a yellow builder tag on its pipeline card, and the Morning Report filters by builder.
+
 ### Don't:
 
 - Flat mockups, static option sheets, step-by-step walkthrough screens.
