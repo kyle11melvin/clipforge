@@ -309,6 +309,11 @@ focus moves into it and the page behind is inert; when it closes, focus returns 
   sales rep, phone and email as the point of contact, a "Deals together" list built from the loans on that builder,
   follow-ups and history. The builder name in the loan file header opens it. People has a Builders filter; "All"
   lists people only. Never put a real builder rep's name or number in the demo.
+- Buyer's agent, Listing agent, Builder and the lead form's "Their agent" are type-to-search boxes like Bird Dog's,
+  never a long native dropdown (Kyle: "I don't like this drop down"). Typing lists matches in compact one-line rows;
+  a name that is not on file offers "Create". The list closes when you leave the field.
+- Every agent named on a loan gets a contact card, even when the name was typed without picking, so the names in
+  the loan file header always open a card. An agent's card lists the loans they are on.
 - A builder deal carries a yellow builder tag on its pipeline card, and the Morning Report filters by builder.
 
 ### Don't:
