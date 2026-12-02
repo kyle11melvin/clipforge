@@ -223,6 +223,9 @@ focus moves into it and the page behind is inert; when it closes, focus returns 
 - Moving a buyer to In Contract opens a "In contract" sheet for the property address, appraisal contingency, loan
   contingency and close of escrow. Those dates drive the closing clock and Key dates, and "Edit dates" reopens it.
 - The follow-up prompt offers five quick choices or a picked date.
+- A suggested value is shown as faded placeholder text, never pre-filled (Kyle, 2026-12-02: having to delete it
+  first is "kind of annoying"). Leaving the box empty uses the suggestion; typing replaces it. The cursor starts in
+  the box.
 
 ### The approval reader (Kyle tested a real PDF paste, 2026-11-30)
 
