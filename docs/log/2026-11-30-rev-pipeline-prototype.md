@@ -109,6 +109,15 @@ some weekdays once the demo used the real date, and an open suggestion list cove
 His real approval text is still in this session's private scratch folder and was never committed. Nothing from it,
 from his Bird Dog screenshots or from his screen recording is in the repo.
 
+## Walkthrough video for the owners, 2026-12-02
+
+Kyle asked for a promo video to send the two owners, with nothing in it the prototype cannot do. It is a screen
+recording of the prototype itself (74 seconds, 1080p, captions, a quiet music bed): Today, drag to In Contract, the
+loan story and handoff, the approval reader on the sample approval, a tagged thread, the manager view. The title and
+end cards and a corner tag all say prototype and sample data. Delivered on a private page,
+https://claude.ai/artifact/3JEW4F7LXgTJWCt3GrYbg4, which he has to share before the owners can open it. The video
+file is not in the repo.
+
 ## Still open
 
 - GitHub Pages for a link without the Claude bar needs Kyle to switch Pages on in the repo settings; never confirmed.
