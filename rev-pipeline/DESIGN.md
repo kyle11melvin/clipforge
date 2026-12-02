@@ -291,6 +291,13 @@ focus moves into it and the page behind is inert; when it closes, focus returns 
 - Contact has an Edit button on every card: name, phone, email, plus the deal fields for a buyer not yet in contract,
   or brokerage and tier for a realtor. A missing phone or email shows "Add", never a Copy button.
 
+### Loan file layout on desktop (Kyle, 2026-12-02)
+
+- Key dates sit in the header, top right, under the days-to-close clock, with "Edit dates".
+- Below the header, Conditions is on the left and Threads on the right, side by side, so both show without scrolling.
+  Updates to send is under Conditions. The panel is called "Threads", plural.
+- On a phone the order stays Conditions, Threads, Updates to send, Key dates, and key dates are a panel at the bottom.
+
 ### Don't:
 
 - Flat mockups, static option sheets, step-by-step walkthrough screens.
