@@ -79,10 +79,43 @@ He then sent the real approval he planned to paste live (text and PDF). It parse
 twenty got a generic or wrong match, so rules were added for condo insurance, credit letters, closing limits, title,
 escrow and compliance items. The document was used from a private scratch folder only and is not in the repo.
 
+## After the demo, 2026-12-01 and 12-02
+
+He demoed at 1 PM on 2026-12-01 and kept refining afterwards. Nothing was said here about how the room reacted. The
+pattern in these requests: wherever the prototype and Bird Dog differ on how something is entered, he wants Bird
+Dog's way. The rules are in `DESIGN.md`; this is what he asked for and why.
+
+- "Can we make these cards bigger?" on a wide monitor: the page was a narrow strip. It now runs to 1520 px with
+  larger board cards from 1400 px up.
+- Log a touch takes an optional note. A buyer's card shows the referring agent's name and phone, as in Bird Dog.
+- He entered a test lead and found none of the deal details on the card, no way to edit, and a Copy button beside
+  "Not on file". The card now keeps the deal, has Edit on Contact, and pre-approving no longer resets the amount.
+- "I just want to copy Bird Dog exactly" for the lead form's More details, after disliking a free-text "Looking in".
+- More confetti. And after saving contract dates he should land on the loan story, since writing it for the
+  processor is his next step.
+- Arrow keys and Enter in search, with the person whose name matches ranked first.
+- Loan file layout: key dates into the empty top right of the header, Threads (plural) beside Conditions.
+- Listing agent and title company on the loan file, and an optional builder, because the company does a lot of
+  builder business. He supplied the company's Builder Partners flyer and approved using the real builder names, with
+  a made-up sales rep on each builder's contact card.
+- Agent and builder boxes as type-to-search with a Create option, not a native dropdown, and agent names on the
+  loan file opening their cards.
+
+The audit after these covered 35 screens at phone and desktop size with no errors, contrast failures, small tap
+targets or overflow, and it caught two real bugs on the way: the calendar's same-day list ran off a phone screen on
+some weekdays once the demo used the real date, and an open suggestion list covered the field below it.
+
+His real approval text is still in this session's private scratch folder and was never committed. Nothing from it,
+from his Bird Dog screenshots or from his screen recording is in the repo.
+
 ## Still open
 
 - GitHub Pages for a link without the Claude bar needs Kyle to switch Pages on in the repo settings; never confirmed.
 - This repo is public, so the prototype and the commercial are public. He has not asked to move them.
+- He asked whether this would really work for a company of about 57. The answer given: the handoff side is the
+  strongest part; the risks are double entry against the loan origination system, loan officers guarding their
+  book, and who supports it. Suggested pitch: a 30-day pilot with the top producer's team, contract to close only.
+- Channel and Lead source options on the lead form are still the prototype's own, not Bird Dog's.
 - `PRODUCT.md` for Impeccable (`/impeccable init`) was never written.
 - Bird Dog's "+ New" menu shows one item labelled "undefined" (the paste-a-lead entry). Seen in his screenshot,
   reported, not fixed; that is the other repo.
