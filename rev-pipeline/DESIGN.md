@@ -319,6 +319,15 @@ focus moves into it and the page behind is inert; when it closes, focus returns 
   the loan file header always open a card. An agent's card lists the loans they are on.
 - A builder deal carries a yellow builder tag on its pipeline card, and the Morning Report filters by builder.
 
+### Tagging people in Threads (Kyle, 2026-12-02)
+
+- Typing @ in the message box opens a list of team members that narrows as you type, with arrow keys and Enter, like
+  the agent and builder boxes. Picking one inserts the full name. More than one person can be tagged.
+- The list includes one real person at Kyle's request: Matt Stansbury, an owner he is demoing to, shown as "Owner".
+  That is the only real individual named in the prototype; it is his name and title only. Everyone else is made up.
+  Kyle typed the surname as "Stansbury"; confirm the spelling with him before the demo.
+- Tagging the owner notifies the manager view, and the manager posts in a thread as Matt.
+
 ### Don't:
 
 - Flat mockups, static option sheets, step-by-step walkthrough screens.
