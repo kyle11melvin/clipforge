@@ -305,6 +305,10 @@ focus moves into it and the page behind is inert; when it closes, focus returns 
 - The Builder dropdown lists the company's builder partners by market, taken from its own published Builder Partners
   flyer that Kyle supplied (San Antonio, Houston, El Paso + Las Cruces, Rio Grande Valley). These are company names,
   not people. Sample borrowers, agents and title companies stay made up.
+- Kyle approved using the real builder names. Each builder has a contact card like a realtor's, with a made-up
+  sales rep, phone and email as the point of contact, a "Deals together" list built from the loans on that builder,
+  follow-ups and history. The builder name in the loan file header opens it. People has a Builders filter; "All"
+  lists people only. Never put a real builder rep's name or number in the demo.
 - A builder deal carries a yellow builder tag on its pipeline card, and the Morning Report filters by builder.
 
 ### Don't:
