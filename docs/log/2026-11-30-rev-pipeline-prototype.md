@@ -127,6 +127,13 @@ items count on each card, and stage renaming in Settings. Advice given and not y
 user build their own tabs, keep fixed milestones under team-named stages. The walkthrough video was recorded before
 this and still shows the single six-column board. Rules are in `DESIGN.md`.
 
+Kyle then said the video does not need updating, so it stays as recorded. Its page got a large play button the same
+day because, paused, it read as a screenshot ("is it obvious enough that this is a video?"). The recorder is in
+`rev-pipeline/promo/` so the video can be re-cut later; the MP4 and the music are not in the repo.
+
+The audit after this change covered 37 screens at phone and desktop size, including the Active view and a board with
+long renamed stages: no errors, contrast failures, small tap targets or overflow. Not checked on a real phone.
+
 ## Still open
 
 - GitHub Pages for a link without the Claude bar needs Kyle to switch Pages on in the repo settings; never confirmed.
@@ -135,6 +142,9 @@ this and still shows the single six-column board. Rules are in `DESIGN.md`.
   strongest part; the risks are double entry against the loan origination system, loan officers guarding their
   book, and who supports it. Suggested pitch: a 30-day pilot with the top producer's team, contract to close only.
 - Channel and Lead source options on the lead form are still the prototype's own, not Bird Dog's.
+- Prospects and Active is a trial. Kyle has seen it described but has not reacted to it yet, and the owner it was
+  built for has not seen it. Stage renames do not reach the loan file's progress bar or the reports.
+- The owner's Planner columns hold 200 to 400 cards. A list view with filters for prospects is the real gap.
 - `PRODUCT.md` for Impeccable (`/impeccable init`) was never written.
 - Bird Dog's "+ New" menu shows one item labelled "undefined" (the paste-a-lead entry). Seen in his screenshot,
   reported, not fixed; that is the other repo.
