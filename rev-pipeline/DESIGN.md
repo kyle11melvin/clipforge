@@ -337,3 +337,20 @@ focus moves into it and the page behind is inert; when it closes, focus returns 
 - The client card as its own tab (it is a pop-up from any name).
 - Animations that loop forever on controls.
 - Real names or anything from the production Morning Report.
+
+### Prospects and Active (2026-12-03, a trial Kyle asked to see)
+
+One of the owners runs his team on two Microsoft Planner boards, one for prospects and one for files in contract.
+Kyle asked whether ours could do that and whether users could set their own stages. What was built to look at:
+
+- The Pipeline tab has a Prospects / Active switch (`st.pv`). It is one pipeline with two views, not two boards.
+  Prospects is Lead, Pre-Approved, Home Shopping and a dashed In Contract drop column; dropping a buyer there runs
+  the usual contract flow and the switch lands on Active.
+- Active shows the eight real stages from In Contract to To Closing, one column each, with "2 of 5 in" on each card.
+  Columns carry a `data-g` group so the drop rules did not change: the loan officer hands off, the processor moves
+  files after that.
+- Settings has a Pipeline stages panel where each stage can be renamed (`st.sn`, read through `sn()`). The milestone
+  under each name is fixed so the manager's reports still add up. Renames show on the two boards only.
+- Not built, on purpose: per-user tabs, adding or removing stages, a list view for hundreds of prospects. The owner's
+  boards hold 200 to 400 cards a column; a card board will not carry that, and a real build needs a list with filters.
+- The owner's screenshots show real borrower names. Nothing from them is in this folder.

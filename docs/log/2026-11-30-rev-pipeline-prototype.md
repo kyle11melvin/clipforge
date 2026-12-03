@@ -118,6 +118,15 @@ end cards and a corner tag all say prototype and sample data. Delivered on a pri
 https://claude.ai/artifact/3JEW4F7LXgTJWCt3GrYbg4, which he has to share before the owners can open it. The video
 file is not in the repo.
 
+## Prospects and Active, 2026-12-03
+
+One of the owners already runs his team on two Planner boards, prospects and in contract, with a checklist on every
+card. Kyle asked to talk through whether ours could be customised that way, then said "let's give it a shot, I want
+to see what it looks like." Built: a Prospects / Active switch on the Pipeline tab, a finer Active board with the
+items count on each card, and stage renaming in Settings. Advice given and not yet tested with him: do not let each
+user build their own tabs, keep fixed milestones under team-named stages. The walkthrough video was recorded before
+this and still shows the single six-column board. Rules are in `DESIGN.md`.
+
 ## Still open
 
 - GitHub Pages for a link without the Claude bar needs Kyle to switch Pages on in the repo settings; never confirmed.
