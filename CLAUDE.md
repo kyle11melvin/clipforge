@@ -143,7 +143,7 @@ stay. The short version:
 - Sora Bold headlines (sentence case, never all-caps), Manrope body and tracked uppercase eyebrows, one
   Caveat line per slide. Oversized numerals (`01`, `02`, `$203,090`, `DM`) are the signature device.
 - Hook: two-tone headline, sand line then the terracotta turn, a muted continuation line at the bottom.
-- CTA: DM keyword ask (keywords in use: CONV, VA, DSCR, WAIT, BUYDOWN, POINTS), hairline, circle portrait, name,
+- CTA: DM keyword ask (keywords in use: CONV, VA, DSCR, WAIT, BUYDOWN, POINTS, PMI), hairline, circle portrait, name,
   NMLS #1486450, disclosure line. `graphics/wait-or-buy-cm/` is the reference composition.
 - **Kyle's call (2026-10-11): ignore the guide's compliance section.** Rates and payments may appear on
   screen; he decides what he posts. Keep the sign-off and the small disclosure line unless he says otherwise.
