@@ -14,3 +14,17 @@ slide by slide. Built as stills only, no reel.
 - Page: "Seller-Paid PMI Carousel" (swipe preview, save button per slide, caption draft with a copy button).
 
 Open: his verdict; whether he wants a reel version; the caption is a draft in his voice, not his.
+
+## Second pass
+
+Kyle: "What do you think would make this better? I'm not set on our styles", then "Can you create the closing
+disclosure?" Version two is `slides-v2.html#1..6` (stills `videos/seller-paid-pmi/v2-N.png`): the hook leads with
+$24,780, the 01/02 slide carries the whole comparison, a sand slide shows where it lands on a Closing Disclosure,
+a new "The catch" slide (not refundable, $10,000 / $210 is about 48 months), and the CTA asks "Did your lender show
+you this option?". The copy on slides 1, 4, 5 and 6 is Claude's, not the brief's.
+
+The Closing Disclosure is a drawn illustration in brand type (section B row in the Seller-Paid column, Projected
+Payments "Mortgage Insurance + $0"), labelled "Illustration with example figures. Not a real loan file." A fake
+document made to pass as a real deal was not built; a redacted real one would still be stronger.
+
+Open: his pick between the two versions, his wording, a real redacted CD.
