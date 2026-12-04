@@ -354,3 +354,25 @@ Kyle asked whether ours could do that and whether users could set their own stag
 - Not built, on purpose: per-user tabs, adding or removing stages, a list view for hundreds of prospects. The owner's
   boards hold 200 to 400 cards a column; a card board will not carry that, and a real build needs a list with filters.
 - The owner's screenshots show real borrower names. Nothing from them is in this folder.
+
+### Pre-approval letter from the card (2026-12-04)
+
+Kyle has his own pre-approval letter builder and asked for the same thing from a borrower's card. Built from his
+screenshots of it:
+
+- A "Pre-approval letter" button on any Pre-Approved or Home Shopping buyer's card (`lpOpen`, `st.letter`). The sheet
+  has the form on the left and the letter on the right, updating as you type. Closing it goes back to the card.
+- The form is pre-filled from the card: name, price, loan type, a default down payment by loan type, valid 90 days,
+  the referring agent as buyer's agent. "What was reviewed" (application taken, depth of review, the six items) is
+  collapsed, since the defaults are right most of the time.
+- The price cannot go above the amount on the buyer's card: a warning shows and both buttons switch off. Agents want
+  the letter to match the offer, not the maximum.
+- The letter is a white document inside the dark app, in the layout and wording of his builder (navy rules, serif
+  title, gold underline). That is on purpose: it is a printed page, not a screen of the app.
+- "Print / Save as PDF" uses the browser's print with a print stylesheet that shows the letter alone on one page.
+  "Email to agent" opens the mail app with the terms written out; a mail link cannot attach the PDF. Either one adds
+  a "Letter" line to the card's history.
+- The license numbers, phone and email on the letter are placeholders, like the rest of the sample data. His real
+  ones and his photo are not in the prototype.
+- Left out: closing cost assistance and contingency from his builder, because their letter wording was not visible
+  in the screenshots.

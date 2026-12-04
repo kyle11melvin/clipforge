@@ -134,6 +134,13 @@ day because, paused, it read as a screenshot ("is it obvious enough that this is
 The audit after this change covered 37 screens at phone and desktop size, including the Active view and a board with
 long renamed stages: no errors, contrast failures, small tap targets or overflow. Not checked on a real phone.
 
+## Pre-approval letter, 2026-12-04
+
+Kyle asked how hard it would be to generate a pre-approval letter from a borrower card, like a builder he already
+has on Netlify. The session could not open that site (network policy), so he sent three screenshots and the feature
+was built from those. Details are in `DESIGN.md`. Checked in a test browser at phone and desktop size and as a
+printed PDF (one page). Not checked: Print from inside the Claude page on his phone, which may be blocked there.
+
 ## Still open
 
 - GitHub Pages for a link without the Claude bar needs Kyle to switch Pages on in the repo settings; never confirmed.
