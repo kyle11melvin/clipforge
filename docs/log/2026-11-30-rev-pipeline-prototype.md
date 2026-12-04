@@ -168,3 +168,7 @@ Settings. The direction across the whole day: fewer things to learn, and the sys
   reported, not fixed; that is the other repo.
 - Feasibility, as told to him: this would be a new app, not Bird Dog extended. A pilot is four to six weeks of
   evening sessions; the hard parts are ownership, company IT and compliance, and adoption, not the size of the team.
+- Processor board cards (2026-12-04): Kyle said the board "does not look very clean" and asked what a processor needs
+  on a card. Now one fact per line: name, closing date, loan type, loan officer, builder, what is left to clear, who
+  has the file. Columns sort soonest closing first and the dollar totals are off the headers. Rate lock expiry was
+  offered and not built (no lock dates in the sample files).
