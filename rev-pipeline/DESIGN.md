@@ -433,3 +433,10 @@ Kyle: add "VIP (builder, title, home insurance etc.)" to "+ New". VIP is a conta
 are not Realtors. The form asks only "What they do" (Builder rep, Title / escrow, Home insurance, Financial advisor,
 CPA, Attorney, Other) and Company, then the usual person fields; saving sets a first coffee as the next step.
 People has one "VIPs" filter that holds VIP records and the builder companies; there is no separate Builders filter.
+
+## Who a file is waiting on (2026-12-04)
+
+Kyle asked whether the processor screens needed a "current owner" column. Decision: no column; the tag says it.
+"Waiting on Underwriter / Title / Closer", "Waiting on borrower" (never the borrower's first name), and "Your move"
+in teal when it is the processor's. Same wording on the Board cards and the Today list (`waitTag(f)`); the hero
+stat reads "Your move" too. On narrow board cards the tag may wrap to two lines rather than spill.
