@@ -440,3 +440,11 @@ Kyle asked whether the processor screens needed a "current owner" column. Decisi
 "Waiting on Underwriter / Title / Closer", "Waiting on borrower" (never the borrower's first name), and "Your move"
 in teal when it is the processor's. Same wording on the Board cards and the Today list (`waitTag(f)`); the hero
 stat reads "Your move" too. On narrow board cards the tag may wrap to two lines rather than spill.
+
+## A task can be finished where it takes you (2026-12-04)
+
+Kyle: tapping a task on the home screen opens the loan file, "but then on the loan card, there's nowhere for me to
+complete the task. I don't want to overcrowd anything." Rule: any screen a task opens must let you tick it. The loan
+file and the client card show a "Your task here" strip directly under Next step (`taskStrip(id)`): the same checkbox
+as the home list, the task, its due tag. It lists only the signed-in role's tasks linked to that file or person, and
+it is absent when there are none. A ticked task stays, greyed, and is ticked on the home list too.
