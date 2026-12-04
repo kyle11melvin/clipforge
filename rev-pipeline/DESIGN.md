@@ -377,7 +377,7 @@ screenshots of it:
 - VA only: a "VA funding fee" choice, Exempt or Non-exempt, as in his builder. Non-exempt adds the financed fee to
   the loan amount and says so under it. A "Funding fee use" choice then appears, 1st use or Subsequent use, as in
   his builder: 2.15% or 3.3% under 5% down, 1.5% from 5% down, 1.25% from 10% down. His builder labels the two
-  choices 2.15% and 3.30% only; the lower rates for a down payment are from the VA table and are for him to confirm.
+  choices 2.15% and 3.30% only; Kyle confirmed on 2026-12-04 that the lower rates with a down payment are right.
 - FHA: the upfront mortgage insurance premium, 1.75% of the base loan, is always added to the loan amount and named
   under it (Kyle, 2026-12-04: "FHA would change the loan amount with the upfront funding fee"). No choice to make.
 - Left out: closing cost assistance and contingency from his builder, because their letter wording was not visible
