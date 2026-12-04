@@ -147,6 +147,11 @@ from the home screen: the team does not follow the coaching system Bird Dog was 
 learning curve. Home is now tasks and the closing calendar, with suggested calls arriving as tasks. The walkthrough
 video still shows the old home screen and the single pipeline board.
 
+He followed with: closed deals on an agent's card should open the client's card, and past clients should have a
+place on the pipeline with automatic touches at 1, 3 and 6 months, then the home anniversary and a mortgage review.
+Both built; Past clients is a third view on the Pipeline switch. He also had the Realtor call rhythm taken out of
+Settings. The direction across the whole day: fewer things to learn, and the system does the remembering.
+
 ## Still open
 
 - GitHub Pages for a link without the Claude bar needs Kyle to switch Pages on in the repo settings; never confirmed.

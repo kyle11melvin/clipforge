@@ -395,3 +395,14 @@ is the greeting, one task list on the left and the closing calendar on the right
 - Do not bring back a separate call list, a theme day or any coaching structure on this screen. That is Bird Dog's
   job for Kyle; this is for people who will not learn a system.
 - Any older line in this file that mentions "Call next" or the call list on Today is out of date.
+
+### Past clients on the pipeline, and closed deals that open (Kyle, 2026-12-04)
+
+- A closed deal listed on an agent's card ("Deals together") opens that client's card, the same card People shows.
+  Any loan row whose name matches a person does this; rows with a live file still say "Open file".
+- The Pipeline switch has a third view, Past clients (`st.pv==="past"`), after Prospects and Active. Columns are the
+  next automatic touch: 1-month, 3-month and 6-month check-in, then Home anniversary and Annual review (`pc` on the
+  person, or read from their next follow-up). Cards are not dragged; they move on their own and a task lands on the
+  loan officer's day when one comes due. The matching line in Automatic reminders says the same schedule.
+- The Realtor call rhythm panel (tier A, B, C days) is out of Settings at his word. Realtor follow-ups still arrive
+  as Reminder tasks; nobody sets a rhythm.
