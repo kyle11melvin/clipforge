@@ -374,5 +374,8 @@ screenshots of it:
   a "Letter" line to the card's history.
 - The license numbers, phone and email on the letter are placeholders, like the rest of the sample data. His real
   ones and his photo are not in the prototype.
+- VA only: a "VA funding fee" choice, Exempt or Non-exempt, as in his builder. Non-exempt adds the financed fee to
+  the loan amount and says so under it. The rate is the first-use purchase table (2.15% under 5% down, 1.5% from 5%,
+  1.25% from 10%); his builder has no first-use or later-use choice, so first use is an assumption to confirm.
 - Left out: closing cost assistance and contingency from his builder, because their letter wording was not visible
   in the screenshots.
