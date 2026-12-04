@@ -415,3 +415,21 @@ Each card now stacks one fact per line, in the order a processor checks them: bo
 · 2 of 5 in") and who has the file ("With Underwriter", teal "With you" when it is the processor's). Columns sort
 soonest closing first. Column headers carry the count only; the dollar totals were dropped because they wrapped and
 a processor does not work by volume. Not on the card because the sample data has none: rate lock expiry.
+
+## Processor Today screen (2026-12-04)
+
+Same shape as the loan officer's home: tasks on the left, a "Closing next" list on the right. The old six-column
+table repeated the Board and pushed the tasks below the fold. Each closing row is three lines (name, "Closes Dec 6 ·
+in 2 days" in teal under ten days, what is left to clear) and one pill ("With you" or "With X"). Stage and loan
+officer live on the Board, not here. A file at Clear To Close or later with no open conditions reads "Conditions
+cleared", never "No conditions yet".
+
+Rate lock expiry stays off processor cards until a loan-system connection can fill it (Kyle, 2026-12-04: loan
+officers will not type the date in by hand).
+
+## VIP contacts (2026-12-04)
+
+Kyle: add "VIP (builder, title, home insurance etc.)" to "+ New". VIP is a contact type for referral partners who
+are not Realtors. The form asks only "What they do" (Builder rep, Title / escrow, Home insurance, Financial advisor,
+CPA, Attorney, Other) and Company, then the usual person fields; saving sets a first coffee as the next step.
+People has one "VIPs" filter that holds VIP records and the builder companies; there is no separate Builders filter.

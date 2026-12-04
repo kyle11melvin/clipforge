@@ -172,3 +172,7 @@ Settings. The direction across the whole day: fewer things to learn, and the sys
   on a card. Now one fact per line: name, closing date, loan type, loan officer, builder, what is left to clear, who
   has the file. Columns sort soonest closing first and the dollar totals are off the headers. Rate lock expiry was
   offered and not built (no lock dates in the sample files).
+- Processor Today and VIP (2026-12-04): he asked whether the processor's Today screen needed the same tidy-up. It
+  did: now tasks plus a "Closing next" list, the table is gone. Rate lock stays off until a loan-system connection
+  ("I don't see them doing that" by hand). He asked for "VIP (builder, title, home insurance etc.)" in "+ New":
+  added as a contact type with a VIPs filter in People that also holds the builders. Not yet reacted to.
