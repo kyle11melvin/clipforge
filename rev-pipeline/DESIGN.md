@@ -375,7 +375,8 @@ screenshots of it:
 - The license numbers, phone and email on the letter are placeholders, like the rest of the sample data. His real
   ones and his photo are not in the prototype.
 - VA only: a "VA funding fee" choice, Exempt or Non-exempt, as in his builder. Non-exempt adds the financed fee to
-  the loan amount and says so under it. The rate is the first-use purchase table (2.15% under 5% down, 1.5% from 5%,
-  1.25% from 10%); his builder has no first-use or later-use choice, so first use is an assumption to confirm.
+  the loan amount and says so under it. A "Funding fee use" choice then appears, 1st use or Subsequent use, as in
+  his builder: 2.15% or 3.3% under 5% down, 1.5% from 5% down, 1.25% from 10% down. His builder labels the two
+  choices 2.15% and 3.30% only; the lower rates for a down payment are from the VA table and are for him to confirm.
 - Left out: closing cost assistance and contingency from his builder, because their letter wording was not visible
   in the screenshots.
