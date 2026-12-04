@@ -406,3 +406,12 @@ is the greeting, one task list on the left and the closing calendar on the right
   loan officer's day when one comes due. The matching line in Automatic reminders says the same schedule.
 - The Realtor call rhythm panel (tier A, B, C days) is out of Settings at his word. Realtor follow-ups still arrive
   as Reminder tasks; nobody sets a rhythm.
+
+### Processor board cards (Kyle, 2026-12-04: "does not look very clean")
+
+The old card ran the loan officer, the count and the builder together in one wrapping line beside the owner tag.
+Each card now stacks one fact per line, in the order a processor checks them: borrower, closing date and days left
+(teal under 10 days), loan type, loan officer, builder if any, then under a rule what is left to clear ("3 to clear
+· 2 of 5 in") and who has the file ("With Underwriter", teal "With you" when it is the processor's). Columns sort
+soonest closing first. Column headers carry the count only; the dollar totals were dropped because they wrapped and
+a processor does not work by volume. Not on the card because the sample data has none: rate lock expiry.
