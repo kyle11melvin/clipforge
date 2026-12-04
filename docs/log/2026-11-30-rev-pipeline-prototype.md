@@ -141,6 +141,12 @@ has on Netlify. The session could not open that site (network policy), so he sen
 was built from those. Details are in `DESIGN.md`. Checked in a test browser at phone and desktop size and as a
 printed PDF (one page). Not checked: Print from inside the Claude page on his phone, which may be blocked there.
 
+Later on 2026-12-04 the letter got the VA funding fee (exempt or not, first or subsequent use; Kyle confirmed the
+lower rates with a down payment) and the FHA upfront premium in the loan amount. He then asked to drop "Call next"
+from the home screen: the team does not follow the coaching system Bird Dog was built around, and he wants no
+learning curve. Home is now tasks and the closing calendar, with suggested calls arriving as tasks. The walkthrough
+video still shows the old home screen and the single pipeline board.
+
 ## Still open
 
 - GitHub Pages for a link without the Claude bar needs Kyle to switch Pages on in the repo settings; never confirmed.

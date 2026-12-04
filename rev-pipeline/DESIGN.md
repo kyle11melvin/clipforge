@@ -382,3 +382,16 @@ screenshots of it:
   under it (Kyle, 2026-12-04: "FHA would change the loan amount with the upfront funding fee"). No choice to make.
 - Left out: closing cost assistance and contingency from his builder, because their letter wording was not visible
   in the screenshots.
+
+### The loan officer's home screen is tasks and closings (Kyle, 2026-12-04)
+
+"Let's get rid of the theme day in the top left. They don't follow the CORE coaching that we set Bird Dog up for. I
+want to keep this simple so people adapt and use it. Not a hard learning curve." The "Call next" panel is gone. Home
+is the greeting, one task list on the left and the closing calendar on the right; on a phone, tasks then calendar.
+
+- There is one list to work, not two. A call the system would have suggested arrives as a task marked "Reminder"
+  ("Call Tom Reyes, 21 days since you talked"), made by the automatic reminders in Settings.
+- "+ New" moved into the greeting panel, since it used to sit on the Call next header.
+- Do not bring back a separate call list, a theme day or any coaching structure on this screen. That is Bird Dog's
+  job for Kyle; this is for people who will not learn a system.
+- Any older line in this file that mentions "Call next" or the call list on Today is out of date.
