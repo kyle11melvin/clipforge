@@ -1,0 +1,137 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  /* Friday night (2026-12-04). Two phone clips, no voice: his desk with the loan file on both monitors, a pan to the
+     newborn in the bassinet, the dog, back to the monitors; then the second clip's pan to the baby crying.
+     One alpha layer over videos/friday-night/cut.mp4 (clip 1 whole, then clip 2 from 3.6 s; cut at 12.445 s):
+       0.4   "Friday, 5:43 PM" (the file's own creation time)   small Playfair, top
+       1.0   a frosted-glass message card from a client, "Any chance you can get this done tonight?", slides down with a ding
+       3.4   card leaves; "Still here." extruded as the pan to the bassinet starts
+       5.7   "and my / newest coworker." over the baby in the bassinet
+       8.6   "and security." over the dog (small; cut it if he does not want the second gag)
+      10.6   "the file's / getting done tonight." back on the monitors
+      13.9   "Right after this." on the crying baby, held to the end
+     The wall behind the monitors is light beige, so #scrim darkens the top of the frame under the type. #zones paints the
+     Reels chrome. No opacity on anything extruded: opacity flattens preserve-3d. */
+  @font-face { font-family: "Sora"; src: url("../fonts/Sora.ttf"); font-weight: 100 800; }
+  @font-face { font-family: "Manrope"; src: url("../fonts/Manrope.ttf"); font-weight: 200 800; }
+  @font-face { font-family: "Playfair"; src: url("../fonts/PlayfairDisplay-Italic.ttf"); font-style: italic; }
+  :root { --navy:#173F4F; --ink:#0E2A35; --sand:#EFE9DE; --terra:#F08A5D; --mint:#6FE3C1; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+  body { position: relative; font-family: "Manrope", sans-serif; color: var(--sand); }
+  #scrim { position: absolute; inset: 0 0 auto 0; height: 1100px; background: linear-gradient(rgba(10,32,42,.82), rgba(10,32,42,.55) 50%, rgba(10,32,42,0)); opacity: 0; }
+  .sm { position: absolute; left: 72px; font-family: "Playfair", serif; font-style: italic; color: var(--sand); white-space: nowrap; text-shadow: 0 4px 26px rgba(6,22,30,.75), 0 1px 3px rgba(6,22,30,.6); }
+  .sm span { display: inline-block; opacity: 0; white-space: pre; }
+  .persp { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; perspective: 1300px; perspective-origin: 500px 520px; pointer-events: none; }
+  .rot { position: absolute; transform-style: preserve-3d; white-space: nowrap; }
+  .xw { display: inline-block; position: relative; transform-style: preserve-3d; font-family: "Sora", sans-serif; font-weight: 800; letter-spacing: -0.04em; line-height: 1; margin-right: .22em; transform: scale(0); }
+  .xw i { position: absolute; left: 0; top: 0; font-style: normal; }
+  .xw b { position: relative; font-weight: 800; display: block; }
+  .xl { display: block; }
+
+  /* the client's message: one frosted-glass card, the look of the stroller-math panels */
+  #card { position: absolute; left: 64px; top: 420px; width: 876px; border-radius: 48px; padding: 44px 48px 50px; transform-origin: 50% 0;
+          background: linear-gradient(155deg, rgba(255,255,255,.24), rgba(255,255,255,.08) 40%, rgba(255,255,255,.13));
+          box-shadow: inset 0 0 0 2px rgba(255,255,255,.24), inset 0 3px 0 rgba(255,255,255,.42), 0 70px 130px rgba(0,0,0,.55), 0 20px 40px rgba(0,0,0,.3); overflow: hidden; }
+  #card .hd { display: flex; align-items: center; gap: 26px; margin-bottom: 30px; }
+  #av { width: 92px; height: 92px; border-radius: 50%; background: radial-gradient(circle at 50% 38%, rgba(255,255,255,.95) 0 17px, transparent 18px), radial-gradient(ellipse at 50% 105%, rgba(255,255,255,.95) 0 40px, transparent 41px), linear-gradient(#9DB1B8, #6E8A93); box-shadow: inset 0 2px 0 rgba(255,255,255,.5), 0 8px 18px rgba(0,0,0,.35); }
+  #card .who { font-weight: 800; font-size: 40px; color: #FBF7EE; letter-spacing: -0.01em; }
+  #card .when { margin-left: auto; font-weight: 700; font-size: 30px; color: rgba(239,233,222,.72); }
+  #card .msg { font-family: "Manrope", sans-serif; font-weight: 700; font-size: 56px; line-height: 1.18; color: #FBF7EE; letter-spacing: -0.015em; text-shadow: 0 2px 10px rgba(0,0,0,.25); }
+  #card .msg em { font-style: normal; color: var(--terra); }
+  .sheen { position: absolute; top: -200px; left: -400px; width: 240px; height: 900px; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.24), rgba(255,255,255,0)); transform: rotate(18deg); }
+  .zone { position: absolute; background: rgba(255,0,0,.28); display: none; z-index: 99; }
+</style></head>
+<body>
+<div id="scrim"></div>
+
+<!-- desk: the time, then the client's message -->
+<div class="sm" id="s0" style="top:268px;font-size:62px" data-w="0.4,0.55">Friday, 5:43 PM</div>
+<div class="persp" style="perspective-origin:500px 640px"><div id="card">
+  <div class="sheen" id="sh"></div>
+  <div class="hd"><div id="av"></div><div class="who">Client</div><div class="when">Friday afternoon</div></div>
+  <div class="msg">Any chance you can get this done <em>tonight?</em></div>
+</div></div>
+
+<!-- the pan to the bassinet -->
+<div class="persp"><div class="rot" id="rA" style="left:72px;top:330px;font-size:150px">
+  <span class="xl"><span class="xw" data-t="3.6" data-c="#EFE9DE" data-d="#143746">Still</span><span class="xw" data-t="3.85" data-c="#F08A5D" data-d="#7E3D22">here.</span></span>
+</div></div>
+
+<!-- the baby -->
+<div class="sm" id="sB" style="top:268px;font-size:62px" data-w="5.7,5.85">and my</div>
+<div class="persp"><div class="rot" id="rB" style="left:72px;top:350px;font-size:126px">
+  <span class="xl"><span class="xw" data-t="6.0" data-c="#EFE9DE" data-d="#143746">newest</span></span>
+  <span class="xl" style="margin-top:6px"><span class="xw" data-t="6.25" data-c="#F08A5D" data-d="#7E3D22">coworker.</span></span>
+</div></div>
+
+<!-- the dog -->
+<div class="sm" id="sC" style="top:268px;font-size:62px" data-w="8.7,8.95">and security.</div>
+
+<!-- back on the monitors -->
+<div class="sm" id="sD" style="top:268px;font-size:62px" data-w="10.7,10.9">the file's</div>
+<div class="persp"><div class="rot" id="rD" style="left:72px;top:350px;font-size:126px">
+  <span class="xl"><span class="xw" data-t="11.0" data-c="#EFE9DE" data-d="#143746">getting</span><span class="xw" data-t="11.2" data-c="#EFE9DE" data-d="#143746">done</span></span>
+  <span class="xl" style="margin-top:6px"><span class="xw" data-t="11.5" data-c="#F08A5D" data-d="#7E3D22">tonight.</span></span>
+</div></div>
+
+<!-- the crying baby -->
+<div class="persp"><div class="rot" id="rE" style="left:72px;top:330px;font-size:138px">
+  <span class="xl"><span class="xw" data-t="13.9" data-c="#EFE9DE" data-d="#143746">Right</span><span class="xw" data-t="14.1" data-c="#EFE9DE" data-d="#143746">after</span></span>
+  <span class="xl" style="margin-top:6px"><span class="xw" data-t="14.4" data-c="#F08A5D" data-d="#7E3D22" style="font-size:1.15em">this.</span></span>
+</div></div>
+
+<div class="zone" style="left:0;top:0;width:1080px;height:250px"></div>
+<div class="zone" style="left:0;top:1450px;width:1080px;height:470px"></div>
+<div class="zone" style="left:940px;top:0;width:140px;height:1920px"></div>
+
+<script>
+// Times are seconds of videos/friday-night/cut.mp4: clip 1 whole (0 to 12.445), then clip 2 from its 3.6 s mark.
+const T = { cardIn: 1.0, cardOut: 3.3, cut: 12.445, end: 16.7 };
+const $ = (id) => document.getElementById(id);
+const cl = (x) => Math.max(0, Math.min(1, x));
+const p = (t, a, d) => cl((t - a) / d);
+const out3 = (x) => 1 - Math.pow(1 - x, 3);
+const back = (x) => { const c = 2.6; return x <= 0 ? 0 : 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+
+document.querySelectorAll(".sm").forEach((row) => {
+  const times = row.dataset.w.split(",").map(Number), ws = row.textContent.split(" "); row.textContent = "";
+  ws.forEach((w, i) => { const s = document.createElement("span"); s.textContent = w + (i < ws.length - 1 ? " " : ""); s.dataset.t = times[Math.min(i, times.length - 1)]; row.append(s); });
+});
+function flat(id, t, outAt) { const o = 1 - p(t, outAt, .18);
+  $(id).querySelectorAll("span").forEach((s) => { const k = out3(p(t, +s.dataset.t - .03, .24)); s.style.opacity = k * o; s.style.transform = `translateY(${(1 - k) * 30}px)`; }); }
+document.querySelectorAll(".xw").forEach((w) => {
+  const txt = w.textContent, n = +(w.dataset.n || 24); w.textContent = ""; w._layers = [];
+  for (let k = n; k >= 1; k--) { const i = document.createElement("i"); i.textContent = txt; i.style.color = w.dataset.d; i.style.transform = `translateZ(${-k * 1.7}px)`;
+    if (k === n) i.style.textShadow = "0 30px 44px rgba(4,18,26,.6)"; w.append(i); w._layers.push(i); }
+  const b = document.createElement("b"); b.textContent = txt; b.style.color = w.dataset.c; w.append(b); w._layers.push(b);
+});
+function ext(id, t, outAt, sway = 1, spin = 28) {
+  const r = $(id), o = 1 - out3(p(t, outAt, .18));
+  r.querySelectorAll(".xw").forEach((w) => { const k = p(t, +w.dataset.t - .05, .3);
+    w.style.transform = `scale(${back(k) * o}) rotateY(${(1 - out3(k)) * spin}deg) rotateX(${(1 - out3(k)) * -40}deg)`; });
+  r.style.transform = `rotateY(${-13 + Math.sin(t * 1.5 + r.offsetTop) * 7 * sway}deg) rotateX(${6 + Math.cos(t * 1.2) * 3 * sway}deg)`;
+}
+
+window.seek = (t) => {
+  // the scrim darkens the beige wall whenever type is up; it drops out over the dog and across the cut
+  const up = (t < 10.3) || (t >= 10.5 && t < T.cut - .1) || t >= 13.7;
+  $("scrim").style.opacity = up ? p(t, .2, .4) : 0;
+
+  flat("s0", t, 3.2);
+  // the message card drops in from above with a back ease and a slight 3D settle, sheen sweeps across, then lifts out
+  const ki = p(t, T.cardIn, .55), ko = p(t, T.cardOut, .3), vis = t >= T.cardIn && ko < 1;
+  const fl = Math.sin(t * 1.3);
+  $("card").style.transform = vis ? `translateY(${(1 - out3(ki)) * -700 - out3(ko) * 900}px) rotateX(${(1 - out3(ki)) * 35 - 4 + fl * 2}deg) rotateY(${-5 + fl * 3}deg) scale(${.8 + .2 * back(ki)})` : "scale(0)";
+  $("sh").style.left = (-400 + 1700 * p(t, T.cardIn + .35, 1.0)) + "px";
+
+  ext("rA", t, 5.5);
+  flat("sB", t, 8.3); ext("rB", t, 8.3);
+  flat("sC", t, 10.25);
+  flat("sD", t, T.cut - .08); ext("rD", t, T.cut - .08);
+  ext("rE", t, 999, .7);
+  if (location.hash.includes("zones")) document.querySelectorAll(".zone").forEach((z) => z.style.display = "block");
+};
+</script>
+</body></html>

@@ -226,3 +226,10 @@ picture-in-picture box, so keep captions off while a pip is on screen.
   **His verdict on the first pass: "Damn, you did an excellent job editing that with everything, the graphics, the
   chart."** He is reshooting only because he looked tired in the take ("I didn't expect it to turn out that good") and
   wants the same edit and script on the new footage: retime `tight-cut.py` KEEP and the cue times, keep everything else.
+
+- **Friday night, still working (2026-12-04), no voice.** Two phone clips of his desk and the newborn in the bassinet,
+  no talking: `graphics/friday-night/` (`overlay.html`, `sfx.json`, `assemble.sh`, `cover.html`). The type devices of
+  the talking heads over footage with no words: a scrim on the beige wall, small Playfair lines, extruded Sora in
+  perspective, and one new prop, a frosted-glass message card from a client that drops in with a ding. Straight cut
+  between his two clips (no face, so no cutaway needed). Lines were Claude's, flagged on the page for him to confirm.
+  Start a "day in the life" or a POV piece with no voice from here. Verdict: pending (docs/log/2026-12-04-friday-night.md).
