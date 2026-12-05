@@ -140,3 +140,17 @@ Moved from CLAUDE.md on 2026-11-21. Work on this in the `kyle11melvin/Parlay-Der
   and for any line that differs (this week the board had BYU -15.5 and Packers +2.5, the slips -14.5 and +3.5, and the
   board's "legs multiplied" payout was far above what Novig actually paid). Open: his verdict; whether the board should
   show the slip's real numbers.
+
+## 2026-12-05: Caleb out, Preston in (Parlay-Derby PR #47)
+
+- **Swapping a rider from his phone:** the Supabase dashboard's Add user screen lost him ("What"). What worked was one
+  paste in the SQL Editor he already had open: a `do $$ ... $$` block that deletes the old login (via `players.user_id`),
+  inserts the new `auth.users` and `auth.identities` rows and the `players` row, all or nothing. Then bench the old id in
+  `lib/roster.ts` and take him off the login line-up.
+- **A new rider needs a colour:** `SILKS` (`public/derby.js`) and `COL` / the hue list (`public/heist.js`) are by player
+  index and wrap, so a thirteenth rider shared Kyle M's red until one was added. Add one per new rider.
+- **Portrait handoff:** he asked for his own finished character as a file to attach in ChatGPT as the style reference
+  (send `tools/soft/p1.webp` as a PNG). He pasted the prompt back into this chat once by mistake; number the steps.
+- He asked why a Group of Five title game (San Diego State at Boise State) was pickable: Boise State is on the picker's
+  default list (`BIG` in `lib/lines.ts`). He did not ask for a change.
+- The session still cannot reach parlayderby.com; the Vercel status on the merge commit is the only deploy proof.
