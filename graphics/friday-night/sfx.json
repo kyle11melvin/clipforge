@@ -9,14 +9,17 @@
  {"type": "pop", "t": 5.7, "gain": 0.7},
  {"type": "pop", "t": 6.0, "gain": 0.8},
  {"type": "thud", "t": 6.25, "gain": 0.9},
- {"type": "pop", "t": 8.7, "gain": 0.7},
+ {"type": "pop", "t": 8.45, "gain": 0.7},
+ {"type": "pop", "t": 8.52, "gain": 0.5},
+ {"type": "pop", "t": 8.62, "gain": 0.6},
+ {"type": "thud", "t": 8.75, "gain": 0.8},
+ {"type": "whoosh", "t": 8.85, "d": 0.4, "gain": 0.8},
+ {"type": "thud", "t": 9.25, "gain": 0.9},
+ {"type": "ding", "t": 9.3, "gain": 0.7},
+ {"type": "whoosh", "t": 9.55, "d": 0.3, "gain": 0.7},
  {"type": "pop", "t": 10.7, "gain": 0.7},
  {"type": "pop", "t": 11.0, "gain": 0.8},
  {"type": "pop", "t": 11.2, "gain": 0.8},
  {"type": "thud", "t": 11.5, "gain": 0.9},
- {"type": "whoosh", "t": 12.4, "d": 0.4, "gain": 0.7},
- {"type": "pop", "t": 13.9, "gain": 0.8},
- {"type": "pop", "t": 14.1, "gain": 0.8},
- {"type": "thud", "t": 14.4, "gain": 1.0},
- {"type": "ding", "t": 14.45, "gain": 0.8}
+ {"type": "ding", "t": 11.55, "gain": 0.8}
 ]

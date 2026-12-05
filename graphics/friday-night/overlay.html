@@ -3,14 +3,15 @@
 <style>
   /* Friday night (2026-12-04). Two phone clips, no voice: his desk with the loan file on both monitors, a pan to the
      newborn in the bassinet, the dog, back to the monitors; then the second clip's pan to the baby crying.
-     One alpha layer over videos/friday-night/cut.mp4 (clip 1 whole, then clip 2 from 3.6 s; cut at 12.445 s):
+     Round two (Kyle: cut the crying ending, lighter grade, a graphic on Maverick, no silence): clip 1 only, 12.45 s.
+     One alpha layer over videos/friday-night/cut.mp4:
        0.4   "Friday, 5:43 PM" (the file's own creation time)   small Playfair, top
        1.0   a frosted-glass message card from a client, "Any chance you can get this done tonight?", slides down with a ding
        3.4   card leaves; "Still here." extruded as the pan to the bassinet starts
        5.7   "and my / newest coworker." over the baby in the bassinet
-       8.6   "and security." over the dog (small; cut it if he does not want the second gag)
-      10.6   "the file's / getting done tonight." back on the monitors
-      13.9   "Right after this." on the crying baby, held to the end
+       8.45  "and security." then a security-camera frame over Maverick: corner brackets, REC, a running timestamp,
+             "CAM 02 · HOME OFFICE", and a glass name tag "MAVERICK · Head of Security"; whips off as the pan starts
+      10.6   "the file's / getting done tonight." back on the monitors, held to the end
      The wall behind the monitors is light beige, so #scrim darkens the top of the frame under the type. #zones paints the
      Reels chrome. No opacity on anything extruded: opacity flattens preserve-3d. */
   @font-face { font-family: "Sora"; src: url("../fonts/Sora.ttf"); font-weight: 100 800; }
@@ -20,7 +21,7 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
   body { position: relative; font-family: "Manrope", sans-serif; color: var(--sand); }
-  #scrim { position: absolute; inset: 0 0 auto 0; height: 1100px; background: linear-gradient(rgba(10,32,42,.82), rgba(10,32,42,.55) 50%, rgba(10,32,42,0)); opacity: 0; }
+  #scrim { position: absolute; inset: 0 0 auto 0; height: 1100px; background: linear-gradient(rgba(10,32,42,.66), rgba(10,32,42,.40) 50%, rgba(10,32,42,0)); opacity: 0; }
   .sm { position: absolute; left: 72px; font-family: "Playfair", serif; font-style: italic; color: var(--sand); white-space: nowrap; text-shadow: 0 4px 26px rgba(6,22,30,.75), 0 1px 3px rgba(6,22,30,.6); }
   .sm span { display: inline-block; opacity: 0; white-space: pre; }
   .persp { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; perspective: 1300px; perspective-origin: 500px 520px; pointer-events: none; }
@@ -41,6 +42,24 @@
   #card .msg { font-family: "Manrope", sans-serif; font-weight: 700; font-size: 56px; line-height: 1.18; color: #FBF7EE; letter-spacing: -0.015em; text-shadow: 0 2px 10px rgba(0,0,0,.25); }
   #card .msg em { font-style: normal; color: var(--terra); }
   .sheen { position: absolute; top: -200px; left: -400px; width: 240px; height: 900px; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.24), rgba(255,255,255,0)); transform: rotate(18deg); }
+  /* the security camera over Maverick */
+  #cam { position: absolute; inset: 0; opacity: 0; font-family: "Manrope", sans-serif; }
+  #cam .vig { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,.55)); }
+  #cam .scan { position: absolute; inset: 0; background: repeating-linear-gradient(rgba(255,255,255,0) 0 5px, rgba(255,255,255,.045) 5px 6px); mix-blend-mode: screen; }
+  #cam .br { position: absolute; width: 150px; height: 150px; border: 10px solid rgba(255,255,255,.92); filter: drop-shadow(0 0 14px rgba(0,0,0,.6)); }
+  #cam .tl { left: 54px; top: 392px; border-right: 0; border-bottom: 0; }   #cam .tr { right: 150px; top: 392px; border-left: 0; border-bottom: 0; }
+  #cam .bl { left: 54px; bottom: 490px; border-right: 0; border-top: 0; } #cam .brr { right: 150px; bottom: 490px; border-left: 0; border-top: 0; }
+  #cam .rec { position: absolute; left: 100px; top: 428px; display: flex; align-items: center; gap: 18px; font-weight: 800; font-size: 44px; letter-spacing: .14em; color: #fff; text-shadow: 0 2px 12px rgba(0,0,0,.7); }
+  #cam .dot { width: 30px; height: 30px; border-radius: 50%; background: #FF3B30; box-shadow: 0 0 24px #FF3B30; }
+  #cam .ts { position: absolute; right: 196px; top: 432px; font-weight: 700; font-size: 38px; letter-spacing: .06em; color: #fff; font-variant-numeric: tabular-nums; text-shadow: 0 2px 12px rgba(0,0,0,.7); white-space: nowrap; }
+  #cam .id { position: absolute; left: 100px; top: 1370px; font-weight: 800; font-size: 34px; letter-spacing: .18em; color: rgba(255,255,255,.9); text-shadow: 0 2px 12px rgba(0,0,0,.7); }
+  #tag { position: absolute; left: 64px; top: 600px; width: 876px; border-radius: 44px; padding: 36px 48px 40px; transform-origin: 0 50%;
+         background: linear-gradient(155deg, rgba(255,255,255,.24), rgba(255,255,255,.08) 40%, rgba(255,255,255,.13));
+         box-shadow: inset 0 0 0 2px rgba(255,255,255,.24), inset 0 3px 0 rgba(255,255,255,.42), 0 60px 110px rgba(0,0,0,.55), 0 18px 36px rgba(0,0,0,.3); overflow: hidden; }
+  #tag .nm { font-family: "Sora", sans-serif; font-weight: 800; font-size: 92px; letter-spacing: -0.03em; line-height: 1; color: #FBF7EE; }
+  #tag .rl { margin-top: 14px; font-weight: 700; font-size: 44px; letter-spacing: .04em; color: var(--terra); }
+  #tag .shield { position: absolute; right: 44px; top: 36px; width: 118px; height: 134px; background: var(--mint); clip-path: polygon(50% 0, 100% 16%, 100% 54%, 50% 100%, 0 54%, 0 16%); box-shadow: 0 0 40px rgba(111,227,193,.5); }
+  #tag .shield::after { content: ""; position: absolute; left: 34px; top: 36px; width: 50px; height: 50px; background: #0B2A22; clip-path: polygon(50% 0, 100% 16%, 100% 54%, 50% 100%, 0 54%, 0 16%); }
   .zone { position: absolute; background: rgba(255,0,0,.28); display: none; z-index: 99; }
 </style></head>
 <body>
@@ -67,7 +86,18 @@
 </div></div>
 
 <!-- the dog -->
-<div class="sm" id="sC" style="top:268px;font-size:62px" data-w="8.7,8.95">and security.</div>
+<div class="sm" id="sC" style="top:268px;font-size:62px" data-w="8.45,8.7">and security.</div>
+<div id="cam">
+  <div class="vig"></div><div class="scan"></div>
+  <div class="br tl"></div><div class="br tr"></div><div class="br bl"></div><div class="br brr"></div>
+  <div class="rec"><div class="dot" id="dot"></div>REC</div>
+  <div class="ts" id="ts">12/04/2026 05:43:51 PM</div>
+  <div class="id">CAM 02 · HOME OFFICE</div>
+</div>
+<div class="persp" style="perspective-origin:500px 600px"><div id="tag">
+  <div class="sheen" id="sh2"></div>
+  <div class="nm">Maverick</div><div class="rl">Head of Security</div><div class="shield"></div>
+</div></div>
 
 <!-- back on the monitors -->
 <div class="sm" id="sD" style="top:268px;font-size:62px" data-w="10.7,10.9">the file's</div>
@@ -76,11 +106,6 @@
   <span class="xl" style="margin-top:6px"><span class="xw" data-t="11.5" data-c="#F08A5D" data-d="#7E3D22">tonight.</span></span>
 </div></div>
 
-<!-- the crying baby -->
-<div class="persp"><div class="rot" id="rE" style="left:72px;top:330px;font-size:138px">
-  <span class="xl"><span class="xw" data-t="13.9" data-c="#EFE9DE" data-d="#143746">Right</span><span class="xw" data-t="14.1" data-c="#EFE9DE" data-d="#143746">after</span></span>
-  <span class="xl" style="margin-top:6px"><span class="xw" data-t="14.4" data-c="#F08A5D" data-d="#7E3D22" style="font-size:1.15em">this.</span></span>
-</div></div>
 
 <div class="zone" style="left:0;top:0;width:1080px;height:250px"></div>
 <div class="zone" style="left:0;top:1450px;width:1080px;height:470px"></div>
@@ -88,7 +113,7 @@
 
 <script>
 // Times are seconds of videos/friday-night/cut.mp4: clip 1 whole (0 to 12.445), then clip 2 from its 3.6 s mark.
-const T = { cardIn: 1.0, cardOut: 3.3, cut: 12.445, end: 16.7 };
+const T = { cardIn: 1.0, cardOut: 3.3, camIn: 8.5, camOut: 9.55, end: 12.45 };
 const $ = (id) => document.getElementById(id);
 const cl = (x) => Math.max(0, Math.min(1, x));
 const p = (t, a, d) => cl((t - a) / d);
@@ -116,7 +141,7 @@ function ext(id, t, outAt, sway = 1, spin = 28) {
 
 window.seek = (t) => {
   // the scrim darkens the beige wall whenever type is up; it drops out over the dog and across the cut
-  const up = (t < 10.3) || (t >= 10.5 && t < T.cut - .1) || t >= 13.7;
+  const up = t < 8.4 || t >= 10.5;
   $("scrim").style.opacity = up ? p(t, .2, .4) : 0;
 
   flat("s0", t, 3.2);
@@ -128,9 +153,17 @@ window.seek = (t) => {
 
   ext("rA", t, 5.5);
   flat("sB", t, 8.3); ext("rB", t, 8.3);
-  flat("sC", t, 10.25);
-  flat("sD", t, T.cut - .08); ext("rD", t, T.cut - .08);
-  ext("rE", t, 999, .7);
+  flat("sC", t, T.camOut);
+  // the camera frame flickers on over Maverick, the clock runs, the name tag swings in from the left, all whip off as the pan starts
+  const ci = p(t, T.camIn, .25), co = p(t, T.camOut, .15), camOn = t >= T.camIn && co < 1;
+  const flick = ci < 1 ? (Math.floor(ci * 9) % 2 ? .35 : 1) : 1;
+  $("cam").style.opacity = camOn ? flick * (1 - co) : 0;
+  $("dot").style.opacity = Math.floor(t * 2.5) % 2 ? 1 : .25;
+  const secs = 51 + Math.floor(t - T.camIn); $("ts").textContent = "12/04/2026 05:43:" + String(secs).padStart(2, "0") + " PM";
+  const ti = p(t, T.camIn + .35, .5), fl3 = Math.sin(t * 1.4);
+  $("tag").style.transform = camOn ? `translateX(${(1 - out3(ti)) * -1100 - out3(co) * 1300}px) rotateY(${(1 - out3(ti)) * 40 - 6 + fl3 * 3}deg) rotateX(${3 + fl3 * 2}deg) scale(${.85 + .15 * back(ti)})` : "scale(0)";
+  $("sh2").style.left = (-400 + 1700 * p(t, T.camIn + .7, .9)) + "px";
+  flat("sD", t, 999); ext("rD", t, 999);
   if (location.hash.includes("zones")) document.querySelectorAll(".zone").forEach((z) => z.style.display = "block");
 };
 </script>

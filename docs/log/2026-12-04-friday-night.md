@@ -33,3 +33,21 @@ you can hop in that Gmail Drive folder and then create a cool video." Drive `Cli
 ## Open
 
 His verdict; the wording of every line; whether the dog line stays; the audio mix; which cover.
+
+## Round two (same night)
+
+Kyle: "Cut the last part, change the lighting a little bit. Also, when you say 'and security' and show Maverick, maybe
+pull up some kind of graphic, and then definitely get rid of the last part where she starts crying and you hear the
+dishes. I don't want the silence." (The dog is Maverick; the baby is "she".)
+
+- Clip 2 is out; `cut.mp4` is clip 1 alone, 12.45 s, ends on "the file's getting done tonight."
+- Grade: warmer and a touch brighter (`eq` contrast 1.07, brightness 0.04, saturation 1.14, plus a red/yellow
+  `colorbalance` lift in shadows and midtones); the type scrim went from .82 to .66.
+- Maverick's beat (8.5 to 9.55 s): a security-camera frame over the footage (corner brackets, a blinking REC, the clock
+  running from 05:43:51 PM, "CAM 02 · HOME OFFICE", scan lines and a vignette), with a glass name tag "Maverick / Head of
+  Security" and a mint shield swinging in from the left; all whip off as the pan starts. Pops, a whoosh, a thud, a ding.
+- "No silence" read as music: a lo-fi instrumental bed from Runway (`lyria-3-clip`, 4 credits, 91 left; `music.mp3`,
+  28.6 s, trimmed to 12.45 with a 1.2 s fade). Mix: music 0.35 (about -23 dB mean), effects 0.6, room sound 0.5; the
+  file's mean is -21.7 dB, peak -3.3. `assemble.sh` also writes `final-nomusic.mp4`; the page toggles between the two
+  and Save MP4 saves whichever is playing.
+- Covers re-rendered on the new grade. Page republished at the same link.

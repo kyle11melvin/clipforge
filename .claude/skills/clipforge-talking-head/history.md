@@ -231,5 +231,9 @@ picture-in-picture box, so keep captions off while a pip is on screen.
   no talking: `graphics/friday-night/` (`overlay.html`, `sfx.json`, `assemble.sh`, `cover.html`). The type devices of
   the talking heads over footage with no words: a scrim on the beige wall, small Playfair lines, extruded Sora in
   perspective, and one new prop, a frosted-glass message card from a client that drops in with a ding. Straight cut
-  between his two clips (no face, so no cutaway needed). Lines were Claude's, flagged on the page for him to confirm.
-  Start a "day in the life" or a POV piece with no voice from here. Verdict: pending (docs/log/2026-12-04-friday-night.md).
+  Lines were Claude's, flagged on the page for him to confirm. **Round two, on his first notes:** the crying ending and
+  the second clip cut ("get rid of the last part where she starts crying"), a warmer lighter grade ("change the lighting
+  a little bit"), a security-camera frame with a glass name tag over the dog ("show Maverick, maybe pull up some kind of
+  graphic"), and a Runway lo-fi bed because "I don't want the silence": on a no-voice piece he wants music, so the
+  no-music rule is for talking heads only. Start a "day in the life" or a POV piece with no voice from here. Verdict:
+  pending (docs/log/2026-12-04-friday-night.md).
