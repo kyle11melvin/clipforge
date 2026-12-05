@@ -71,3 +71,9 @@ a Friday night. Is your lender doing this" (the new framing and the closing line
 - Caption rewritten around his framing; covers re-rendered with his two lines. Page republished at the same link.
 - Also on his mind mid-build: a message to Siv about how much he got done today, and whether this was "the thread to
   her dad". This session has no such thread; told him so.
+
+## Round four
+
+Kyle: "Get rid of her crying." The crying clip was already out, so this was her fussing in the room sound of clip 1
+(it peaks at -21 dB around 0.9 s). `ROOM=0` in `assemble.sh`: both versions now carry only the music (music version),
+the effects, the growl and the snore. Page republished.
