@@ -77,3 +77,19 @@ a Friday night. Is your lender doing this" (the new framing and the closing line
 Kyle: "Get rid of her crying." The crying clip was already out, so this was her fussing in the room sound of clip 1
 (it peaks at -21 dB around 0.9 s). `ROOM=0` in `assemble.sh`: both versions now carry only the music (music version),
 the effects, the growl and the snore. Page republished.
+
+## Round five
+
+Kyle, on round four: "That's good, let's just add some more context to it in the empty space above the computer. Say
+'I need a preapproval right now.'" and "with the Maverick thing, the security guard, make it a little more aggressive.
+I like the sound effect, but do a little bit more."
+
+- The call: rings at 1.2 and 1.7, picked up at 2.1, then the buttons give way to the Realtor's line "I need a
+  pre-approval right now." popping in word by word inside the card (Sora, "right now." in terracotta); card out at
+  3.75, "Still here." moved to 3.95.
+- Maverick: the slowed shot is now 8.35 to 9.6 old (2.5 s), cut 13.76 s, the ending +0.3 s. Growl at 9.5 (MOTION
+  DETECTED, red box, a THREAT LEVEL meter rising, a 22 px shake), a Runway snarl-and-bark at 9.9 (`bark.mp3`, 2
+  credits, 85 left; INTRUDER ALERT in bigger type, meter pegged CRITICAL, red edge vignette strobing, double shake),
+  ASLEEP at 10.4 (meter drains to NONE in mint, zzz, snore), camera off at 10.75. A full-frame red wash was tried in
+  the probe and read as a solid tint; the vignette replaced it.
+- Mix peaks at 0 dBFS under the limiter; mean -20 dB.

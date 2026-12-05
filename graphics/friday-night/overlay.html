@@ -7,8 +7,9 @@
      cut is 13.6 s and everything after 9.45 on the old clock is +1.1 s):
        0.4   "Friday, 5:43 PM" (the clip's own creation time)   small Playfair, top
        1.0   a frosted-glass incoming call: "Realtor", "Friday night · incoming call", two buttons, the card buzzes while
-             it rings, the green button is pressed at 2.7, "Realtors call me" above it in Playfair (his words)
-       3.6   "Still here." extruded as the pan to the bassinet starts
+             it rings, the green button is pressed at 2.1, "Realtors call me" above it in Playfair (his words); then the
+             buttons give way to what the Realtor says, "I need a pre-approval right now." (round five, his words)
+       3.95  "Still here." extruded as the pan to the bassinet starts
        5.7   "and my / newest coworker." over the baby
        8.4   "and security." then the security camera over Maverick: REC, the clock, a scanner box sweeping the frame and
              locking on him with "K9 UNIT", the glass name tag "Maverick · Head of Security", a growl with a red
@@ -38,12 +39,15 @@
   .sheen { position: absolute; top: -200px; left: -400px; width: 240px; height: 900px; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.24), rgba(255,255,255,0)); transform: rotate(18deg); }
 
   /* the incoming call */
-  #card { position: absolute; left: 64px; top: 420px; width: 876px; border-radius: 48px; padding: 44px 48px 48px; transform-origin: 50% 0; }
+  #card { position: absolute; left: 64px; top: 420px; width: 876px; height: 436px; border-radius: 48px; padding: 44px 48px 48px; transform-origin: 50% 0; }
   #card .hd { display: flex; align-items: center; gap: 26px; }
   #av { width: 104px; height: 104px; border-radius: 50%; flex: none; background: radial-gradient(circle at 50% 38%, rgba(255,255,255,.95) 0 19px, transparent 20px), radial-gradient(ellipse at 50% 108%, rgba(255,255,255,.95) 0 46px, transparent 47px), linear-gradient(#9DB1B8, #6E8A93); box-shadow: inset 0 2px 0 rgba(255,255,255,.5), 0 8px 18px rgba(0,0,0,.35); }
   #card .who { font-family: "Sora", sans-serif; font-weight: 800; font-size: 64px; letter-spacing: -0.02em; color: #FBF7EE; line-height: 1; }
   #card .when { margin-top: 10px; font-weight: 700; font-size: 32px; color: rgba(239,233,222,.74); }
-  #card .btns { display: flex; justify-content: space-between; margin-top: 40px; padding: 0 60px; }
+  #card .btns { position: absolute; left: 48px; right: 48px; top: 190px; display: flex; justify-content: space-between; padding: 0 60px; }
+  #say { position: absolute; left: 48px; right: 48px; top: 186px; font-family: "Sora", sans-serif; font-weight: 800; font-size: 60px; line-height: 1.12; letter-spacing: -0.025em; color: #FBF7EE; }
+  #say span { display: inline-block; transform: scale(0); margin-right: .24em; transform-origin: 50% 80%; }
+  #say span.t { color: var(--terra); }
   .btn { width: 150px; height: 150px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 14px 30px rgba(0,0,0,.4), inset 0 2px 0 rgba(255,255,255,.35); transform-origin: 50% 50%; }
   #dec { background: var(--red); } #acc { background: #34C759; }
   .btn svg { width: 74px; height: 74px; fill: #fff; }
@@ -61,7 +65,7 @@
   #cam .rec { position: absolute; left: 100px; top: 366px; display: flex; align-items: center; gap: 18px; font-weight: 800; font-size: 44px; letter-spacing: .14em; color: #fff; text-shadow: 0 2px 12px rgba(0,0,0,.7); }
   #cam .dot { width: 30px; height: 30px; border-radius: 50%; background: var(--red); box-shadow: 0 0 24px var(--red); }
   #cam .ts { position: absolute; right: 196px; top: 370px; font-weight: 700; font-size: 38px; letter-spacing: .06em; color: #fff; font-variant-numeric: tabular-nums; text-shadow: 0 2px 12px rgba(0,0,0,.7); white-space: nowrap; }
-  #cam .id { position: absolute; left: 100px; top: 1372px; font-weight: 800; font-size: 32px; letter-spacing: .18em; color: rgba(255,255,255,.9); text-shadow: 0 2px 12px rgba(0,0,0,.7); }
+  #cam .id { position: absolute; left: 100px; top: 1300px; font-weight: 800; font-size: 32px; letter-spacing: .18em; color: rgba(255,255,255,.9); text-shadow: 0 2px 12px rgba(0,0,0,.7); }
   #box { position: absolute; left: 360px; top: 620px; width: 520px; height: 670px; border: 6px solid var(--mint); border-radius: 18px; box-shadow: 0 0 30px rgba(111,227,193,.6), inset 0 0 30px rgba(111,227,193,.25); opacity: 0; }
   #box i { position: absolute; width: 60px; height: 60px; border: 12px solid var(--mint); }
   #box .a { left: -12px; top: -12px; border-right: 0; border-bottom: 0; } #box .b { right: -12px; top: -12px; border-left: 0; border-bottom: 0; }
@@ -72,8 +76,13 @@
   #tag .shield::after { content: ""; position: absolute; left: 27px; top: 29px; width: 38px; height: 38px; background: #0B2A22; clip-path: polygon(50% 0, 100% 16%, 100% 54%, 50% 100%, 0 54%, 0 16%); }
   #tag .nm { font-family: "Sora", sans-serif; font-weight: 800; font-size: 70px; letter-spacing: -0.03em; line-height: 1; color: #FBF7EE; }
   #tag .rl { margin-top: 8px; font-weight: 700; font-size: 34px; letter-spacing: .04em; color: var(--terra); }
-  #ro { position: absolute; left: 100px; top: 1300px; font-family: "Sora", sans-serif; font-weight: 800; font-size: 44px; letter-spacing: .1em; white-space: nowrap; text-shadow: 0 2px 14px rgba(0,0,0,.7); opacity: 0; }
+  #ro { position: absolute; left: 100px; top: 1230px; font-family: "Sora", sans-serif; font-weight: 800; font-size: 44px; letter-spacing: .1em; white-space: nowrap; text-shadow: 0 2px 14px rgba(0,0,0,.7); opacity: 0; }
   #ro.alert { color: var(--red); } #ro.ok { color: var(--mint); }
+  #ro.big { font-size: 60px; letter-spacing: .08em; text-shadow: 0 0 30px rgba(255,59,48,.9), 0 2px 14px rgba(0,0,0,.7); }
+  #meter { position: absolute; left: 100px; top: 1362px; width: 780px; height: 22px; border-radius: 11px; background: rgba(255,255,255,.18); opacity: 0; overflow: hidden; }
+  #fill { position: absolute; left: 0; top: 0; height: 100%; width: 0; background: var(--red); box-shadow: 0 0 30px var(--red); }
+  #mlbl { position: absolute; left: 100px; top: 1394px; font-weight: 800; font-size: 26px; letter-spacing: .18em; color: rgba(255,255,255,.85); opacity: 0; }
+  #cam .flash { background: radial-gradient(ellipse at 50% 50%, rgba(255,59,48,0) 38%, rgba(255,59,48,.55) 75%, rgba(255,40,30,.9)); }
   .zz { position: absolute; font-family: "Caveat", cursive; font-weight: 700; color: var(--sand); text-shadow: 0 3px 16px rgba(0,0,0,.7); opacity: 0; white-space: nowrap; }
   .zone { position: absolute; background: rgba(255,0,0,.28); display: none; z-index: 99; }
 </style></head>
@@ -86,7 +95,8 @@
 <div class="persp" style="perspective-origin:500px 640px"><div id="card" class="glass">
   <div class="sheen" id="sh"></div>
   <div class="hd"><div id="av"></div><div><div class="who">Realtor</div><div class="when" id="when">Friday night · incoming call</div></div></div>
-  <div class="btns">
+  <div id="say"><span>I</span><span>need</span><span>a</span><span>pre-approval</span><span class="t">right</span><span class="t">now.</span></div>
+  <div class="btns" id="btns">
     <div class="btn" id="dec"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></div>
     <div class="btn" id="acc"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></div>
   </div>
@@ -94,7 +104,7 @@
 
 <!-- the pan to the bassinet -->
 <div class="persp"><div class="rot" id="rA" style="left:72px;top:330px;font-size:150px">
-  <span class="xl"><span class="xw" data-t="3.6" data-c="#EFE9DE" data-d="#143746">Still</span><span class="xw" data-t="3.85" data-c="#F08A5D" data-d="#7E3D22">here.</span></span>
+  <span class="xl"><span class="xw" data-t="3.95" data-c="#EFE9DE" data-d="#143746">Still</span><span class="xw" data-t="4.2" data-c="#F08A5D" data-d="#7E3D22">here.</span></span>
 </div></div>
 
 <!-- the baby -->
@@ -111,9 +121,10 @@
   <div class="br tl"></div><div class="br tr"></div><div class="br bl"></div><div class="br brr"></div>
   <div class="rec"><div class="dot" id="dot"></div>REC</div>
   <div class="ts" id="ts">12/04/2026 05:43:51 PM</div>
-  <div class="id">CAM 02 · HOME OFFICE</div>
+  <div class="id" id="camid">CAM 02 · HOME OFFICE</div>
   <div id="box"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><div class="k9" id="k9">K9 UNIT</div></div>
   <div id="ro"></div>
+  <div id="meter"><div id="fill"></div></div><div id="mlbl">THREAT LEVEL</div>
   <div class="zz" id="z1" style="left:700px;top:640px;font-size:70px">z</div>
   <div class="zz" id="z2" style="left:740px;top:600px;font-size:92px">z</div>
   <div class="zz" id="z3" style="left:790px;top:548px;font-size:118px">Z</div>
@@ -124,10 +135,10 @@
 </div></div>
 
 <!-- back on the monitors: his question -->
-<div class="sm" id="sD" style="top:268px;font-size:62px" data-w="11.8,12.0,12.15">is your lender</div>
+<div class="sm" id="sD" style="top:268px;font-size:62px" data-w="12.1,12.3,12.45">is your lender</div>
 <div class="persp"><div class="rot" id="rD" style="left:72px;top:350px;font-size:140px">
-  <span class="xl"><span class="xw" data-t="12.3" data-c="#EFE9DE" data-d="#143746">doing</span></span>
-  <span class="xl" style="margin-top:6px"><span class="xw" data-t="12.55" data-c="#F08A5D" data-d="#7E3D22" style="font-size:1.1em">this?</span></span>
+  <span class="xl"><span class="xw" data-t="12.6" data-c="#EFE9DE" data-d="#143746">doing</span></span>
+  <span class="xl" style="margin-top:6px"><span class="xw" data-t="12.85" data-c="#F08A5D" data-d="#7E3D22" style="font-size:1.1em">this?</span></span>
 </div></div>
 
 <div class="zone" style="left:0;top:0;width:1080px;height:250px"></div>
@@ -135,9 +146,9 @@
 <div class="zone" style="left:940px;top:0;width:140px;height:1920px"></div>
 
 <script>
-// Times are seconds of videos/friday-night/cut.mp4 (13.6 s; the Maverick shot is slowed from 8.35 to 10.55).
-const T = { cardIn: 1.0, ring: [1.3, 2.0], accept: 2.7, cardOut: 3.3,
-            camIn: 8.5, scan: 8.65, lock: 8.95, tag: 9.05, growl: 9.5, asleep: 10.05, camOut: 10.45, end: 13.6 };
+// Times are seconds of videos/friday-night/cut.mp4 (13.76 s; the Maverick shot is slowed from 8.35 to 10.85).
+const T = { cardIn: 1.0, ring: [1.2, 1.7], accept: 2.1, say: 2.3, cardOut: 3.75,
+            camIn: 8.5, scan: 8.65, lock: 8.95, tag: 9.05, growl: 9.5, bark: 9.9, asleep: 10.4, camOut: 10.75, end: 13.76 };
 const $ = (id) => document.getElementById(id);
 const cl = (x) => Math.max(0, Math.min(1, x));
 const p = (t, a, d) => cl((t - a) / d);
@@ -166,11 +177,11 @@ function ext(id, t, outAt, sway = 1, spin = 28) {
 const ringing = (t) => T.ring.some((r) => t >= r && t < r + .45);
 
 window.seek = (t) => {
-  const up = t < 8.4 || t >= 11.6;
+  const up = t < 8.4 || t >= 11.9;
   $("scrim").style.opacity = up ? p(t, .2, .4) : 0;
 
   // the time, then "Realtors call me" over the call card
-  flat("s0", t, 1.0); flat("s1", t, 3.2);
+  flat("s0", t, 1.0); flat("s1", t, T.cardOut - .1);
   const ki = p(t, T.cardIn, .55), ko = p(t, T.cardOut, .3), vis = t >= T.cardIn && ko < 1;
   const fl = Math.sin(t * 1.3), buzz = ringing(t) ? Math.sin(t * 160) * 6 : 0;
   $("card").style.transform = vis ? `translateX(${buzz}px) translateY(${(1 - out3(ki)) * -700 - out3(ko) * 900}px) rotateX(${(1 - out3(ki)) * 35 - 4 + fl * 2}deg) rotateY(${-5 + fl * 3 + buzz * .3}deg) scale(${.8 + .2 * back(ki)})` : "scale(0)";
@@ -179,15 +190,19 @@ window.seek = (t) => {
   $("acc").style.transform = `scale(${ap})`; $("acc").style.boxShadow = t >= T.accept ? "0 0 50px rgba(52,199,89,.9), inset 0 2px 0 rgba(255,255,255,.35)" : "";
   $("dec").style.opacity = t >= T.accept ? .35 : 1;
   const sec = Math.max(0, Math.floor(t - T.accept)); $("when").textContent = t >= T.accept ? "Friday night · 00:0" + sec : "Friday night · incoming call";
+  // the buttons give way to what the Realtor says, word by word
+  const bo = 1 - p(t, T.say - .12, .15); $("btns").style.opacity = bo; $("btns").style.transform = `translateY(${(1 - bo) * 40}px)`;
+  $("say").querySelectorAll("span").forEach((w, i) => { const k = p(t, T.say + i * .09, .3); w.style.transform = `scale(${back(k)}) translateY(${(1 - out3(k)) * 20}px)`; });
 
-  ext("rA", t, 5.5);
+  ext("rA", t, 5.55);
   flat("sB", t, 8.3); ext("rB", t, 8.3);
 
   // Maverick: the camera flickers on, the scanner box sweeps and locks, the tag swings in, the growl, then asleep
   flat("sC", t, T.tag);
   const ci = p(t, T.camIn, .25), co = p(t, T.camOut, .15), camOn = t >= T.camIn && co < 1;
   const flick = ci < 1 ? (Math.floor(ci * 9) % 2 ? .35 : 1) : 1;
-  const g = t >= T.growl && t < T.asleep ? Math.exp(-(t - T.growl) * 3) : 0, shake = g * 14;
+  // the growl shakes the camera, the bark shakes it harder; it all stops dead on ASLEEP
+  const g = t >= T.growl && t < T.asleep ? (t < T.bark ? .6 + .4 * Math.exp(-(t - T.growl) * 2) : 1.2 * Math.exp(-(t - T.bark) * 1.6) + .3) : 0, shake = g * 22;
   $("cam").style.opacity = camOn ? flick * (1 - co) : 0;
   $("cam").style.transform = `translate(${Math.sin(t * 97) * shake}px, ${Math.cos(t * 83) * shake}px)`;
   $("flash").style.opacity = g * (Math.floor(t * 8) % 2 ? 1 : .55);
@@ -199,13 +214,20 @@ window.seek = (t) => {
   const bx = 80 + 700 * out3(sc), by = 700 + 300 * Math.sin(sc * 3.1), bw = 260, bh = 300;
   box.style.left = (bx + (360 - bx) * lk) + "px"; box.style.top = (by + (620 - by) * lk) + "px";
   box.style.width = (bw + (520 - bw) * lk) + "px"; box.style.height = (bh + (670 - bh) * lk) + "px";
-  box.style.transform = `scale(${pulse(t, T.lock + .22)})`; box.style.borderColor = g > .05 ? "#FF3B30" : "#6FE3C1";
+  box.style.transform = `scale(${pulse(t, T.lock + .22) * (g > .05 ? 1 + .05 * Math.sin(t * 60) : 1)})`; box.style.borderColor = g > .05 ? "#FF3B30" : "#6FE3C1";
+  box.style.boxShadow = g > .05 ? "0 0 60px rgba(255,59,48,.9), inset 0 0 60px rgba(255,59,48,.35)" : "0 0 30px rgba(111,227,193,.6), inset 0 0 30px rgba(111,227,193,.25)";
+  $("k9").style.background = g > .05 ? "#FF3B30" : "#6FE3C1"; $("k9").style.color = g > .05 ? "#fff" : "#0B2A22";
+  const mv = t >= T.asleep ? Math.max(.04, 1 - out3(p(t, T.asleep, .35))) : t >= T.growl ? Math.min(1, .55 * out3(p(t, T.growl, .35)) + .45 * out3(p(t, T.bark, .25))) + (t >= T.bark ? .02 * Math.sin(t * 50) : 0) : 0;
+  $("meter").style.opacity = t >= T.growl ? 1 : 0; $("mlbl").style.opacity = t >= T.growl ? 1 : 0;
+  $("fill").style.width = (mv * 100) + "%"; $("fill").style.background = t >= T.asleep ? "#6FE3C1" : "#FF3B30"; $("fill").style.boxShadow = t >= T.asleep ? "0 0 20px #6FE3C1" : "0 0 30px #FF3B30";
+  $("mlbl").textContent = t >= T.asleep ? "THREAT LEVEL · NONE" : t >= T.bark ? "THREAT LEVEL · CRITICAL" : "THREAT LEVEL · RISING";
   $("k9").style.opacity = p(t, T.lock + .2, .15);
   const ti = p(t, T.tag, .5), fl3 = Math.sin(t * 1.4);
   $("tag").style.transform = camOn ? `translateX(${(1 - out3(ti)) * -1100 - out3(co) * 1300}px) rotateY(${(1 - out3(ti)) * 40 - 6 + fl3 * 3}deg) rotateX(${3 + fl3 * 2}deg) scale(${.85 + .15 * back(ti)})` : "scale(0)";
   $("sh2").style.left = (-400 + 1700 * p(t, T.tag + .4, .9)) + "px";
   const ro = $("ro");
   if (t >= T.asleep) { ro.className = "ok"; ro.textContent = "STATUS: ASLEEP"; ro.style.opacity = 1; ro.style.transform = `scale(${pulse(t, T.asleep)})`; }
+  else if (t >= T.bark) { ro.className = "alert big"; ro.textContent = "INTRUDER ALERT"; ro.style.opacity = Math.floor(t * 12) % 2 ? 1 : .5; ro.style.transform = `scale(${pulse(t, T.bark)})`; }
   else if (t >= T.growl) { ro.className = "alert"; ro.textContent = "MOTION DETECTED"; ro.style.opacity = Math.floor(t * 8) % 2 ? 1 : .4; ro.style.transform = "scale(1)"; }
   else ro.style.opacity = 0;
   [["z1", 0], ["z2", .18], ["z3", .36]].forEach(([id, d]) => { const k = p(t, T.asleep + d, .9); const z = $(id);
