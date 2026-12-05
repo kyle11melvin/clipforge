@@ -235,5 +235,9 @@ picture-in-picture box, so keep captions off while a pip is on screen.
   the second clip cut ("get rid of the last part where she starts crying"), a warmer lighter grade ("change the lighting
   a little bit"), a security-camera frame with a glass name tag over the dog ("show Maverick, maybe pull up some kind of
   graphic"), and a Runway lo-fi bed because "I don't want the silence": on a no-voice piece he wants music, so the
-  no-music rule is for talking heads only. Start a "day in the life" or a POV piece with no voice from here. Verdict:
-  pending (docs/log/2026-12-04-friday-night.md).
+  no-music rule is for talking heads only. **Round three:** "make it more entertaining when I show Mav, a security dog
+  growling etc.": the dog shot slowed to half speed from the 60 fps source so a gag has room, a scanner box that locks
+  on him, a Runway growl with a red MOTION DETECTED flash and shake, then STATUS: ASLEEP with Caveat zzz and a snore.
+  Mid-build he reframed it for his agent audience ("Realtors call me on a Friday night. Is your lender doing this"):
+  an incoming-call card and the reel ends on that question. Start a "day in the life" or a POV piece with no voice
+  from here. Verdict: pending (docs/log/2026-12-04-friday-night.md).

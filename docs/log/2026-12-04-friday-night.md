@@ -51,3 +51,23 @@ dishes. I don't want the silence." (The dog is Maverick; the baby is "she".)
   file's mean is -21.7 dB, peak -3.3. `assemble.sh` also writes `final-nomusic.mp4`; the page toggles between the two
   and Save MP4 saves whichever is playing.
 - Covers re-rendered on the new grade. Page republished at the same link.
+
+## Round three (same night)
+
+Kyle: "No make it more entertaining when I show Mav do a security dog growling etc." then, mid-build: "Realtors call me on
+a Friday night. Is your lender doing this" (the new framing and the closing line).
+
+- The Maverick shot (8.35 to 9.45 on the old clock) now runs at half speed, cut from the 60 fps source so every frame is
+  real (`slow.mp4`, 2.2 s); the cut is 13.6 s and everything after it moved +1.1 s.
+- Maverick's beat: the camera flickers on, a scanner box sweeps the frame and locks on him with a "K9 UNIT" label, the
+  name tag swings in, then a growl with a red MOTION DETECTED flash and a camera shake, then "STATUS: ASLEEP" in mint,
+  handwritten zzz (Caveat) drifting up from him and a snore. Growl and snore are Runway sound effects (`growl.mp3`,
+  `snore.mp3`, 1.5 s each, 2 credits each; 87 left). The snore came back 20 dB quieter than the growl, so it is mixed
+  at 4x (`SNORE=4` in `assemble.sh`).
+- The opening card is an incoming call from "Realtor" ("Friday night · incoming call", red and green buttons, the card
+  buzzes twice, the green button is pressed at 2.7 s and a 00:00 timer starts), with "Realtors call me" in Playfair
+  above it. The time line stays before it.
+- Ends on his question: "is your lender / doing this?" extruded over the monitors, held to the end.
+- Caption rewritten around his framing; covers re-rendered with his two lines. Page republished at the same link.
+- Also on his mind mid-build: a message to Siv about how much he got done today, and whether this was "the thread to
+  her dad". This session has no such thread; told him so.
