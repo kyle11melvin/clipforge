@@ -93,3 +93,13 @@ I like the sound effect, but do a little bit more."
   ASLEEP at 10.4 (meter drains to NONE in mint, zzz, snore), camera off at 10.75. A full-frame red wash was tried in
   the probe and read as a solid tint; the vignette replaced it.
 - Mix peaks at 0 dBFS under the limiter; mean -20 dB.
+
+## Round six
+
+Kyle: "No, get rid of the empty wall above, and say 'Hey, can you send me an updated preapproval?'"
+
+- The desk shot (0 to 8.35 s of cut.mp4) is punched in 1.3x on the monitors with ffmpeg `zoompan` (anchor x 125, y 410
+  of the full frame), held until the pan starts at 3.3 s and eased back to 1.0 by 4.1 s so the pan to the bassinet is
+  untouched. No bare wall above the screens; the call card sits over the monitors.
+- The Realtor's line is now "Hey, can you send me an updated pre-approval?" (two lines in the card, Sora 56 px, the
+  last two words terracotta), eight pops and a thud.
