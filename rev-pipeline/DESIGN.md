@@ -440,6 +440,8 @@ Kyle asked whether the processor screens needed a "current owner" column. Decisi
 "Waiting on Underwriter / Title / Closer", "Waiting on borrower" (never the borrower's first name), and "Your move"
 in teal when it is the processor's. Same wording on the Board cards and the Today list (`waitTag(f)`); the hero
 stat reads "Your move" too. On narrow board cards the tag may wrap to two lines rather than spill.
+The loan file's footer line uses the same words in place of "Owner: name", and "Your move" follows whoever is
+signed in (loan officer or processor); a manager never sees "Your move".
 
 ## A task can be finished where it takes you (2026-12-04)
 
