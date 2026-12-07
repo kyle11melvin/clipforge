@@ -450,3 +450,12 @@ complete the task. I don't want to overcrowd anything." Rule: any screen a task 
 file and the client card show a "Your task here" strip directly under Next step (`taskStrip(id)`): the same checkbox
 as the home list, the task, its due tag. It lists only the signed-in role's tasks linked to that file or person, and
 it is absent when there are none. A ticked task stays, greyed, and is ticked on the home list too.
+
+## Days to close badge (2026-12-07)
+
+The ring is gone. Kyle asked whether it should be something else; it was a countdown nobody could read (full at 21
+days, a spinner at 9). The badge is now the day count, "days to close", and the closing date under it ("Wed, Dec
+16"). Colour carries urgency: neutral outline with time to spare, teal outline and number under 10 days, solid red
+with white type at 3 days or fewer. He was "not entirely sure" about dropping the ring, so the ring build is kept
+as `backup-v73-ring.html` in the session scratchpad only; if he asks for it back, restore the SVG from git history
+(commit 4297ed4).
