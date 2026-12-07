@@ -453,9 +453,7 @@ it is absent when there are none. A ticked task stays, greyed, and is ticked on 
 
 ## Days to close badge (2026-12-07)
 
-The ring is gone. Kyle asked whether it should be something else; it was a countdown nobody could read (full at 21
-days, a spinner at 9). The badge is now the day count, "days to close", and the closing date under it ("Wed, Dec
-16"). Colour carries urgency: neutral outline with time to spare, teal outline and number under 10 days, solid red
-with white type at 3 days or fewer. He was "not entirely sure" about dropping the ring, so the ring build is kept
-as `backup-v73-ring.html` in the session scratchpad only; if he asks for it back, restore the SVG from git history
-(commit 4297ed4).
+The ring stays. A version without it (day count, date, colour for urgency) was built and Kyle looked at it and said
+"let's go back to the ring". Do not propose removing it again. What he kept from that round: the closing date on a
+line under "days to close" ("Wed, Dec 16"), which he said he liked. The ring drains from full at 21 days to empty at
+closing; the badge keeps its teal outline at every count.
