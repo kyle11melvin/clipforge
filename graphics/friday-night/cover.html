@@ -1,0 +1,27 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  /* Reel cover for Friday night (2026-12-04): the Coastal Money two-tone look on the frame at 4.5 s of cut.mp4 (the
+     bassinet in his hand with the desk and a monitor behind it; cover-frame.png is gitignored, it has family photos).
+     Headline inside the centre 4:5 (y 240-1680). #h2 = the client's line. #b = the Nunito white-with-stroke variant. */
+  @font-face { font-family: "Sora"; src: url("../fonts/Sora.ttf"); font-weight: 100 800; }
+  @font-face { font-family: "Nunito"; font-weight: 800; src: url("../../assets/fonts/Nunito-800-latin.woff2") format("woff2"); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #173F4F; }
+  .frame { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  .tint { position: absolute; inset: 0; background: linear-gradient(rgba(23,63,79,.82) 0%, rgba(23,63,79,.6) 34%, rgba(23,63,79,.3) 60%, rgba(23,63,79,.55) 100%); }
+  .head { position: absolute; left: 64px; right: 64px; top: 270px; font-family: "Sora", sans-serif; font-weight: 700; font-size: 124px; line-height: 1.04; letter-spacing: -0.02em; color: #EFE9DE; }
+  .head .t { color: #D77B52; }
+  html.b .tint { background: linear-gradient(rgba(0,0,0,.25), rgba(0,0,0,0) 45%); }
+  html.b .head { font-family: "Nunito", sans-serif; font-weight: 800; font-size: 118px; line-height: 1.1; color: #fff; -webkit-text-stroke: 7px #000; paint-order: stroke fill; letter-spacing: 0; text-align: center; }
+  html.b .head .t { color: #fff; }
+</style></head>
+<body>
+<img class="frame" src="cover-frame.png">
+<div class="tint"></div>
+<div class="head">Friday night.<br>Still<br><span class="t">working.</span></div>
+<script>
+const H = { h2: 'Realtors<br>call me on a<br><span class="t">Friday night.</span>', h3: 'Is your<br>lender<br><span class="t">doing this?</span>' };
+const k = location.hash.replace('#', ''); if (H[k]) document.querySelector('.head').innerHTML = H[k];
+if (k === 'b') document.documentElement.classList.add('b'); window.seek = () => {};</script>
+</body></html>
