@@ -150,3 +150,7 @@ said, and which file to start from. Where an entry and SKILL.md disagree, SKILL.
   letter of real signage on a contact sheet before building on a generated shot. Verdict: not in yet.
   **Round 2:** "That's good", then cut the real first scene and all the text: he wanted the shot alone (6.5 s).
   "Make this a cool shot" means the shot, not a meme format around it.
+- `graphics/vaki-dangle/` (2026-12-12) — a **fantasy-league taunt** for the group chat, not Instagram: the league
+  favourite owns a questionable Jahmyr Gibbs, Kyle holds the backup, and the backup's ESPN card dangles on a string
+  above the rival's avatar until the Trade Offers button pops. Screenshot-meme shape, 11.6 s, silent. Crop league
+  mates' real names out of ESPN screenshots; team names and avatars are fine. Verdict: not in yet.
