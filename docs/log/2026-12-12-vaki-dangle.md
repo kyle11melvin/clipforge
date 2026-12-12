@@ -20,4 +20,4 @@ joke clip "dangling the backup running back in front of his face".
 
 ## Open
 
-His verdict; every on-screen line is Claude's wording.
+Closed: "that's pretty decent but I feel like that's bad karma so I'm not gonna send it." Not sent.

@@ -153,4 +153,5 @@ said, and which file to start from. Where an entry and SKILL.md disagree, SKILL.
 - `graphics/vaki-dangle/` (2026-12-12) — a **fantasy-league taunt** for the group chat, not Instagram: the league
   favourite owns a questionable Jahmyr Gibbs, Kyle holds the backup, and the backup's ESPN card dangles on a string
   above the rival's avatar until the Trade Offers button pops. Screenshot-meme shape, 11.6 s, silent. Crop league
-  mates' real names out of ESPN screenshots; team names and avatars are fine. Verdict: not in yet.
+  mates' real names out of ESPN screenshots; team names and avatars are fine. Verdict: "pretty decent", but he did
+  not send it ("bad karma").  A taunt at a league mate over an injury is one he may shelve.
