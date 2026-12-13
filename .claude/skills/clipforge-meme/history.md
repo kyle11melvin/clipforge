@@ -158,5 +158,5 @@ said, and which file to start from. Where an entry and SKILL.md disagree, SKILL.
 - **Broncos season before/after** (2026-12-13) — a still for Threads, not a video. His premise: a photo of him from
   the start of the season next to him at the end of it, aged by the last-minute finishes. Crop the photo to him alone
   (his son stays out), one Runway `nano-banana-3` edit at 1K for the aged frame (4 credits, usable first try), the two
-  side by side at 2160x1350 with reel-cover type built in a scratch HTML page. Photos stayed out of the repo.
-  Verdict: not in yet.
+  side by side at 2160x1350 in a scratch HTML page. Photos stayed out of the repo.
+  Verdict: "Is great", but no wording on the picture: for a Threads still he writes the joke in the caption himself.
