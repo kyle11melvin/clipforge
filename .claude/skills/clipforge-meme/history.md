@@ -169,4 +169,6 @@ said, and which file to start from. Where an entry and SKILL.md disagree, SKILL.
   2026-12-14 log. Verdict on the second build: **"There you go much more creative"**, with two fixes: the scoreboard
   rebuilt in the broadcast layout with a running clock, and the pointing pose redone because the finger was on the
   wrong side of the TV from the catch. He also sent a fan's stadium video for its crowd roar, now mixed under the
-  catch and the kick.
+  catch and the kick. Third round, "pretty good": the head-in-hands kick pose read as "we lost" from behind
+  (swapped for hands on head), and the real ending photo did not match the generated room, so he made a matching one
+  in Gemini from a prompt on the delivery page.

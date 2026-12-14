@@ -94,6 +94,10 @@ Runway balance is now 0.
   delivery page carries a copy-ready Gemini prompt for a matching front shot from his couch photo; waiting on that
   image or on Runway credits.
 
+He made the end shot in Gemini from the page's prompt and sent it back (front view on a cream couch, warm lamp,
+both smiling). It is the ending now (`end.jpg`, not in git), with the closing line moved above their heads
+(top 285) because the faces sit lower in this frame.
+
 ## Open
 
-The matching end shot; a proper new kick pose once a generator is available, and whether the quoted lines match what he hears.
+His verdict on this version; a proper new kick pose once a generator is available, and whether the quoted lines match what he hears.
