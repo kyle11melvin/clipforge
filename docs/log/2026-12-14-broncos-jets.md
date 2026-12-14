@@ -55,6 +55,14 @@ piece, and none of the Runway work he had asked about was in it. `comp-v1-reject
   couch back, under the Reels chrome.
 - Page (same link, republished): https://claude.ai/artifact/4yePem7xJrStXUVfHagUQW
 
+## Crowd (same day)
+
+He sent a second recording (a fan's stadium video of the catch and the kick, 18.7 s) and said the crowd is "very
+very, very loud when this happens". No words in it; loudness jumps about 10 dB at 11.0 s (the catch) and again at
+17.6 s (the kick, cut off after a second). Mixed in at -4 dB: recording 10.5-14.5 from 3.2 s, 17.3-18.65 from 10.9 s
+crossfaded into 11.3-14.7 as the sustain under the win, out under the photo. The picture is not used: it carries a
+betting-brand watermark and someone's post as an overlay.
+
 ## Open
 
 His verdict on the second build, and whether the quoted lines match what he hears.
