@@ -1,3 +1,5 @@
 # Asher is a toddler and the repo is public: photos stay out of git.
 *.jpg
 *.png
+logos/
+tv/

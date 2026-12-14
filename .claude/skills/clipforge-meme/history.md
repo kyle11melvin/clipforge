@@ -160,7 +160,10 @@ said, and which file to start from. Where an entry and SKILL.md disagree, SKILL.
   (his son stays out), one Runway `nano-banana-3` edit at 1K for the aged frame (4 credits, usable first try), the two
   side by side at 2160x1350 in a scratch HTML page. Photos stayed out of the repo.
   Verdict: "Is great", but no wording on the picture: for a Threads still he writes the joke in the caption himself.
-- `graphics/broncos-jets/` (2026-12-14) — **"37 seconds is plenty"**, the game meme turned over: the Franklin catch and
-  the Lutz kick from his recording of the Broncos' drive reel, then a hard cut to the two of them unbothered on the
-  couch ("37 seconds left? That's plenty."). Made for Threads as well as Instagram. Crop for a Reels-view recording
-  at 592x1280 is in the 2026-12-14 log. Verdict: not in yet.
+- `graphics/broncos-jets/` (2026-12-14) — first cut ("37 seconds is plenty": the catch and kick from his recording in a
+  boxed card, announcer captions, hard cut to a calm couch photo) got **"absolutely terrible … all of it, start over"**;
+  he chose commercial style with Runway. A low-res screen recording shown large with captions and a still is not enough
+  any more. Second build, `comp.html`: one generated living room seen from behind the couch, a green TV keyed out with
+  his recording playing on it, five poses edited from one master still, the announcers' words on the paper strip, his
+  real photo as the ending. Recipe and Runway costs (14 credits; `muse-image` edits at 1 credit held the room) in the
+  2026-12-14 log. Verdict on the second build: not in yet.

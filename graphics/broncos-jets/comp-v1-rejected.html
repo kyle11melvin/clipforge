@@ -1,0 +1,76 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>37 seconds is plenty</title>
+<style>
+  /* 2026-12-14, Broncos 24 Jets 22. Game meme, calm version: the Franklin catch and the Lutz kick from his screen
+     recording of the Broncos' reel (announcers' words as captions), then a hard cut to the two of them unbothered on
+     the couch. Rendered --alpha: 0–T.P is a hole ffmpeg fills with the footage card; the photo frame is opaque.
+     #safe=1 draws the Reels safe zones for probes. */
+  @font-face { font-family: "Nunito"; font-weight: 800; src: url("../../assets/fonts/Nunito-800-latin.woff2") format("woff2"); }
+  :root { --orange:#FB4F14; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+  .frame { position: absolute; inset: 0; display: none; overflow: hidden; }
+  .frame.on { display: block; }
+  .cap, .line { position: absolute; left: 50px; right: 150px; text-align: center; font-family: "Nunito", system-ui, sans-serif;
+    font-weight: 800; line-height: 1.05; color: #fff; -webkit-text-stroke: 9px #000; paint-order: stroke fill;
+    text-shadow: 0 8px 20px rgba(0,0,0,.45); }
+  .cap { top: 1250px; font-size: 100px; }
+  .line { font-size: 102px; white-space: nowrap; left: 30px; right: 130px; }
+  .line b { color: var(--orange); font-weight: 800; }
+  .w { display: inline-block; will-change: transform, opacity; }
+  .ph { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 46% 28%; }
+  .safe { position: absolute; background: rgba(255,0,0,.28); display: none; }
+  .safe.on { display: block; }
+</style>
+</head>
+<body>
+<div class="frame" id="fFoot"><div class="cap" id="cap"></div></div>
+<div class="frame" id="fP" style="background:#000"><img class="ph" id="ph" src="calm.jpg" alt="">
+  <div class="line" id="l1" style="top:1150px">37 seconds left?</div>
+  <div class="line" id="l2" style="top:1278px"><b>That's plenty.</b></div>
+</div>
+<div class="safe" style="left:0;top:0;width:1080px;height:250px"></div>
+<div class="safe" style="left:0;top:1450px;width:1080px;height:470px"></div>
+<div class="safe" style="left:940px;top:250px;width:140px;height:1200px"></div>
+<script>
+  // Footage in ffmpeg: recording 21.3–26.4 → 0 (the catch); 41.0–44.4 → 5.1 (the kick). Photo at 8.5 on the ball clearing.
+  const T = { A: 0, B: 5.1, P: 8.5, end: 11.1 };
+  window.DURATION = T.end;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const easeOut = (p) => 1 - Math.pow(1 - p, 3);
+  const $ = (id) => document.getElementById(id);
+  // The announcers' words on their onsets (whisper checked against speech energy per 0.1 s). [start, end, text, [word onsets]]
+  const CAPS = [
+    [0.10, 1.32, "Nix lets it rip", [0.0, 0.3, 0.7, 0.9]],
+    [1.40, 2.42, "up in the air", [0.0, 0.2, 0.4, 0.7]],
+    [2.50, 4.22, "and caught like a punt", [0.0, 0.15, 0.7, 0.9, 1.0]],
+    [4.30, 5.06, "by Franklin.", [0.0, 0.2]],
+    [5.20, 6.30, "sweeps the leg", [0.0, 0.45, 0.6]],
+    [7.50, 8.46, "and connects!", [0.0, 0.3]],
+  ];
+  function caption(el, t) {
+    let c = null; for (const x of CAPS) if (t >= x[0] && t < x[1]) c = x;
+    if (!c) { el.style.opacity = 0; return; }
+    if (el.dataset.text !== c[2]) { el.innerHTML = c[2].split(" ").map((w) => `<span class="w">${w}</span>`).join(" "); el.dataset.text = c[2]; }
+    el.style.opacity = 1;
+    [...el.querySelectorAll(".w")].forEach((w, i) => {
+      const p = clamp((t - c[0] - (c[3][i] ?? i * 0.1)) / 0.18, 0, 1), e = easeOut(p);
+      w.style.opacity = p; w.style.transform = `translateY(${((1 - e) * 44).toFixed(1)}px)`;
+    });
+  }
+  function rise(el, tt) { const p = clamp(tt / 0.25, 0, 1), e = easeOut(p); el.style.opacity = p; el.style.transform = `translateY(${((1 - e) * 40).toFixed(1)}px)`; }
+  window.seek = (t) => {
+    $("fFoot").classList.toggle("on", t < T.P); $("fP").classList.toggle("on", t >= T.P);
+    if (t < T.P) caption($("cap"), t);
+    else { const tt = t - T.P;
+      $("ph").style.transform = `scale(${(1.0 + 0.022 * tt).toFixed(4)})`;   // one slow push, nothing else moves
+      rise($("l1"), tt - 0.35); rise($("l2"), tt - 1.25); }
+  };
+  if (location.hash.includes("safe")) document.querySelectorAll(".safe").forEach((s) => s.classList.add("on"));
+  window.seek(0);
+</script>
+</body>
+</html>

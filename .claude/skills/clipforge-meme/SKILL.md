@@ -43,7 +43,9 @@ one closing portrait with one line. No counters, slogans, boxes or isolated cuto
 Start from `graphics/bye-week-baby/comp.html`. It plays like a commercial: one room, one camera angle, a new pose
 for each turn of the story, and the reaction follows the call.
 
-1. List every pose the story needs and get them all from ChatGPT's image tool in one message, before building.
+1. List every pose the story needs and get them all before building: from Runway when it has credits (one master
+   still, then each pose as an edit of it by task id; ask for a chroma-green TV screen and key it, see
+   `graphics/broncos-jets/`), otherwise from ChatGPT's image tool in one message.
    Prompt each for one big readable emotion. Never crop a frame made for another moment into a new shot.
 2. Nothing over a face. Type is the torn paper strip (`paper()`); a line from a person is a taped Caveat note.
 3. Scores go on the copied network bug (`.bug2`). Game footage plays on the TV in the room with its call as sound.
