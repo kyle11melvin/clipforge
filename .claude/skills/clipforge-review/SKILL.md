@@ -55,6 +55,7 @@ report, say what was checked and anything that could not be (sound, always).
 - [ ] No pulsing, shake or thumps on a still; no continuous synthesised noise.
 - [ ] No brand type or colours. No side gag that was not in his premise.
 - [ ] The page says broadcast footage can get the reel muted or pulled.
+- [ ] A character pointing or looking at a screen is aimed at the action on it in that frame.
 
 ## Graphics-only post (lender account)
 

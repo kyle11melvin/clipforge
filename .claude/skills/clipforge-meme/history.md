@@ -166,4 +166,7 @@ said, and which file to start from. Where an entry and SKILL.md disagree, SKILL.
   any more. Second build, `comp.html`: one generated living room seen from behind the couch, a green TV keyed out with
   his recording playing on it, five poses edited from one master still, the announcers' words on the paper strip, his
   real photo as the ending. Recipe and Runway costs (14 credits; `muse-image` edits at 1 credit held the room) in the
-  2026-12-14 log. Verdict on the second build: not in yet.
+  2026-12-14 log. Verdict on the second build: **"There you go much more creative"**, with two fixes: the scoreboard
+  rebuilt in the broadcast layout with a running clock, and the pointing pose redone because the finger was on the
+  wrong side of the TV from the catch. He also sent a fan's stadium video for its crowd roar, now mixed under the
+  catch and the kick.

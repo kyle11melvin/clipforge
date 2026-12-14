@@ -30,17 +30,22 @@
   .paper .b { font-family: "Sora", sans-serif; font-weight: 800; font-size: 64px; letter-spacing: -.015em; }
   .paper .o { color: #E2531B; }
   .big .paper .s { font-size: 62px; } .big .paper .b { font-size: 84px; }
-  /* compact broadcast bug on the couch back */
-  .bug { position: absolute; left: 150px; width: 700px; top: 1306px; height: 124px; display: flex; border-radius: 14px; overflow: hidden;
-    background: #0f1113 radial-gradient(rgba(255,255,255,.085) 1px, transparent 1.6px) 0 0 / 9px 9px; filter: drop-shadow(0 10px 22px rgba(0,0,0,.5));
-    font-family: "Sora", sans-serif; color: #fff; }
-  .bug .tm { flex: 0 0 226px; display: flex; align-items: center; justify-content: space-between; padding: 0 18px; gap: 10px; }
-  .bug .tm.r { flex-direction: row-reverse; }
-  .bug .ab { font-weight: 800; font-size: 34px; letter-spacing: .02em; }
-  .bug .sc { font-weight: 800; font-size: 76px; letter-spacing: -.04em; line-height: 1; }
-  .bug .st { flex: 1; background: rgba(0,0,0,.4); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
-  .bug .st b { font-weight: 800; font-size: 40px; white-space: nowrap; }
-  .bug .st span { font-weight: 600; font-size: 20px; letter-spacing: .12em; color: #c9ced6; white-space: nowrap; }
+  /* scoreboard in the layout of the broadcast one in his recording: away block, down-and-distance over quarter | clock, home block */
+  .bug { position: absolute; left: 130px; width: 740px; top: 1312px; height: 118px; display: flex; overflow: hidden; border-radius: 6px;
+    filter: drop-shadow(0 10px 22px rgba(0,0,0,.55)); font-family: "Sora", sans-serif; color: #fff; }
+  .bug .tm { flex: 0 0 214px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px 0 18px;
+    box-shadow: inset 0 3px 0 rgba(255,255,255,.22), inset 0 -10px 18px rgba(0,0,0,.22); }
+  .bug .tm.r { flex-direction: row-reverse; padding: 0 18px 0 16px; }
+  .bug .ab { font-weight: 800; font-size: 30px; letter-spacing: .03em; opacity: .92; }
+  .bug .sc { font-weight: 800; font-size: 84px; letter-spacing: -.045em; line-height: 1; text-shadow: 0 3px 0 rgba(0,0,0,.25); }
+  .bug .mid { flex: 1; display: flex; flex-direction: column; border-left: 3px solid rgba(0,0,0,.35); border-right: 3px solid rgba(0,0,0,.35); }
+  .bug .dd { flex: 0 0 58px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 36px; letter-spacing: .01em; white-space: nowrap;
+    box-shadow: inset 0 3px 0 rgba(255,255,255,.22); }
+  .bug .dd small { font-size: 24px; font-weight: 800; }
+  .bug .ck { flex: 1; background: #0a0a0c; display: flex; align-items: center; justify-content: center; }
+  .bug .ck b { font-weight: 800; font-size: 38px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .bug .ck b small { font-size: 25px; font-weight: 800; }
+  .bug .ck i { width: 2px; height: 34px; background: #6c6f76; margin: 0 26px; }
   .safe { position: absolute; background: rgba(255,0,0,.28); display: none; z-index: 99; }
   .safe.on { display: block; }
 </style>
@@ -57,14 +62,14 @@
   const POSES = [
     { n: "calm",    at: 0.0,   r: [216, 449, 651, 372] },
     { n: "nervous", at: 1.2,   r: [215, 449, 652, 373], d: 0.6 },   // "Rush is coming"
-    { n: "point",   at: 3.55,  r: [209, 436, 662, 377], d: 0.35 },  // the ball arrives
+    { n: "point",   at: 3.55,  r: [212, 437, 654, 378], d: 0.35, z: [1.3, -0.203, -0.15] },  // the ball arrives; the TV punches in so the catch sits at his fingertip
     { n: "hide",    at: 7.35,  r: [209, 440, 662, 374], d: 0.6 },   // the kick is set
     { n: "win",     at: 11.15, r: [216, 449, 651, 373], d: 0.28 },  // through the uprights
   ];
   const T = { photo: 13.1, end: 19.6 }, TVN = 417;
   window.DURATION = T.end;
   document.getElementById("scenes").innerHTML = POSES.map((p, i) => `<div class="frame" id="f${i}"><div class="room" id="r${i}">
-    <div class="tv" style="left:${p.r[0] - 3}px;top:${p.r[1] - 3}px;width:${p.r[2] + 6}px;height:${p.r[3] + 6}px"><img id="tv${i}" alt=""></div>
+    <div class="tv" style="left:${p.r[0] - 3}px;top:${p.r[1] - 3}px;width:${p.r[2] + 6}px;height:${p.r[3] + 6}px"><img id="tv${i}" alt="" style="${p.z ? `transform-origin:0 0;transform:translate(${p.z[1] * 100}%,${p.z[2] * 100}%) scale(${p.z[0]})` : ""}"></div>
     <img class="k" src="k-${p.n}.png" alt=""></div></div>`).join("");
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const easeOut = (p) => 1 - Math.pow(1 - p, 3);
@@ -92,8 +97,18 @@
     [7.45, 9.40, "“Lutz sweeps the leg…”"],
     [10.60, 12.30, "^“…and *connects!”*^"],
   ];
-  const bugHTML = (den, mid, sub) => `<div class="tm" style="background:#125740"><span class="ab">NYJ</span><span class="sc">22</span></div>
-    <div class="st"><b>${mid}</b><span>${sub}</span></div><div class="tm r" style="background:#FB4F14"><span class="ab">DEN</span><span class="sc">${den}</span></div>`;
+  // [colour of the middle bar, down and distance, clock text]; Denver is the road team, so it sits on the left as on the broadcast.
+  const ord = (n, sfx) => `${n}<small>${sfx}</small>`;
+  const bugHTML = (den, bar, dd, clock) => `<div class="tm" style="background:#D8401A"><span class="ab">DEN</span><span class="sc">${den}</span></div>
+    <div class="mid"><div class="dd" style="background:${bar}">${dd}</div><div class="ck"><b>${clock === "FINAL" ? "FINAL" : ord(4, "TH")}</b>${clock === "FINAL" ? "" : `<i></i><b>${clock}</b>`}</div></div>
+    <div class="tm r" style="background:#125740"><span class="ab">NYJ</span><span class="sc">22</span></div>`;
+  // The game clock, read off the broadcast scoreboard in his recording: 0:21 at the snap, 0:16 when Franklin is down, 0:03 for the kick.
+  function bugAt(t) {
+    const c = (n) => "0:" + String(n).padStart(2, "0");
+    if (t < 7.2) return bugHTML(21, "#D8401A", ord(2, "ND") + "&nbsp;&amp; 10", c(clamp(21 - Math.floor((t - 0.9) / 1.02), 16, 21)));
+    if (t < 11.35) return bugHTML(21, "#D8401A", "FIELD GOAL", c(clamp(3 - Math.floor((t - 8.75) / 0.8), 0, 3)));
+    return bugHTML(24, "#D8401A", "LUTZ 39 YDS", "FINAL");
+  }
   async function tvFrame(i, t) {
     const n = clamp(Math.floor(t * 30) + 1, 1, TVN), im = $("tv" + i);
     if (im.dataset.n != n) { im.dataset.n = n; im.src = `tv/f${String(n).padStart(4, "0")}.jpg`; try { await im.decode(); } catch (e) {} }
@@ -114,7 +129,7 @@
     // strip and bug
     let line = null; for (const l of LINES) if (t >= l[0] && t < l[1]) line = l;
     const s = $("strip"); s.innerHTML = line ? paper(line[2], t - line[0]) : ""; s.style.opacity = line ? 1 - clamp((t - (line[1] - 0.2)) / 0.2, 0, 1) : 0;
-    const b = $("bug"); b.innerHTML = t < 7.2 ? bugHTML(21, "4TH · 0:21", "2ND &amp; 10") : t < 11.35 ? bugHTML(21, "4TH · 0:03", "FIELD GOAL") : bugHTML(24, "FINAL", "LUTZ, 39 YARDS");
+    const b = $("bug"); b.innerHTML = bugAt(t);
     b.style.opacity = ease(clamp((t - 0.35) / 0.45, 0, 1)) * (1 - clamp((t - (T.photo - 0.1)) / 0.5, 0, 1));
     await Promise.all(jobs);
   };

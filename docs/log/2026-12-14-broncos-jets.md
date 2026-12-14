@@ -63,6 +63,24 @@ very, very loud when this happens". No words in it; loudness jumps about 10 dB a
 crossfaded into 11.3-14.7 as the sustain under the win, out under the photo. The picture is not used: it carries a
 betting-brand watermark and someone's post as an overlay.
 
+## His verdict on the second build, and two fixes
+
+"There you go much more creative". Two notes:
+
+- **Scoreboard**: "more like the Fox Sports or Fox NFL scoreboard with times also". Rebuilt in the layout of the
+  broadcast one visible in his recording: road team block on the left (DEN, orange), a middle column with down and
+  distance on the possession colour over quarter | clock on black, home block on the right (NYJ, green). Text
+  abbreviations, no logos. The clock runs, on the values read off the recording: 0:21 at the snap to 0:16 when
+  Franklin is down, 0:03 to 0:00 on the kick, then FINAL.
+- **Pointing**: "I'm pointing at the wrong thing". The old pose pointed at the bottom right of the TV while the catch
+  played on the left. New pose from Runway (the last credit, the cheap model, edit of the master still by task id):
+  arm up at the left half of the screen. The TV in that pose is punched in 1.3x and offset (`z` on the pose) so
+  Franklin sits at the fingertip. Check where a pose points against what the TV shows at that moment before rendering.
+
+His message ended "I don't know if you can have audio volume or" and cut off; asked him to finish it.
+
+Runway balance is now 0.
+
 ## Open
 
-His verdict on the second build, and whether the quoted lines match what he hears.
+His verdict on this version, and whether the quoted lines match what he hears.

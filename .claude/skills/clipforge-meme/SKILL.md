@@ -15,7 +15,9 @@ has every past meme, the rounds it took and the files to start from. Run `clipfo
 - **Build his premise and his storyboard.** No side gags of your own.
 - **Short.** Under about 12 s for a game meme, payoff by 7 s. A story piece about 20 s: trim holds before beats.
 - **Real things on screen.** The real score, quarter and announcer's words, checked by web search (team sites and
-  ESPN are blocked). Keep the clock off the bug unless a source gives it.
+  ESPN are blocked). The scoreboard is laid out like the network's own (team blocks either side, down and distance
+  over quarter | clock in the middle, as in `graphics/broncos-jets/comp.html`) and shows the clock running when his
+  recording or a source gives the times; leave the clock off when nothing does.
 - **No music baked in.** The recording's own sound is the sound; he adds the song in Reels. Never a commercial
   track. If music is wanted for an ending, give labelled options to hear.
 - **No TTS voices, ever.** Never clone an announcer. Voices of people in his life come from his own voice memos;
@@ -47,6 +49,8 @@ for each turn of the story, and the reaction follows the call.
    still, then each pose as an edit of it by task id; ask for a chroma-green TV screen and key it, see
    `graphics/broncos-jets/`), otherwise from ChatGPT's image tool in one message.
    Prompt each for one big readable emotion. Never crop a frame made for another moment into a new shot.
+   A pose that points or looks at the TV must aim at what the TV shows at that moment: place the footage in the
+   screen (`z` on the pose) so the play sits at the fingertip.
 2. Nothing over a face. Type is the torn paper strip (`paper()`); a line from a person is a taped Caveat note.
 3. Scores go on the copied network bug (`.bug2`). Game footage plays on the TV in the room with its call as sound.
 4. Transitions: dissolves of about a second with a small sideways glide and a soft air sound. Overlap sound across
