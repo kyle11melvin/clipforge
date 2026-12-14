@@ -81,6 +81,19 @@ His message ended "I don't know if you can have audio volume or" and cut off; as
 
 Runway balance is now 0.
 
+## Third round
+
+"Pretty good", two more notes:
+
+- **The kick pose**: head in his hands "looks like I have my head down like we just lost". He understood the idea
+  (too nervous to look) but from behind it reads as defeat. Swapped to the hands-on-head pose, eyes on the TV, as a
+  stand-in. A "can't watch" pose seen from behind has to keep the head up.
+- **The ending photo**: "it's a real picture but it doesn't look anything like the video", wants it cleaned up with
+  Gemini or Runway. Runway is at 0 credits. A colour match in PIL looked bad and was dropped. The Canva connector can
+  generate from a reference, but this container cannot reach canva.com to upload or download a full-size file. The
+  delivery page carries a copy-ready Gemini prompt for a matching front shot from his couch photo; waiting on that
+  image or on Runway credits.
+
 ## Open
 
-His verdict on this version, and whether the quoted lines match what he hears.
+The matching end shot; a proper new kick pose once a generator is available, and whether the quoted lines match what he hears.

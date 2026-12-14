@@ -51,6 +51,9 @@ for each turn of the story, and the reaction follows the call.
    Prompt each for one big readable emotion. Never crop a frame made for another moment into a new shot.
    A pose that points or looks at the TV must aim at what the TV shows at that moment: place the footage in the
    screen (`z` on the pose) so the play sits at the fingertip.
+   Seen from behind, a bowed head reads as "we lost": a nervous or can't-watch pose keeps the head up at the TV.
+   A real photo dropped in beside generated shots looks out of place to him: make the ending in the same room and
+   light from his photo as reference.
 2. Nothing over a face. Type is the torn paper strip (`paper()`); a line from a person is a taped Caveat note.
 3. Scores go on the copied network bug (`.bug2`). Game footage plays on the TV in the room with its call as sound.
 4. Transitions: dissolves of about a second with a small sideways glide and a soft air sound. Overlap sound across
