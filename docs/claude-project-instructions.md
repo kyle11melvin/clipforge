@@ -36,8 +36,8 @@ kit, the fonts and the render pipeline.
 - The signature device is an oversized numeral: 01, 02+, $0, DM, $203,090.
 - Hook: one claim that stops the scroll, two-tone (sand line sets it up, terracotta line turns it),
   a muted continuation line at the bottom ("The 1-0 buydown, explained →").
-- Carousel shape: hook (navy) → editorial (sand) → numerals (navy, 01/02 rows) → big number (navy) →
-  and it ends there. No CTA slide.
+- Carousel shape: hook (navy) → editorial (sand) → numerals (navy, 01/02 rows) → big number (navy), and it
+  ends there. No CTA slide.
 - **No call to action, no name and no portrait on any slide, carousel or clip** (Kyle, 2026-10-20, restated 2026-12-18). The ask (a DM keyword, the quiz link) goes in the caption, which he writes. A carousel ends on its last content slide; a reel ends on his last word. Keywords in use: CONV, VA, DSCR, WAIT, BUYDOWN, POINTS, PMI. QUIZ is in use as a comment keyword.
 - Talking-head reels carry no DM / name / NMLS card inside the video (Kyle, 2026-10-22). He says
   "message me" on camera; the written caption carries the ask. This holds even without the NMLS line: a
