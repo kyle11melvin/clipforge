@@ -37,7 +37,7 @@ kit, the fonts and the render pipeline.
 - Hook: one claim that stops the scroll, two-tone (sand line sets it up, terracotta line turns it),
   a muted continuation line at the bottom ("The 1-0 buydown, explained →").
 - Carousel shape: hook (navy) → editorial (sand) → numerals (navy, 01/02 rows) → big number (navy) →
-  CTA (navy: DM keyword, hairline, portrait, name, NMLS, disclosure line).
+  CTA (navy: DM keyword, hairline, portrait, name; no NMLS or disclosure).
 - The ask is always a DM keyword. In use: CONV, VA, DSCR, WAIT, BUYDOWN. QUIZ is in use as a comment keyword.
 - Talking-head reels carry no DM / name / NMLS card inside the video (Kyle, 2026-10-22). He says
   "message me" on camera; the written caption carries the ask. This holds even without the NMLS line: a
@@ -65,8 +65,10 @@ own life (his Siri post works because the dictation errors are real); number pos
 ## Kyle's standing calls
 
 - Ignore the compliance section of the guidelines. Rates and payments may appear in posts; Kyle
-  decides what he posts. Keep the sign-off and the small disclosure line on the CTA unless he says
-  otherwise.
+  decides what he posts.
+- Never put his NMLS number, cell, email, or any disclosure or disclaimer on a slide or in a video
+  (Kyle, 2026-10-12). He adds those himself. The CTA slide is the DM keyword, hairline, portrait and name.
+- No AI-generated photos on a hook slide; the hook is the navy type hook.
 - Real evidence only: real screenshots, real numbers with a visible source, his real dictation errors.
   Never staged examples, invented handles, taglines or sources.
 - Number posts follow the shape he approved: hook question → the setup with a source → two ways

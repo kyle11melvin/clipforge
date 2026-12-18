@@ -30,6 +30,23 @@ post, the Rev flyer look the steps below describe, and the music beds. For Insta
    caption. Keep the earlier cut linked for comparison. Also send the file with SendUserFile.
 7. **Report.** Scene by scene in a short list, then what is still missing (footage, voice, data sources).
 
+## Carousels and Project briefs
+
+- A carousel is five 1080x1350 PNGs, not a video. `src/graphics/slides.mjs` (`graphics/bank-statements/`), or one
+  composition that also renders the reel and a story frame: `render.mjs --mode carousel --size 1080x1350 --probe
+  ... --stills <dir>` (`graphics/buydown-cm/`).
+- A brief from the Coastal Money Project (`Lane / Bridge / Ask` header, then `Slide 1 — Hook (navy)` with
+  `[font, colour] copy` lines) is built slide for slide as written; only fill the calls it leaves open
+  (safe-zone offsets, line breaks, the caption).
+- An existing carousel can become a video: `graphics/seller-credit/` (hook under a navy scrim, terracotta wipe).
+
+## Switchboard commercials
+
+Kyle's AI app has its own look, not Coastal Money or Rev. Read both `docs/log/2026-10-20-switchboard-*.md`
+notes first. Start revisions from `graphics/switchboard-v4/`. The real logo is the app icon
+(`graphics/siri-post/icons/switchboard.png`); the storyboard's diamond mark was an AI stand-in. Never swap
+narrators between versions without saying so (V1/V3/V4 narrator: Kokoro `am_michael`).
+
 ## Composition conventions
 
 - Scenes are `div.scene` blocks, absolutely positioned, faded in and out over 0.25 s by `sceneOpacity`.

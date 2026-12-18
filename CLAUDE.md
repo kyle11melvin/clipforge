@@ -9,7 +9,10 @@ his standing brief. Read it before touching anything.
 1. Run `git fetch origin` and check `git for-each-ref --sort=-committerdate refs/remotes | head`. **If any `claude/*`
    branch is newer than `main`, merge it into your branch before reading anything** (2026-11-16: main sat at Nov 6 for
    ten days while seven sessions wrote their notes to unmerged branches, and Kyle noticed the work getting worse). Then
-   read this file and the newest notes in `docs/log/`. At the end of a session ask Kyle to let the branch go to `main`.
+   read this file and the newest notes in `docs/log/`. **At the end of a session ask Kyle one line, "Merge to
+   main?", and on yes merge and push it yourself.** It happened twice: on 2026-12-18 twenty branches (Oct 8 to
+   Dec 14) were still unmerged, and `src/edl.mjs`, `src/graphics/slides.mjs`, the render `--stills/--mode`
+   flags and a month of rules existed only on branches (see `docs/log/2026-12-18-branch-consolidation.md`).
 2. Run `npm install` and `npm run doctor`. If doctor reports a missing browser or speech model, run
    `npm run setup` (downloads about 700 MB once). Nothing renders or transcribes until this passes.
 3. Footage: the Google Drive connector can now list his `Clipforge` folder (and subfolders, by `parentId`), but its download tool caps at
@@ -63,7 +66,9 @@ his standing brief. Read it before touching anything.
   `graphics/20-down-myth/cover.html` is the cover template: a frame from the footage (`cover-frame.png`,
   grabbed with ffmpeg at a smiling, mouth-closed moment) with the headline above his head in Nunito
   ExtraBold, white with a 7 px black stroke, the look of his "POV: you're waiting for rates to drop" cover.
-  Keep the text inside the centre 4:5 so the profile grid crop shows it. He asks for a cover per reel and
+  Keep the headline inside the centre 1:1 (y 420–1500), not just the 4:5 (Kyle, 2026-10-28: "so it will fit
+  in the little Instagram square"); draw that box on the check copy with `drawbox`. Check the last second of
+  each take first: the smile as he reaches to stop recording is usually the best cover frame. He asks for a cover per reel and
   has his own opinion about the frame: show him a numbered strip of candidate frames (ffmpeg `tile` with
   `drawtext` of the index) and he answers with a number, or he sends his own selfie for it (2026-10-23; crop
   a phone screenshot's black bars first). Frames come from `cut.mp4`, which has no captions. The headline
@@ -120,18 +125,25 @@ Made-up data only, and the `impeccable` skill is the review tool for it.
 
 - He reviews on his phone. Deliver video through a private artifact page with a Save MP4 button
   (`downloads` capability, saves to Photos via the share sheet) and a copyable caption. Attaching the file
-  with SendUserFile as well does no harm. The Google Drive connector could not see files he uploaded; ask him
-  to attach videos directly in chat instead.
+  with SendUserFile as well does no harm. Footage comes in through Drive as "Start here" step 3 says; a chat
+  attachment is the fallback.
+- Rendered MP4s do not survive between sessions (gitignored, fresh container). When he asks for an old video,
+  re-render it from its `graphics/<post>/` composition and send it; never tell him it is gone.
+- Dictation can read "cut it" when he means "keep it" (2026-11-06). When a note would delete footage or words
+  and the intent is unclear, keep it and ask one short question.
 - Show a contact sheet of 4–5 frames before the full render and after every change. He catches layout
   problems fast from stills.
 - His messages are dictated and often garbled. Read for intent ("Whew see we at on this" = "Where are we at
   on this?"). Confirm the intended wording when it will appear on screen.
 - Ship the whole edit, then list what is still missing. He prefers seeing a finished cut and reacting.
-- Captions: he often writes his own and sends it; put it on the page as is. His caption voice: first
+- Captions: always draft one on the page (2026-10-28: "Don't you come up with the caption as well?"). It is
+  not the spoken script; it adds what the video leaves out. When he writes his own and sends it, put that on
+  the page as is. His caption voice: first
   person, plain talk, one idea per paragraph, the real math in dollars, no emoji, no hashtags. He has a
   free two-minute home-buying quiz he links from the comments ("Link is in the comments if you want it"),
   so a reel CTA can point there instead of a DM keyword.
-- Keep replies short. He said "You're getting a little smarter" when the work matched the point of the post,
+- Keep replies short. When he has to do a setup step himself, one tap per line and nothing else (long replies
+  made him angry, 2026-10-14). He said "You're getting a little smarter" when the work matched the point of the post,
   and "you nailed that" when the shooting plan was concrete: five short lines, one take each, a reaction shot.
 ## Project log
 
@@ -154,10 +166,20 @@ stay. The short version:
 - Sora Bold headlines (sentence case, never all-caps), Manrope body and tracked uppercase eyebrows, one
   Caveat line per slide. Oversized numerals (`01`, `02`, `$203,090`, `DM`) are the signature device.
 - Hook: two-tone headline, sand line then the terracotta turn, a muted continuation line at the bottom.
-- CTA: DM keyword ask (keywords in use: CONV, VA, DSCR, WAIT, BUYDOWN, POINTS, PMI), hairline, circle portrait, name,
-  NMLS #1486450, disclosure line. `graphics/wait-or-buy-cm/` is the reference composition.
+- CTA: DM keyword ask (keywords in use: CONV, VA, DSCR, WAIT, BUYDOWN, POINTS, PMI; QUIZ as a comment keyword),
+  hairline, circle portrait, name. `graphics/wait-or-buy-cm/` is the reference composition (built before the
+  rule below; leave its NMLS and disclosure lines out when copying it).
+- **Never put his NMLS number, cell, email or any disclosure or disclaimer on a slide or in a video**
+  (Kyle, 2026-10-12; he adds those himself when he posts). This replaces the old "keep the disclosure line"
+  rule and the guide's sign-off block.
+- **No AI-generated photos on a hook slide** (2026-10-12). The hook is the navy type hook. (AI frames are fine
+  for personal-account story pieces; see `clipforge-meme`.)
 - **Kyle's call (2026-10-11): ignore the guide's compliance section.** Rates and payments may appear on
-  screen; he decides what he posts. Keep the sign-off and the small disclosure line unless he says otherwise.
+  screen; he decides what he posts.
+- **Carousels are stills, not video** (2026-10-13): 1080x1350 PNGs, each with its own Save button.
+  `src/graphics/slides.mjs` renders one `section.slide` per slide (`graphics/bank-statements/`), or one
+  composition renders reel, carousel and story with `render.mjs --mode carousel --size 1080x1350 --probe ...
+  --stills <dir>` (`graphics/buydown-cm/`).
 - This repo is public: do not write anything private from his email into it.
 
 ## The Coastal Money Claude Project

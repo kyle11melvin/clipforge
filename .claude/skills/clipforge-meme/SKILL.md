@@ -13,6 +13,10 @@ has every past meme, the rounds it took and the files to start from. Run `clipfo
 - **An idea, not a format.** Find the joke in the photo and the argument in the situation. A sequel must be a
   different piece; never repeat last week's device (no heart monitor twice).
 - **Build his premise and his storyboard.** No side gags of your own.
+- **Never hand-drawn SVG clip-art** (2026-11-04: "god-awful", "get more creative"). Imagery is real photos,
+  real screenshots, or generated frames made from his own photos (Runway, or ChatGPT prompts written here and
+  put on the page with a copy button each).
+- **Names: Asher is the baby, Maverick is the dog** (grey-and-black Australian Shepherd). Two rounds once had both wrong.
 - **Short.** Under about 12 s for a game meme, payoff by 7 s. A story piece about 20 s: trim holds before beats.
 - **Real things on screen.** The real score, quarter and announcer's words, checked by web search (team sites and
   ESPN are blocked). The scoreboard is laid out like the network's own (team blocks either side, down and distance
