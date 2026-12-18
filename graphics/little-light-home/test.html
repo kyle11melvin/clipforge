@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:#98a}</style>
+<canvas id="c" width="1920" height="1080" style="width:100vw;height:100vh"></canvas>
+<script src="puppet.js"></script><script src="poses.js"></script>
+<script>
+const q = new URLSearchParams(location.search), name = q.get('rig') || 'A_side', pose = q.get('pose') || 'walkQuad';
+const s = document.createElement('script'); s.src = `chars/${name}.js`; document.head.appendChild(s);
+const ld = new Promise(r => s.onload = r).then(() => puppet(name).ready);
+window.seek = async t => { await ld; const ctx = c.getContext('2d'); ctx.fillStyle = '#98a'; ctx.fillRect(0, 0, 1920, 1080);
+  ctx.fillStyle = '#7a8'; ctx.fillRect(0, 900, 1920, 180);
+  const P = POSES[pose](t, 1); puppet(name).draw(ctx, 960 + (P.dx || 0), 900 + (P.dy || 0), +(q.get('h') || 760), P); };
+</script>
