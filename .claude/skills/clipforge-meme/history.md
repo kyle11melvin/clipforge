@@ -160,3 +160,15 @@ said, and which file to start from. Where an entry and SKILL.md disagree, SKILL.
   (his son stays out), one Runway `nano-banana-3` edit at 1K for the aged frame (4 credits, usable first try), the two
   side by side at 2160x1350 in a scratch HTML page. Photos stayed out of the repo.
   Verdict: "Is great", but no wording on the picture: for a Threads still he writes the joke in the caption himself.
+- `graphics/broncos-jets/` (2026-12-14) — first cut ("37 seconds is plenty": the catch and kick from his recording in a
+  boxed card, announcer captions, hard cut to a calm couch photo) got **"absolutely terrible … all of it, start over"**;
+  he chose commercial style with Runway. A low-res screen recording shown large with captions and a still is not enough
+  any more. Second build, `comp.html`: one generated living room seen from behind the couch, a green TV keyed out with
+  his recording playing on it, five poses edited from one master still, the announcers' words on the paper strip, his
+  real photo as the ending. Recipe and Runway costs (14 credits; `muse-image` edits at 1 credit held the room) in the
+  2026-12-14 log. Verdict on the second build: **"There you go much more creative"**, with two fixes: the scoreboard
+  rebuilt in the broadcast layout with a running clock, and the pointing pose redone because the finger was on the
+  wrong side of the TV from the catch. He also sent a fan's stadium video for its crowd roar, now mixed under the
+  catch and the kick. Third round, "pretty good": the head-in-hands kick pose read as "we lost" from behind
+  (swapped for hands on head), and the real ending photo did not match the generated room, so he made a matching one
+  in Gemini from a prompt on the delivery page.
