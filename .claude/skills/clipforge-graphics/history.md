@@ -74,3 +74,6 @@ said, and which file to start from. Where an entry and SKILL.md disagree, SKILL.
 - `graphics/eagle-chicken/` (2026-11-27) — a **photo + type short from someone else's text graphic**: ChatGPT makes
   text-free photo plates from a prompt written here, the type is set in the composition. Fast hard-swapped phrases for
   the anxious half, slow fades for the calm half. Verdict pending.
+- `graphics/seller-paid-pmi/` (2026-12-03) — the **template for a five-slide carousel from a Project brief, stills
+  only**: `slides.html#1..5`, static, rendered with `still.mjs --size 1080x1350`. CTA slide is the question, a sage
+  `DM` eyebrow and the keyword oversized; no portrait or sign-off. Keyword added: PMI. Verdict pending.
