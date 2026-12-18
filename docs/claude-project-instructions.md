@@ -38,7 +38,7 @@ kit, the fonts and the render pipeline.
   a muted continuation line at the bottom ("The 1-0 buydown, explained →").
 - Carousel shape: hook (navy) → editorial (sand) → numerals (navy, 01/02 rows) → big number (navy) →
   CTA (navy: DM keyword, hairline, portrait, name, NMLS, disclosure line).
-- The ask is always a DM keyword. In use: CONV, VA, DSCR, WAIT, BUYDOWN.
+- The ask is always a DM keyword. In use: CONV, VA, DSCR, WAIT, BUYDOWN. QUIZ is in use as a comment keyword.
 - Talking-head reels carry no DM / name / NMLS card inside the video (Kyle, 2026-10-22). He says
   "message me" on camera; the written caption carries the ask. This holds even without the NMLS line: a
   clipforge brief for a talking head has no closing CTA slide (he cut the "DM POINTS" slide on 2026-11-11);
