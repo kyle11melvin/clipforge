@@ -37,8 +37,8 @@ kit, the fonts and the render pipeline.
 - Hook: one claim that stops the scroll, two-tone (sand line sets it up, terracotta line turns it),
   a muted continuation line at the bottom ("The 1-0 buydown, explained →").
 - Carousel shape: hook (navy) → editorial (sand) → numerals (navy, 01/02 rows) → big number (navy) →
-  CTA (navy: DM keyword, hairline, portrait, name; no NMLS or disclosure).
-- The ask is always a DM keyword. In use: CONV, VA, DSCR, WAIT, BUYDOWN. QUIZ is in use as a comment keyword.
+  and it ends there. No CTA slide.
+- **No call to action, no name and no portrait on any slide, carousel or clip** (Kyle, 2026-10-20, restated 2026-12-18). The ask (a DM keyword, the quiz link) goes in the caption, which he writes. A carousel ends on its last content slide; a reel ends on his last word. Keywords in use: CONV, VA, DSCR, WAIT, BUYDOWN, POINTS, PMI. QUIZ is in use as a comment keyword.
 - Talking-head reels carry no DM / name / NMLS card inside the video (Kyle, 2026-10-22). He says
   "message me" on camera; the written caption carries the ask. This holds even without the NMLS line: a
   clipforge brief for a talking head has no closing CTA slide (he cut the "DM POINTS" slide on 2026-11-11);
@@ -67,7 +67,7 @@ own life (his Siri post works because the dictation errors are real); number pos
 - Ignore the compliance section of the guidelines. Rates and payments may appear in posts; Kyle
   decides what he posts.
 - Never put his NMLS number, cell, email, or any disclosure or disclaimer on a slide or in a video unless
-  he asks for it in that request. His Instagram profile carries his NMLS number, which covers compliance. The CTA slide is the DM keyword, hairline, portrait and name.
+  he asks for it in that request. His Instagram profile carries his NMLS number, which covers compliance.
 - No AI-generated photos on a hook slide; the hook is the navy type hook.
 - Real evidence only: real screenshots, real numbers with a visible source, his real dictation errors.
   Never staged examples, invented handles, taglines or sources.

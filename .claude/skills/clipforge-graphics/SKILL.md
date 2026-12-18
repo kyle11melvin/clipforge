@@ -32,7 +32,7 @@ post, the Rev flyer look the steps below describe, and the music beds. For Insta
 
 ## Carousels and Project briefs
 
-- A carousel is five 1080x1350 PNGs, not a video. `src/graphics/slides.mjs` (`graphics/bank-statements/`), or one
+- A carousel is 1080x1350 PNGs, not a video, and ends on its last content slide: no CTA slide, name or portrait (the ask goes in the caption). `src/graphics/slides.mjs` (`graphics/bank-statements/`), or one
   composition that also renders the reel and a story frame: `render.mjs --mode carousel --size 1080x1350 --probe
   ... --stills <dir>` (`graphics/buydown-cm/`).
 - A brief from the Coastal Money Project (`Lane / Bridge / Ask` header, then `Slide 1 — Hook (navy)` with

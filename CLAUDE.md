@@ -141,7 +141,7 @@ Made-up data only, and the `impeccable` skill is the review tool for it.
   the page as is. His caption voice: first
   person, plain talk, one idea per paragraph, the real math in dollars, no emoji, no hashtags. He has a
   free two-minute home-buying quiz he links from the comments ("Link is in the comments if you want it"),
-  so a reel CTA can point there instead of a DM keyword.
+  so the caption's ask can point there instead of a DM keyword.
 - Keep replies short. When he has to do a setup step himself, one tap per line and nothing else (long replies
   made him angry, 2026-10-14). He said "You're getting a little smarter" when the work matched the point of the post,
   and "you nailed that" when the shooting plan was concrete: five short lines, one take each, a reaction shot.
@@ -166,9 +166,9 @@ stay. The short version:
 - Sora Bold headlines (sentence case, never all-caps), Manrope body and tracked uppercase eyebrows, one
   Caveat line per slide. Oversized numerals (`01`, `02`, `$203,090`, `DM`) are the signature device.
 - Hook: two-tone headline, sand line then the terracotta turn, a muted continuation line at the bottom.
-- CTA: DM keyword ask (keywords in use: CONV, VA, DSCR, WAIT, BUYDOWN, POINTS, PMI; QUIZ as a comment keyword),
-  hairline, circle portrait, name. `graphics/wait-or-buy-cm/` is the reference composition (built before the
-  rule below; leave its NMLS and disclosure lines out when copying it).
+- **No call to action, no name and no portrait on any slide, carousel or clip** (Kyle, 2026-10-20, restated 2026-12-18). The ask (a DM keyword, the quiz link) goes in the caption, which he writes. A carousel ends on its last content slide; a reel ends on his last word. Caption keywords in use: CONV, VA, DSCR, WAIT, BUYDOWN, POINTS, PMI; QUIZ as a comment keyword.
+  `graphics/wait-or-buy-cm/` is still the reference look, but drop its closing CTA slide (DM ask, portrait, name,
+  NMLS, disclosure) when copying it.
 - **Never put his NMLS number, cell, email or any disclosure or disclaimer on a slide or in a video unless
   he asks for it in that request** (Kyle, 2026-10-12, restated 2026-12-18: his Instagram profile carries his
   NMLS number, which covers compliance). This replaces the old "keep the disclosure line" rule and the guide's

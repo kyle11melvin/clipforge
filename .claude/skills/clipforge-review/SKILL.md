@@ -19,6 +19,7 @@ report, say what was checked and anything that could not be (sound, always).
 - [ ] **No invented handles, taglines, sources or facts.**
 - [ ] **No NMLS, cell, email, disclosure or disclaimer** anywhere on a slide or in a video, unless he asked for it this time (his profile carries his NMLS).
 - [ ] **No hand-drawn SVG clip-art** standing in for a real thing.
+- [ ] **No call to action, name or portrait** on any slide or clip; the ask is in the caption.
 - [ ] **Not a repeat.** Different device and shape from his last post of this kind (check the newest logs). No
       object or photo reused from any earlier post.
 - [ ] **Looks made, not drawn.** Each prop has a real image in it, depth and size; no flat tiles or line drawings
