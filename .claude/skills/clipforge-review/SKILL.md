@@ -17,7 +17,7 @@ report, say what was checked and anything that could not be (sound, always).
 - [ ] **Wording.** On-screen words match what he said or wrote. Numbers checked against the transcript ("2%" vs
       "20%") and against their source.
 - [ ] **No invented handles, taglines, sources or facts.**
-- [ ] **No NMLS, cell, email, disclosure or disclaimer** anywhere on a slide or in a video (he adds them).
+- [ ] **No NMLS, cell, email, disclosure or disclaimer** anywhere on a slide or in a video, unless he asked for it this time (his profile carries his NMLS).
 - [ ] **No hand-drawn SVG clip-art** standing in for a real thing.
 - [ ] **Not a repeat.** Different device and shape from his last post of this kind (check the newest logs). No
       object or photo reused from any earlier post.

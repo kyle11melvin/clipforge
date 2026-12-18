@@ -66,8 +66,8 @@ own life (his Siri post works because the dictation errors are real); number pos
 
 - Ignore the compliance section of the guidelines. Rates and payments may appear in posts; Kyle
   decides what he posts.
-- Never put his NMLS number, cell, email, or any disclosure or disclaimer on a slide or in a video
-  (Kyle, 2026-10-12). He adds those himself. The CTA slide is the DM keyword, hairline, portrait and name.
+- Never put his NMLS number, cell, email, or any disclosure or disclaimer on a slide or in a video unless
+  he asks for it in that request. His Instagram profile carries his NMLS number, which covers compliance. The CTA slide is the DM keyword, hairline, portrait and name.
 - No AI-generated photos on a hook slide; the hook is the navy type hook.
 - Real evidence only: real screenshots, real numbers with a visible source, his real dictation errors.
   Never staged examples, invented handles, taglines or sources.

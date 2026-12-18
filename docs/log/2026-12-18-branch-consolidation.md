@@ -27,4 +27,6 @@ skills restructure was written from `main`, so those rules never reached the ski
 
 ## Open
 
-- `IMG_8106.mov` (25 MB, his footage) is committed at the repo root of this public repo. Asked Kyle.
+- `IMG_8106.mov` (25 MB, the Siri post's source footage) removed from the tree at Kyle's say-so; he has it on his
+  iPhone. It is still in git history. Re-rendering the Siri post needs the clip sent again.
+- NMLS rule restated by Kyle: never on a slide or in a video unless he asks; his profile carries it.

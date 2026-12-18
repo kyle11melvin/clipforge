@@ -169,9 +169,10 @@ stay. The short version:
 - CTA: DM keyword ask (keywords in use: CONV, VA, DSCR, WAIT, BUYDOWN, POINTS, PMI; QUIZ as a comment keyword),
   hairline, circle portrait, name. `graphics/wait-or-buy-cm/` is the reference composition (built before the
   rule below; leave its NMLS and disclosure lines out when copying it).
-- **Never put his NMLS number, cell, email or any disclosure or disclaimer on a slide or in a video**
-  (Kyle, 2026-10-12; he adds those himself when he posts). This replaces the old "keep the disclosure line"
-  rule and the guide's sign-off block.
+- **Never put his NMLS number, cell, email or any disclosure or disclaimer on a slide or in a video unless
+  he asks for it in that request** (Kyle, 2026-10-12, restated 2026-12-18: his Instagram profile carries his
+  NMLS number, which covers compliance). This replaces the old "keep the disclosure line" rule and the guide's
+  sign-off block.
 - **No AI-generated photos on a hook slide** (2026-10-12). The hook is the navy type hook. (AI frames are fine
   for personal-account story pieces; see `clipforge-meme`.)
 - **Kyle's call (2026-10-11): ignore the guide's compliance section.** Rates and payments may appear on
