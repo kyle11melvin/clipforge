@@ -450,3 +450,10 @@ complete the task. I don't want to overcrowd anything." Rule: any screen a task 
 file and the client card show a "Your task here" strip directly under Next step (`taskStrip(id)`): the same checkbox
 as the home list, the task, its due tag. It lists only the signed-in role's tasks linked to that file or person, and
 it is absent when there are none. A ticked task stays, greyed, and is ticked on the home list too.
+
+## Days to close badge (2026-12-07)
+
+The ring stays. A version without it (day count, date, colour for urgency) was built and Kyle looked at it and said
+"let's go back to the ring". Do not propose removing it again. What he kept from that round: the closing date on a
+line under "days to close" ("Wed, Dec 16"), which he said he liked. The ring drains from full at 21 days to empty at
+closing; the badge keeps its teal outline at every count.

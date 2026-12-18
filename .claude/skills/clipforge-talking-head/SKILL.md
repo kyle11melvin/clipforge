@@ -82,6 +82,15 @@ He wants the rules "a little bit loose" while the brand image stays.
    and throat-clearing lead-in ("So I was thinking like"), not only silence. `graphics/stroller-math/tight-cut.py`
    is the keep-list tool: Parakeet word edges in, `cut.mp4` and a remapped transcript out, alternating punch-ins on
    the face segments. Re-transcribe the result to check no word was clipped.
+   **Several takes of the same lines** (2026-11-05): transcribe each take on its own, pick the cleanest delivery
+   per line, list the picks in `videos/<post>/edl.json` (`{file, start, end, gain, says}`) and run
+   `node src/edl.mjs` to assemble `cut.mp4`; `clipforge build` then reuses it. Cut on `silencedetect`
+   boundaries, not Parakeet word ends (they stretch to the next word). Put the take map on the delivery page so
+   he can swap a line by take number. See `docs/log/2026-11-05-wait-rate.md`.
+   **Colour:** check a still of his skin on every HDR clip (the tone-map has turned him orange). Warm indoor
+   light takes a per-shot grade in the EDL, e.g. `"grade": "colortemperature=temperature=7200,eq=saturation=0.85"`;
+   compare 4–6 settings on one frame and pick by eye.
+   **Scripted CTA lines often aren't spoken** (2026-11-05): put the keyword in the caption anyway and tell him.
 3. **Plan the beats.** List each phrase that calls for a visual with its start and end from the transcript, and
    pick one prop per beat. Find where his face sits in the frame; that decides where type and props go.
 4. **Start from the nearest past post:**
@@ -99,7 +108,7 @@ He wants the rules "a little bit loose" while the brand image stays.
    (`--caption-y 0.19`), above his head against a plain indoor wall (`--caption-y 0.66`), hidden under any overlay
    (`--caption-hide a-b`) and during a full-frame cut.
 8. **Cover:** `graphics/rate-wait/cover.html` two-tone look on the cover photo he sends, or a numbered strip of
-   frames from `cut.mp4` for him to pick from.
+   frames from `cut.mp4` for him to pick from. Offer the video without captions too (he asked, 2026-10-28).
 9. **Deliver** as CLAUDE.md says. The page's side files cap at 15 MB: a ~3.2 Mbps copy on the page, master in chat.
 
 ## After he reacts

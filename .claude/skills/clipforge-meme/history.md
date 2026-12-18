@@ -150,3 +150,25 @@ said, and which file to start from. Where an entry and SKILL.md disagree, SKILL.
   letter of real signage on a contact sheet before building on a generated shot. Verdict: not in yet.
   **Round 2:** "That's good", then cut the real first scene and all the text: he wanted the shot alone (6.5 s).
   "Make this a cool shot" means the shot, not a meme format around it.
+- `graphics/vaki-dangle/` (2026-12-12) — a **fantasy-league taunt** for the group chat, not Instagram: the league
+  favourite owns a questionable Jahmyr Gibbs, Kyle holds the backup, and the backup's ESPN card dangles on a string
+  above the rival's avatar until the Trade Offers button pops. Screenshot-meme shape, 11.6 s, silent. Crop league
+  mates' real names out of ESPN screenshots; team names and avatars are fine. Verdict: "pretty decent", but he did
+  not send it ("bad karma").  A taunt at a league mate over an injury is one he may shelve.
+- **Broncos season before/after** (2026-12-13) — a still for Threads, not a video. His premise: a photo of him from
+  the start of the season next to him at the end of it, aged by the last-minute finishes. Crop the photo to him alone
+  (his son stays out), one Runway `nano-banana-3` edit at 1K for the aged frame (4 credits, usable first try), the two
+  side by side at 2160x1350 in a scratch HTML page. Photos stayed out of the repo.
+  Verdict: "Is great", but no wording on the picture: for a Threads still he writes the joke in the caption himself.
+- `graphics/broncos-jets/` (2026-12-14) — first cut ("37 seconds is plenty": the catch and kick from his recording in a
+  boxed card, announcer captions, hard cut to a calm couch photo) got **"absolutely terrible … all of it, start over"**;
+  he chose commercial style with Runway. A low-res screen recording shown large with captions and a still is not enough
+  any more. Second build, `comp.html`: one generated living room seen from behind the couch, a green TV keyed out with
+  his recording playing on it, five poses edited from one master still, the announcers' words on the paper strip, his
+  real photo as the ending. Recipe and Runway costs (14 credits; `muse-image` edits at 1 credit held the room) in the
+  2026-12-14 log. Verdict on the second build: **"There you go much more creative"**, with two fixes: the scoreboard
+  rebuilt in the broadcast layout with a running clock, and the pointing pose redone because the finger was on the
+  wrong side of the TV from the catch. He also sent a fan's stadium video for its crowd roar, now mixed under the
+  catch and the kick. Third round, "pretty good": the head-in-hands kick pose read as "we lost" from behind
+  (swapped for hands on head), and the real ending photo did not match the generated room, so he made a matching one
+  in Gemini from a prompt on the delivery page.

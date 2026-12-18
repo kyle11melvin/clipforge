@@ -99,15 +99,21 @@ export async function assemble({ clips, width, height, fps = 30, fit = "cover", 
     : `scale=${width}:${height}:force_original_aspect_ratio=increase,crop=${width}:${height}`;
 
   // Tone-map HDR sources to SDR BT.709 after the downscale, so the output is a plain SDR file.
-  const sdr = "zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv";
+  // npl=300 + mobius + desat=2: the earlier npl=100/hable/desat=0 chain blew out iPhone HLG skin to orange
+  // under warm indoor light (Kyle, 2026-11-05: "why does my face look orange?"); 1000 nits went too dark.
+  const sdr = "zscale=t=linear:npl=300,format=gbrpf32le,zscale=p=bt709,tonemap=tonemap=mobius:desat=2,zscale=t=bt709:m=bt709:r=tv";
 
   clips.forEach((clip, i) => {
     clip.segments.forEach((seg, j) => {
       const v = `v${i}_${j}`, a = `a${i}_${j}`;
       const tone = clip.hdr ? `${sdr},` : "";
-      filters.push(`[${i}:v]trim=start=${seg.start}:end=${seg.end},setpts=PTS-STARTPTS,${scale},${tone}fps=${fps},format=yuv420p,setsar=1[${v}]`);
+      // seg.grade: an optional ffmpeg filter chain for this shot (white balance, saturation), applied after the tone-map.
+      const grade = seg.grade ? `${seg.grade},` : "";
+      filters.push(`[${i}:v]trim=start=${seg.start}:end=${seg.end},setpts=PTS-STARTPTS,${scale},${tone}${grade}fps=${fps},format=yuv420p,setsar=1[${v}]`);
       if (clip.hasAudio) {
-        filters.push(`[${i}:a]atrim=start=${seg.start}:end=${seg.end},asetpts=PTS-STARTPTS,aformat=sample_rates=48000:channel_layouts=stereo[${a}]`);
+        // seg.gain (dB) matches levels between takes before the shared loudnorm pass.
+        const gain = seg.gain ? `,volume=${seg.gain}dB` : "";
+        filters.push(`[${i}:a]atrim=start=${seg.start}:end=${seg.end},asetpts=PTS-STARTPTS${gain},aformat=sample_rates=48000:channel_layouts=stereo[${a}]`);
       } else {
         filters.push(`[${silentIndex}:a]atrim=start=0:end=${seg.end - seg.start},asetpts=PTS-STARTPTS[${a}]`);
       }
@@ -115,7 +121,7 @@ export async function assemble({ clips, width, height, fps = 30, fit = "cover", 
     });
   });
   filters.push(`${labels.join("")}concat=n=${labels.length}:v=1:a=1[vcat][acat]`);
-  filters.push(`[acat]loudnorm=I=-16:TP=-1.5:LRA=11[aout]`);
+  filters.push(`[acat]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[aout]`);
 
   args.push(
     "-filter_complex", filters.join(";"),

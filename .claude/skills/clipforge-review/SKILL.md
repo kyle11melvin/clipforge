@@ -17,6 +17,8 @@ report, say what was checked and anything that could not be (sound, always).
 - [ ] **Wording.** On-screen words match what he said or wrote. Numbers checked against the transcript ("2%" vs
       "20%") and against their source.
 - [ ] **No invented handles, taglines, sources or facts.**
+- [ ] **No NMLS, cell, email, disclosure or disclaimer** anywhere on a slide or in a video, unless he asked for it this time (his profile carries his NMLS).
+- [ ] **No hand-drawn SVG clip-art** standing in for a real thing.
 - [ ] **Not a repeat.** Different device and shape from his last post of this kind (check the newest logs). No
       object or photo reused from any earlier post.
 - [ ] **Looks made, not drawn.** Each prop has a real image in it, depth and size; no flat tiles or line drawings
@@ -55,6 +57,9 @@ report, say what was checked and anything that could not be (sound, always).
 - [ ] No pulsing, shake or thumps on a still; no continuous synthesised noise.
 - [ ] No brand type or colours. No side gag that was not in his premise.
 - [ ] The page says broadcast footage can get the reel muted or pulled.
+- [ ] A character pointing or looking at a screen is aimed at the action on it in that frame.
+- [ ] Each pose reads as its emotion from the camera side shown (a bowed head from behind reads as losing).
+- [ ] Every shot looks like it belongs to the same room and light, the ending included.
 
 ## Graphics-only post (lender account)
 
