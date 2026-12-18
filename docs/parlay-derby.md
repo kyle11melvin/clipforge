@@ -1,6 +1,7 @@
 # Parlay Derby weekly recap
 
 Moved from CLAUDE.md on 2026-11-21. Work on this in the `kyle11melvin/Parlay-Derby` repo, never here.
+Since 2026-12-18 that repo has its own `CLAUDE.md` with the standing rules; this file is the round-by-round history.
 
 - **Parlay Derby weekly recap (2026-11-19)** — the pool's site (`kyle11melvin/Parlay-Derby`, private; parlayderby.com) now
   carries a clipforge-style composition, `public/recap.js`: the week as a 35 s kart race (race → podium and margin → hit
