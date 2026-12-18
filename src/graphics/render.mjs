@@ -5,6 +5,8 @@
 //   node src/graphics/render.mjs <comp.html> <out.mov> --alpha      (transparent background, ProRes 4444)
 //   add --workers 3 to render on three browser pages at once (about 2.5x faster on a 4-core session)
 //   node src/graphics/render.mjs <comp.html> <probe.png> --probe 1.5,6.9,9.6      (one still per time, side by side)
+//   ... --probe 3.6,9.6 --stills <dir>     also keeps each full-size still as <dir>/still_<i>.png
+//   ... --mode carousel                    loads the page as comp.html#carousel (a layout switch in the composition)
 //
 // The composition contract is simple: the page draws itself for any time `t` (seconds) when
 // `window.seek(t)` is called, with no CSS transitions or animations of its own. That makes every
@@ -29,7 +31,7 @@ function loadPlaywright() {
 }
 
 function parseArgs(argv) {
-  const opts = { duration: 20, fps: 30, width: 1080, height: 1920, probe: null, alpha: false, workers: 1, positional: [] };
+  const opts = { duration: 20, fps: 30, width: 1080, height: 1920, probe: null, alpha: false, workers: 1, stills: null, mode: "", positional: [] };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--duration") opts.duration = parseFloat(argv[++i]);
@@ -38,10 +40,12 @@ function parseArgs(argv) {
     else if (a === "--probe") opts.probe = argv[++i].split(",").map(Number);
     else if (a === "--alpha") opts.alpha = true;
     else if (a === "--workers") opts.workers = Math.max(1, parseInt(argv[++i], 10));
+    else if (a === "--stills") opts.stills = argv[++i];
+    else if (a === "--mode") opts.mode = argv[++i];
     else opts.positional.push(a);
   }
   if (opts.positional.length < 2) {
-    console.error("usage: render.mjs <comp.html> <out.mp4|probe.png> [--duration s] [--fps n] [--size WxH] [--probe t1,t2,...]");
+    console.error("usage: render.mjs <comp.html> <out.mp4|probe.png> [--duration s] [--fps n] [--size WxH] [--probe t1,t2,...] [--stills dir] [--mode name]");
     process.exit(2);
   }
   return opts;
@@ -63,7 +67,7 @@ async function launchChromium(chromium) {
   }
 }
 
-export async function render({ comp, out, duration, fps, width, height, probe, alpha = false, workers = 1 }) {
+export async function render({ comp, out, duration, fps, width, height, probe, alpha = false, workers = 1, stills = null, mode = "" }) {
   const { chromium } = loadPlaywright();
   const frames = join(tmpdir(), `clipforge-frames-${process.pid}`);
   await rm(frames, { recursive: true, force: true });
@@ -72,19 +76,23 @@ export async function render({ comp, out, duration, fps, width, height, probe, a
 
   const browser = await launchChromium(chromium);
   const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
-  // A "#fragment" on the comp path reaches the page as location.hash (compositions use it for variants).
-  const [compPath, hash = ""] = comp.split("#");
+  // A "#fragment" on the comp path reaches the page as location.hash (compositions use it for variants);
+  // --mode <name> is the same switch spelled as a flag and wins when both are given.
+  const [compPath, hashPart = ""] = comp.split("#");
+  const hash = mode || hashPart;
   await page.goto("file://" + resolve(compPath) + (hash ? "#" + hash : ""));
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(300);
 
   try {
     if (probe) {
+      if (stills) await mkdir(resolve(stills), { recursive: true });
       for (let i = 0; i < probe.length; i++) {
         await page.evaluate((t) => window.seek(t), probe[i]);
-        await page.screenshot({ path: join(frames, `probe_${i}.png`), type: "png", omitBackground: alpha });
+        const path = stills ? join(resolve(stills), `still_${i}.png`) : join(frames, `probe_${i}.png`);
+        await page.screenshot({ path, type: "png", omitBackground: alpha });
       }
-      const inputs = probe.flatMap((_, i) => ["-i", join(frames, `probe_${i}.png`)]);
+      const inputs = probe.flatMap((_, i) => ["-i", stills ? join(resolve(stills), `still_${i}.png`) : join(frames, `probe_${i}.png`)]);
       const scaled = probe.map((_, i) => `[${i}]scale=360:-1[p${i}]`).join(";");
       // hstack needs two or more inputs; a single probe is just scaled.
       const stack = probe.length > 1 ? `;${probe.map((_, i) => `[p${i}]`).join("")}hstack=${probe.length}` : "";
