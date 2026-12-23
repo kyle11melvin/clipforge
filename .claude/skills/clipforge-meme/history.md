@@ -172,3 +172,7 @@ said, and which file to start from. Where an entry and SKILL.md disagree, SKILL.
   catch and the kick. Third round, "pretty good": the head-in-hands kick pose read as "we lost" from behind
   (swapped for hands on head), and the real ending photo did not match the generated room, so he made a matching one
   in Gemini from a prompt on the delivery page.
+- `graphics/asher-laps/` (2026-12-23) — a **family cut**, not a meme: three phone clips of Asher's laps with
+  Maverick ending in Sivonna's hug by the tree, brief "make this into a cool cut clip". 17 s, seven shots, both
+  hugs at 0.5x with the room sound left at real speed, no type and no music. `assemble.py` is the reusable
+  shot-list tool (pieces with a speed each, zoom and anchor per shot). Verdict: not in yet.
