@@ -457,3 +457,26 @@ The ring stays. A version without it (day count, date, colour for urgency) was b
 "let's go back to the ring". Do not propose removing it again. What he kept from that round: the closing date on a
 line under "days to close" ("Wed, Dec 16"), which he said he liked. The ring drains from full at 21 days to empty at
 closing; the badge keeps its teal outline at every count.
+
+## Conditions, the Cleared way (2026-12-24)
+
+Kyle: "put Cleared inside the REV Pipeline prototype." Cleared is his separate conditions tool (a private artifact,
+2026-12-23) that reads an approval with an AI model. Its screens replaced the loan file's checklist:
+
+- Tabs by who owes it: each borrower by first name (a file can carry a co-borrower, `f.co`, and a condition's `to`),
+  then Everyone else, then Everything. A loan officer lands on the first borrower; a processor on Everything. These
+  replaced the owner filter chips.
+- Each condition is a card (`condCard`): short title, the request in borrower wording, a "For you only" note, the
+  underwriter's wording behind a disclosure, Copy title and Copy request for the portal, Edit (title, request, owner),
+  and three steps: To send, In portal (Sent for anyone who is not a borrower), Received. Received is still `done`, so
+  every count elsewhere is unchanged.
+- "Watch these first" (`f.alerts`) and the "All N underwriter conditions are accounted for" line with "Copy note to
+  underwriter" sit above the tabs. "Everyone else" groups by owner with "Copy message".
+- A Question card has "Write the letter": paste the borrower's answer, get a signed-letter layout to copy.
+- The "Borrower version / Underwriter's" switch is gone; the disclosure on each card does that job.
+- Updates to send has one "Text to <name>" per borrower.
+- The sample two-borrower file is Nora and Daniel Vargas (`F.xnv`), already read, 16 conditions as 20 requests.
+- Still simulated here: pasting an approval uses the fixed patterns, and the letter uses the answer as typed. In
+  Cleared both are done by the AI model. PDF drop and the removal of private details before reading are Cleared only.
+- The live page was edited in place on 2026-12-24 because it had about ten lines the repo never got (published
+  2026-12-09). Before the next full publish from this file, read the live page and bring those over.
