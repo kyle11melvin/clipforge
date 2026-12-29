@@ -21,3 +21,10 @@ private **Cleared** artifact (not in this repo; edit it in place with `edit_vers
 
 The fixes were run on a hand-copied local copy with the made-up sample at 390 and 1440 wide: no errors, no
 overflow. Reading a real approval and the PDF drop cannot run in a session (they need his Claude sign-in).
+
+## Polish pass (same day)
+
+`impeccable polish`, look kept as is: copied buttons get a teal check, the card that moves to In portal flashes
+teal where it lands, pop-ups ease in, buttons respond to press and hover, the empty screen has more room and one
+button instead of two, the phone header block is shorter, form edges are easier to see. Tested on the local copy
+with the made-up sample at 390 and 1440; the live page was not opened from the session.
