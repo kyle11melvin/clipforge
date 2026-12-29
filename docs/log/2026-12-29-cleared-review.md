@@ -35,3 +35,10 @@ Thesis Kyle approved ("sounds good just build it"): marking a card In portal sli
 while the next card slides up, 320 ms, using the browser's View Transitions API. No library. Falls back to the
 jump plus teal flash where unsupported; nothing slides with reduced motion on. Checked in Chromium on the local
 copy only; frame rate on his devices was not measured.
+
+## Status switch removed, page shared (same day)
+
+Kyle called the To send / In portal / Received switch redundant. Replaced with one button per state: guided
+buttons end in "Mark In portal"; an In portal card shows "Mark received" and "Move back"; a Received card shows
+"Move back"; "Everyone else" cards show "Mark sent". Kyle made the Cleared page public to demo it to another
+loan officer, so every later edit needs `shared_live: public`.
