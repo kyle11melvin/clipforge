@@ -28,3 +28,10 @@ overflow. Reading a real approval and the PDF drop cannot run in a session (they
 teal where it lands, pop-ups ease in, buttons respond to press and hover, the empty screen has more room and one
 button instead of two, the phone header block is shorter, form edges are easier to see. Tested on the local copy
 with the made-up sample at 390 and 1440; the live page was not opened from the session.
+
+## Card slide (genjutsu cast, same day)
+
+Thesis Kyle approved ("sounds good just build it"): marking a card In portal slides it down under the divider
+while the next card slides up, 320 ms, using the browser's View Transitions API. No library. Falls back to the
+jump plus teal flash where unsupported; nothing slides with reduced motion on. Checked in Chromium on the local
+copy only; frame rate on his devices was not measured.
